@@ -905,6 +905,28 @@ html.menos-mov .ms-caixa,html.menos-mov .ms-fundo{transition:none}html.menos-mov
 .ve-tot{text-align:right;font-size:15px}.ve-tot b{font-size:18px}
 @media (max-width:640px){.ve-cab{display:none}.ve-l{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) 34px;padding:8px;border-radius:12px;background:var(--surface-2)}
   .ve-l [data-f="p"]{grid-column:1/-1}.ve-l [data-f="q"]{grid-column:1;grid-row:2}.ve-l [data-f="u"]{grid-column:2;grid-row:2}.ve-l .ve-pg{grid-column:3;grid-row:2}.ve-l [data-vtira]{grid-column:4;grid-row:2}.ve-l .ve-t{grid-column:1/-1;grid-row:3;text-align:right}}
+
+/* contagem por local + "já tinha" */
+.prat-modo{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.prat-ver{font-size:13px}
+.prat-locs .loc-novo{flex:none;border:1.5px dashed var(--accent);background:transparent;color:var(--accent);border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer}
+.loc-novo-f{display:flex;gap:6px;flex:none;align-items:center}.loc-novo-f .inp{width:96px;text-transform:uppercase;font-weight:700}
+.loc-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:2px 0 10px;padding:10px 12px;border-radius:14px;background:var(--accent-soft,var(--surface-2))}
+.loc-cod{font-family:var(--f-display);font-size:22px}.loc-cab .btn{margin-left:auto}
+.loc-poe{display:grid;gap:8px;margin-bottom:12px}.loc-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:6px}
+.loc-res button{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;gap:0 8px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--ink)}
+.loc-res button b{font-size:14px}.loc-res button span{grid-column:1;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.loc-res button em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-weight:800;color:var(--accent);font-size:18px}
+.loc-res button.foi{opacity:.4;transform:scale(.97);transition:.3s}
+.loc-ajuda{padding:12px 14px;border-radius:14px;border:1px dashed var(--line);margin-bottom:12px}.loc-ajuda p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.cc-loc{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--surface-2);border-radius:99px;padding:2px 7px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;z-index:1;opacity:.75}
+.cc-loc.tem{opacity:1;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.cc-tinha{text-align:center;font-size:12px;color:var(--muted);margin:-2px 0 6px}.cc-tinha em{font-style:normal;font-weight:800;margin-left:4px}
+.cc-tinha em.ok{color:var(--good)}.cc-tinha em.mais{color:#4fb3ff}.cc-tinha em.menos{color:#e5484d}
+.cc-lp{display:grid;gap:6px}.cc-lpl{display:flex;flex-wrap:wrap;gap:5px}
+.cc-lpl button{border:1px solid var(--line);background:var(--surface-2);border-radius:9px;padding:6px 10px;font-weight:700;cursor:pointer;color:var(--ink)}.cc-lpl button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}.cc-lpl .tira{font-weight:500;color:var(--muted)}
+.cc-lp .inp{padding:7px 9px;text-transform:uppercase;font-weight:700}
+.cc.chegou{animation:ccChega .5s cubic-bezier(.3,1.5,.5,1)}.cc.saiu{transition:.4s;opacity:0;transform:scale(.85)}
+@keyframes ccChega{from{opacity:0;transform:scale(.8)}}
 </style>
 </head>
 <body>
@@ -1416,7 +1438,7 @@ async function carregar(){
       sb.from('clientes').select('*'),
       sb.from('cupons').select('*').order('criado_em',{ascending:false})]);
     [p,v,c,g,cp,cl,cu].forEach(r=>{if(r.error)throw r.error});
-    S.est=p.data.map(x=>({id:x.id,qt:x.qtd,p:x.produto,m:x.modelo||'',t:x.cor||'',c:+x.custo,v:+x.venda,cat:x.categoria||categoria(x.produto)}));
+    S.locOk='local' in (p.data[0]||{local:''});const LL=locLS();S.est=p.data.map(x=>({id:x.id,qt:x.qtd,p:x.produto,m:x.modelo||'',t:x.cor||'',c:+x.custo,v:+x.venda,cat:x.categoria||categoria(x.produto),l:(x.local||LL[x.id]||'').toUpperCase()}));
     S.ven=v.data.map(x=>({id:x.id,q:x.qtd,p:x.produto,m:x.modelo||'',val:+x.valor,who:x.cliente,st:x.status,d:x.data,cat:x.categoria||categoria(x.produto),forma:x.forma||'',ped:x.pedido||null,cu:x.custo_unit!=null?+x.custo_unit:null,pid:x.produto_id||null,rec:x.recebido_em||null,em:x.criado_em||null}));
     try{const pc=await sb.from('parceiros').select('id,criado_em,nome,codigo,instagram,telefone,pix,cupom,desconto,comissao_tipo,comissao_valor,ativo,obs').order('id');if(pc.error)throw pc.error;S.parc=pc.data.map(p=>({...p,desconto:+p.desconto,comissao_valor:+p.comissao_valor}));S.parcRes={};const pr=await sb.rpc('parceiros_resumo');(pr.data||[]).forEach(x=>S.parcRes[x.id]=x);S.parcOk=true}catch(x){S.parc=[];S.parcRes={};S.parcOk=false}
     try{const o=await sb.from('opinioes').select('*').order('criado_em',{ascending:false}).limit(300);if(o.error)throw o.error;S.opi=o.data;S.opiOk=true}catch(x){S.opi=[];S.opiOk=false}
@@ -2198,51 +2220,85 @@ function setC(id,v){if(!S.cntDt)S.cntDt=new Date().toISOString();if(v==null)dele
 $('#cq').oninput=renderContagem;
 /* contagem em prateleira: toque no cartão = +1 peça. Quem conta não vê o que o sistema tem. */
 let contaModo='contar',contaLista=null,contaIdx=0,contaNome='',contaCat='Tudo',contaFalta=false,contaBusca='',contaFim=false;
+/* contar por local (A1, A2, B1…) e "mostrar o que já tinha" */
+let contaPor=(()=>{try{return localStorage.getItem('dkm-conta-por')||'cat'}catch(e){return'cat'}})(),contaLoc='',contaVer=(()=>{try{return localStorage.getItem('dkm-conta-ver')==='1'}catch(e){return false}})(),locPoe='',locAbre=false;
+function locLS(){try{return JSON.parse(localStorage.getItem('dkm-locais')||'{}')||{}}catch(e){return{}}}
+const normLoc=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,8);
+const LOCAIS=()=>[...new Set(S.est.map(e=>e.l).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+async function poeLocal(ids,loc){loc=normLoc(loc);ids=[].concat(ids);ids.forEach(id=>{const e=S.est.find(x=>x.id===id);if(e)e.l=loc});
+  let ok=false;if(S.locOk){const r=await sb.from('produtos').update({local:loc}).in('id',ids);ok=!r.error;if(r.error&&/local/i.test(r.error.message||''))S.locOk=false}
+  if(!ok){const L=locLS();ids.forEach(id=>{if(loc)L[id]=loc;else delete L[id]});try{localStorage.setItem('dkm-locais',JSON.stringify(L))}catch(e){}if(!S.locAvisou){S.locAvisou=1;toast('Local salvo só neste aparelho. Rode o 19-local-no-estoque.sql para valer em todos.')}}}
 const ordemConta=l=>l.slice().sort((a,b)=>a.cat.localeCompare(b.cat)||a.p.localeCompare(b.p)||a.m.localeCompare(b.m,undefined,{numeric:true})||a.t.localeCompare(b.t));
 function setModoConta(m){contaModo=m;$$('[data-cmodo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cmodo===m));$('#cnt-contar').hidden=m!=='contar';$('#cnt-conferir').hidden=m!=='conferir';if(m==='conferir')renderContagem();else renderConta()}
 $$('[data-cmodo]').forEach(b=>b.onclick=()=>setModoConta(b.dataset.cmodo));
 const fotoEst=id=>{try{const c=CAT.itens.find(x=>x.produto_id===id&&x.foto);return c?fotoCat(c.foto):''}catch(e){return''}};
-const grupoConta=()=>contaCat==='Tudo'?S.est:S.est.filter(e=>e.cat===contaCat);
+const grupoConta=()=>contaPor==='loc'?(contaLoc==='*'?S.est.filter(e=>!e.l):contaLoc?S.est.filter(e=>e.l===contaLoc):S.est):contaCat==='Tudo'?S.est:S.est.filter(e=>e.cat===contaCat);
+const nomeParte=()=>contaPor==='loc'?(contaLoc==='*'?'Sem local':contaLoc?'📍 '+contaLoc:''):contaCat==='Tudo'?'':contaCat;
 const feitosConta=l=>l.filter(e=>S.cnt[e.id]!=null).length;
 function anelConta(f,t){const R=26,C=2*Math.PI*R,p=t?f/t:0;return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${R}" class="a-fundo"/><circle cx="32" cy="32" r="${R}" class="a-cheio${p>=1?' ok':''}" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-p)).toFixed(1)}"/></svg>`}
+let CC_NOVO=null;
+function tinhaConta(e){const v=S.cnt[e.id];if(!contaVer)return'';const d=v==null?null:v-e.qt;return `<span class="cc-tinha">tinha <b class="num">${e.qt}</b>${d==null?'':d===0?' <em class="ok">✓ bateu</em>':` <em class="${d>0?'mais':'menos'}">${d>0?'+':''}${d}</em>`}</span>`}
 function cartaoConta(e){const v=S.cnt[e.id],ft=fotoEst(e.id),mod=nz(e.m);
-  return `<div class="cc ${v==null?'nao':v===0?'zero':'sim'}${ft?' foto':''}" data-ccid="${e.id}" role="button" tabindex="0" aria-label="${esc(cap(e.p)+(mod?' '+mod:''))}: ${v==null?'ainda não contado':v+' peças'}. Toque para somar uma peça.">
+  const nv=CC_NOVO===e.id;if(nv)setTimeout(()=>{CC_NOVO=null},0);
+  return `<div class="cc ${v==null?'nao':v===0?'zero':'sim'}${ft?' foto':''}${nv?' chegou':''}" data-ccid="${e.id}" role="button" tabindex="0" aria-label="${esc(cap(e.p)+(mod?' '+mod:''))}: ${v==null?'ainda não contado':v+' peças'}. Toque para somar uma peça.">
+    <button type="button" class="cc-loc${e.l?' tem':''}" data-ccl="${e.id}" title="${e.l?'Está em '+esc(e.l)+' · trocar o local':'Dizer onde fica'}">📍${e.l?esc(e.l):''}</button>
     ${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:''}
     <span class="cc-cat">${esc(e.cat)}</span><b class="cc-mod">${esc(mod||cap(e.p))}</b>
     <span class="cc-nome">${esc(mod?cap(e.p):'')}${nz(e.t)?(mod?' · ':'')+esc(cap(e.t)):''}</span>
-    <div class="cc-n num">${v==null?'?':v}</div>
+    <div class="cc-n num">${v==null?'?':v}</div>${tinhaConta(e)}
     <div class="cc-acoes"><button type="button" data-ccm="${e.id}" aria-label="Tirar uma peça">−</button><button type="button" data-ccz="${e.id}">Não tem</button><button type="button" data-cce="${e.id}" aria-label="Digitar a quantidade">✎</button></div></div>`}
 function topoConta(){const g=grupoConta(),f=feitosConta(g);const a=$('#ctAnel');if(!a)return;
   a.innerHTML=anelConta(f,g.length)+`<div><b class="num">${f}</b><span>de ${g.length}</span></div>`;
-  $$('[data-ccat]').forEach(b=>{const c=b.dataset.ccat,l=c==='Tudo'?S.est:S.est.filter(e=>e.cat===c),k=feitosConta(l);b.querySelector('small').textContent=k+'/'+l.length;b.querySelector('i').style.width=(l.length?k/l.length*100:0)+'%';b.classList.toggle('ok',k===l.length&&l.length>0)})}
+  $$('[data-ccat]').forEach(b=>{const c=b.dataset.ccat,l=c==='Tudo'?S.est:S.est.filter(e=>e.cat===c),k=feitosConta(l);b.querySelector('small').textContent=k+'/'+l.length;b.querySelector('i').style.width=(l.length?k/l.length*100:0)+'%';b.classList.toggle('ok',k===l.length&&l.length>0)});
+  $$('[data-cloc]').forEach(b=>{const c=b.dataset.cloc,l=c===''?S.est:c==='*'?S.est.filter(e=>!e.l):S.est.filter(e=>e.l===c),k=feitosConta(l);b.querySelector('small').textContent=k+'/'+l.length;b.querySelector('i').style.width=(l.length?k/l.length*100:0)+'%';b.classList.toggle('ok',k===l.length&&l.length>0)})}
 function renderConta(){
   const box=$('#cnt-contar');
   if(!S.est.length){box.innerHTML='<div class="panel"><div class="empty">Estoque vazio. Importe a planilha em Gestão.</div></div>';return}
   const g=grupoConta();
   if(contaFim){const f=feitosConta(g),falta=g.length-f;
     box.innerHTML=`<div class="panel conta fim-conta"><div class="fim-ic">${falta?'👍':'🎉'}</div><h2 style="justify-content:center;font-size:24px;margin:0">${falta?'Boa! Quase lá':'Pronto! Tudo contado'}</h2>
-      <p style="margin:0;font-size:16px">Você contou <b>${f}</b> de ${g.length} produtos${contaCat==='Tudo'?'':' de <b>'+esc(contaCat)+'</b>'}.</p>
+      <p style="margin:0;font-size:16px">Você contou <b>${f}</b> de ${g.length} produtos${nomeParte()?' de <b>'+esc(nomeParte())+'</b>':''}.</p>
       ${falta?`<button class="btn pri big" type="button" id="ctFaltam">Mostrar os ${falta} que faltam</button>`:''}
       <button class="btn big${falta?'':' pri'}" type="button" id="ctOutra">Contar outra parte</button>
       <button class="btn big" type="button" id="ctConf">Ver o que não bateu (dono)</button></div>`;
     if(!falta)confeteConta();
     if($('#ctFaltam'))$('#ctFaltam').onclick=()=>{contaFim=false;contaFalta=true;renderConta()};
-    $('#ctOutra').onclick=()=>{contaFim=false;contaFalta=false;contaCat='Tudo';renderConta()};$('#ctConf').onclick=()=>{contaFim=false;setModoConta('conferir')};return}
+    $('#ctOutra').onclick=()=>{contaFim=false;contaFalta=false;contaCat='Tudo';contaLoc='';renderConta()};$('#ctConf').onclick=()=>{contaFim=false;setModoConta('conferir')};return}
   const lst=ordemConta(g).filter(e=>(!contaFalta||S.cnt[e.id]==null)&&(!contaBusca||chave(e.p+' '+e.m+' '+e.t+' '+e.cat).includes(chave(contaBusca))));
   box.innerHTML=`<div class="panel prat">
     <div class="prat-top"><div class="prat-anel" id="ctAnel"></div>
       <div class="prat-tit"><h2>Toque no produto <u>uma vez para cada peça</u> que está na sua mão</h2><p class="note">Errou? Toque no <b>−</b>. Não achou nenhuma? <b>Não tem</b>. Muitas peças? <b>✎</b> e digite. Tudo é salvo na hora.</p></div></div>
-    <div class="prat-cats" role="group" aria-label="Partes do estoque">${['Tudo',...CATS()].map(c=>`<button type="button" data-ccat="${esc(c)}" aria-pressed="${c===contaCat}"><span>${esc(c)}</span><small class="num"></small><i></i></button>`).join('')}</div>
+    <div class="prat-modo"><div class="seg" role="group" aria-label="Contar por"><button type="button" data-cpor="cat" aria-pressed="${contaPor==='cat'}">🗂️ Por categoria</button><button type="button" data-cpor="loc" aria-pressed="${contaPor==='loc'}">📍 Por local</button></div>
+      <label class="chk prat-ver"><input type="checkbox" id="ctVer"${contaVer?' checked':''}> 👁️ Mostrar o que já tinha</label></div>
+    ${contaPor==='cat'?`<div class="prat-cats" role="group" aria-label="Partes do estoque">${['Tudo',...CATS()].map(c=>`<button type="button" data-ccat="${esc(c)}" aria-pressed="${c===contaCat}"><span>${esc(c)}</span><small class="num"></small><i></i></button>`).join('')}</div>`
+    :`<div class="prat-cats prat-locs" role="group" aria-label="Locais">${[['','Tudo'],...LOCAIS().map(l=>[l,'📍 '+l]),['*','Sem local']].map(([k,t])=>`<button type="button" data-cloc="${esc(k)}" aria-pressed="${k===contaLoc}"><span>${esc(t)}</span><small class="num"></small><i></i></button>`).join('')}<button type="button" class="loc-novo" data-clocnovo>＋ Novo local</button></div>
+      ${contaLoc&&contaLoc!=='*'?`<div class="loc-cab"><b class="loc-cod">📍 ${esc(contaLoc)}</b><span class="note">Conte só o que está neste lugar.</span><button class="btn sm" type="button" id="locPoeBt">${locAbre?'✓ Pronto':'＋ Colocar produto aqui'}</button></div>
+        ${locAbre?`<div class="loc-poe"><input class="inp" id="locPoeQ" placeholder="Qual produto está no ${esc(contaLoc)}? (ex.: A15, carregador)" value="${esc(locPoe)}" autocomplete="off"><div class="loc-res" id="locRes"></div></div>`:''}`
+      :!LOCAIS().length?`<div class="loc-ajuda"><b>Organize por lugar 📦</b><p>Dê um código para cada prateleira, gaveta ou caixa (ex.: <b>A1</b>, <b>A2</b>, <b>B1</b>). Toque em <b>＋ Novo local</b> e coloque os produtos nele. Depois é só escolher o local e contar o que tem ali.</p></div>`:''}`}
     <div class="row-f prat-filtro"><input id="ctBusca" class="inp" placeholder="Achar: modelo, cor ou produto (ex.: A15)" value="${esc(contaBusca)}" autocomplete="off" aria-label="Achar produto" style="flex:1 1 220px"><label class="chk"><input type="checkbox" id="ctFalta"${contaFalta?' checked':''}> só os que faltam</label></div>
     <div class="prat-grade" id="ctGrade">${lst.map(cartaoConta).join('')||`<div class="empty">${contaFalta?'Tudo desta parte já foi contado! 🎉':'Nenhum produto com esse nome.'}</div>`}</div>
-    <div class="prat-pe"><button class="btn pri big" type="button" id="ctFim">Terminei ${contaCat==='Tudo'?'a contagem':'“'+esc(contaCat)+'”'}</button></div></div>`;
+    <div class="prat-pe"><button class="btn pri big" type="button" id="ctFim">Terminei ${nomeParte()?'“'+esc(nomeParte())+'”':'a contagem'}</button></div></div>`;
   topoConta();
   $$('[data-ccat]').forEach(b=>b.onclick=()=>{contaCat=b.dataset.ccat;renderConta()});
+  $$('[data-cpor]').forEach(b=>b.onclick=()=>{contaPor=b.dataset.cpor;locPoe='';locAbre=false;try{localStorage.setItem('dkm-conta-por',contaPor)}catch(e){}renderConta()});
+  $('#ctVer').onchange=e=>{contaVer=e.target.checked;try{localStorage.setItem('dkm-conta-ver',contaVer?'1':'0')}catch(x){}renderConta()};
+  $$('[data-cloc]').forEach(b=>b.onclick=()=>{contaLoc=b.dataset.cloc;locPoe='';locAbre=false;renderConta()});
+  const nv=$('[data-clocnovo]');if(nv)nv.onclick=()=>{const box=nv.parentElement;nv.outerHTML=`<span class="loc-novo-f"><input class="inp" id="locNovo" maxlength="8" placeholder="Ex.: A1" autocomplete="off"><button class="btn sm pri" type="button" id="locNovoOk">Criar</button></span>`;
+    const i=$('#locNovo');i.focus();const ok=()=>{const c=normLoc(i.value);if(!c){i.focus();return}contaLoc=c;locPoe='';locAbre=!LOCAIS().includes(c);renderConta();const q=$('#locPoeQ');if(q)q.focus()};
+    i.oninput=()=>{i.value=normLoc(i.value)};i.onkeydown=e=>{if(e.key==='Enter')ok();if(e.key==='Escape')renderConta()};$('#locNovoOk').onclick=ok};
+  const pb=$('#locPoeBt');if(pb)pb.onclick=()=>{locAbre=!locAbre;locPoe='';renderConta();const q=$('#locPoeQ');if(q)q.focus()};
+  const lq=$('#locPoeQ');if(lq){const res=()=>{const t=chave(lq.value);const L=t?S.est.filter(e=>e.l!==contaLoc&&chave(e.p+' '+e.m+' '+e.t+' '+e.cat).includes(t)).slice(0,30):[];
+      $('#locRes').innerHTML=t?(L.map(e=>`<button type="button" data-lpoe="${e.id}"><b>${esc(nz(e.m)||cap(e.p))}</b><span>${esc(nz(e.m)?cap(e.p):e.cat)}${nz(e.t)?' · '+esc(cap(e.t)):''}${e.l?' · 📍'+esc(e.l):''}</span><em>＋</em></button>`).join('')||'<p class="note">Nada com esse nome.</p>'):'<p class="note">Digite para achar o produto e toque para colocar no '+esc(contaLoc)+'.</p>'};
+    lq.oninput=()=>{locPoe=lq.value;res()};res();
+    $('#locRes').onclick=ev=>{const b=ev.target.closest('[data-lpoe]');if(!b)return;const id=+b.dataset.lpoe;b.disabled=true;b.classList.add('foi');
+      poeLocal(id,contaLoc).then(()=>{CC_NOVO=id;setTimeout(()=>{renderConta();const q=$('#locPoeQ');if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(e){}}},300)})}}
   const bu=$('#ctBusca');bu.oninput=()=>{contaBusca=bu.value;const p=bu.selectionStart;renderConta();const n=$('#ctBusca');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
   $('#ctFalta').onchange=e=>{contaFalta=e.target.checked;renderConta()};
   $('#ctFim').onclick=()=>{contaFim=true;renderConta();$('#cnt-contar').scrollIntoView({block:'start',behavior:'smooth'})};
   const gr=$('#ctGrade');
   gr.onclick=ev=>{const b=ev.target.closest('button');const card=ev.target.closest('[data-ccid]');if(!card||ev.target.closest('input'))return;const id=+card.dataset.ccid;
+    if(b&&b.dataset.ccl){escolheLocal(card,id);return}
+    if(b&&b.dataset.lok!=null){return}
     if(b){if(b.dataset.ccm){const v=S.cnt[id];if(v!=null)mudaConta(id,v>0?v-1:null,-1)}
       else if(b.dataset.ccz)mudaConta(id,0,0);
       else if(b.dataset.cce)digitaConta(card,id);return}
@@ -2252,9 +2308,17 @@ function renderConta(){
 function mudaConta(id,v,d){setC(id,v);const card=$(`[data-ccid="${id}"]`);if(!card)return;
   card.classList.toggle('nao',v==null);card.classList.toggle('zero',v===0);card.classList.toggle('sim',v!=null&&v>0);
   const n=card.querySelector('.cc-n');n.textContent=v==null?'?':v;n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');
+  {const tt=card.querySelector('.cc-tinha'),e=S.est.find(x=>x.id===id);if(tt&&e){const t=document.createElement('div');t.innerHTML=tinhaConta(e);tt.replaceWith(t.firstElementChild)}}
   if(d>0){const f=document.createElement('span');f.className='cc-mais';f.textContent='+1';card.appendChild(f);setTimeout(()=>f.remove(),650)}
   try{navigator.vibrate&&navigator.vibrate(d>0?12:[8,40,8])}catch(e){}
   topoConta()}
+function escolheLocal(card,id){const e=S.est.find(x=>x.id===id);if(!e)return;const ac=card.querySelector('.cc-acoes');const L=LOCAIS();
+  ac.outerHTML=`<div class="cc-lp"><div class="cc-lpl">${L.map(l=>`<button type="button" data-lok="${esc(l)}" aria-pressed="${e.l===l}">${esc(l)}</button>`).join('')}${e.l?'<button type="button" data-lok="" class="tira">sem local</button>':''}</div><input class="inp" maxlength="8" placeholder="Novo: ex. A1" aria-label="Novo local"></div>`;
+  const lp=card.querySelector('.cc-lp'),i=lp.querySelector('input');i.oninput=()=>{i.value=normLoc(i.value)};
+  const fim=async loc=>{await poeLocal(id,loc);const t=document.createElement('div');t.innerHTML=cartaoConta(e);const n=t.firstElementChild;card.replaceWith(n);if(contaPor==='loc'&&contaLoc&&e.l!==contaLoc){n.classList.add('saiu');setTimeout(()=>{renderConta()},450)}else if(contaPor==='loc'&&!LOCAIS().every(x=>$(`[data-cloc="${x}"]`)))renderConta();else topoConta();toast(loc?`📍 ${cap(e.p)} ${nz(e.m)} → ${normLoc(loc)}`:'Local tirado')};
+  lp.onclick=ev=>{ev.stopPropagation();const b=ev.target.closest('[data-lok]');if(b)fim(b.dataset.lok)};
+  i.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();if(i.value)fim(i.value)}if(ev.key==='Escape'){const t=document.createElement('div');t.innerHTML=cartaoConta(e);card.replaceWith(t.firstElementChild)}};
+  if(!L.length)i.focus()}
 function digitaConta(card,id){const n=card.querySelector('.cc-n');n.innerHTML=`<input type="number" min="0" inputmode="numeric" value="${S.cnt[id]??''}" aria-label="Quantidade">`;const i=n.querySelector('input');i.focus();i.select();
   const ok=()=>{if(!i.isConnected)return;const t=i.value.trim();mudaConta(id,t===''?null:Math.max(0,parseInt(t)||0),0)};
   i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}if(e.key==='Escape'){mudaConta(id,S.cnt[id]??null,0)}};i.onblur=ok}
