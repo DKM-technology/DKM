@@ -995,6 +995,18 @@ button.es-foto{border:0;padding:0;cursor:pointer}
 .prat-cats .cat-mais small{font-size:11px;font-weight:700;margin-top:2px}
 .es-chips .cat-mais{border:1.5px dashed var(--accent);color:var(--accent);font-weight:800;background:transparent}
 .es-marca{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:2px;vertical-align:1px}
+
+/* cortar a foto */
+.corte{position:fixed;inset:0;z-index:210;background:#0b0b12;color:#fff;display:flex;flex-direction:column;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.ct-top{width:100%;max-width:560px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}.ct-top b{font-size:16px}
+.ct-top button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+.ct-palco{position:relative;width:min(92vw,62vh,560px);aspect-ratio:1;overflow:hidden;background:#fff;border-radius:6px;touch-action:none;cursor:grab;box-shadow:0 0 0 2px #fff}
+.ct-palco img{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none;transform-origin:0 0}
+.ct-grade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.2%,rgba(255,255,255,.55) 33.3%,rgba(255,255,255,.55) 33.5%,transparent 33.6%,transparent 66.5%,rgba(255,255,255,.55) 66.6%,rgba(255,255,255,.55) 66.8%,transparent 66.9%),linear-gradient(transparent 33.2%,rgba(255,255,255,.55) 33.3%,rgba(255,255,255,.55) 33.5%,transparent 33.6%,transparent 66.5%,rgba(255,255,255,.55) 66.6%,rgba(255,255,255,.55) 66.8%,transparent 66.9%)}
+.ct-dica{margin:0;font-size:12.5px;opacity:.75;text-align:center}
+.ct-zoom{width:min(92vw,560px);accent-color:#8b5cf6}
+.ct-bts{display:flex;gap:10px;width:min(92vw,560px);margin-top:auto}.ct-bts .btn{flex:1;justify-content:center;padding:14px;font-size:15px}
+.corte .btn:not(.pri){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
 </style>
 </head>
 <body>
@@ -1797,10 +1809,41 @@ function pegaFoto(){return new Promise(async res=>{
     ov.classList.add('flash');c.toBlob(b=>setTimeout(()=>fim(b),180),'image/jpeg',.88)};
   try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:1280}},audio:false});v.srcObject=st;await v.play().catch(()=>{});ov.querySelector('.cam-msg').remove()}
   catch(e){ov.querySelector('.cam-msg').innerHTML='Não deu para abrir a câmera aqui.<br><small>Use a <b>Galeria</b> ou libere a câmera para este site.</small>'}})}
+/* cortar a foto antes de salvar: arraste para mover, pinça ou barra para aproximar, girar */
+function cortaFoto(arquivo){return new Promise(res=>{const url=URL.createObjectURL(arquivo);const img=new Image();
+  img.onerror=()=>{URL.revokeObjectURL(url);toast('Não consegui abrir essa foto');res(null)};
+  img.onload=()=>{let src=img,rot=0;const ov=document.createElement('div');ov.className='corte';
+    ov.innerHTML=`<div class="ct-top"><button type="button" class="ct-x" data-ctx>✕</button><b>Ajuste a foto</b><button type="button" class="ct-gira" data-ctgira title="Girar">↻</button></div>
+      <div class="ct-palco"><img alt=""><i class="ct-grade"></i></div><p class="ct-dica">Arraste para mover · use dois dedos ou a barra para aproximar</p>
+      <input type="range" class="ct-zoom" min="0" max="100" value="0" aria-label="Aproximar">
+      <div class="ct-bts"><button type="button" class="btn" data-ctinteira>Usar inteira</button><button type="button" class="btn pri" data-ctok>✂️ Cortar e usar</button></div>`;
+    document.body.appendChild(ov);document.body.style.overflow='hidden';const palco=ov.querySelector('.ct-palco'),im=ov.querySelector('img'),zoom=ov.querySelector('.ct-zoom');
+    let S=0,W=0,H=0,sMin=1,sMax=4,sc=1,x=0,y=0;
+    const aplica=()=>{im.style.width=W*sc+'px';im.style.height=H*sc+'px';im.style.transform=`translate(${x}px,${y}px)`};
+    const prende=()=>{const w=W*sc,h=H*sc;x=w>=S?Math.min(0,Math.max(S-w,x)):(S-w)/2;y=h>=S?Math.min(0,Math.max(S-h,y)):(S-h)/2};
+    const zoomPara=(n,cx=S/2,cy=S/2)=>{n=Math.max(sMin,Math.min(sMax,n));const k=n/sc;x=cx-(cx-x)*k;y=cy-(cy-y)*k;sc=n;prende();aplica();zoom.value=Math.round((sc-sMin)/(sMax-sMin)*100)};
+    const prepara=()=>{S=palco.clientWidth;W=src.width||src.naturalWidth;H=src.height||src.naturalHeight;im.src=src.toDataURL?src.toDataURL('image/jpeg',.9):url;
+      sMin=Math.min(S/W,S/H);const cobre=Math.max(S/W,S/H);sMax=cobre*4;sc=cobre;x=(S-W*sc)/2;y=(S-H*sc)/2;aplica();zoom.value=Math.round((sc-sMin)/(sMax-sMin)*100)};
+    requestAnimationFrame(prepara);
+    zoom.oninput=()=>zoomPara(sMin+(sMax-sMin)*zoom.value/100);
+    const pts=new Map();let d0=0,s0=1;
+    palco.onpointerdown=e=>{palco.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const[a,b]=[...pts.values()];d0=Math.hypot(a.x-b.x,a.y-b.y);s0=sc}};
+    palco.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;if(pts.size===1){x+=e.clientX-p.x;y+=e.clientY-p.y;prende();aplica()}
+      pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const[a,b]=[...pts.values()],r=palco.getBoundingClientRect();zoomPara(s0*Math.hypot(a.x-b.x,a.y-b.y)/d0,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)}};
+    const solta=e=>{pts.delete(e.pointerId)};palco.onpointerup=solta;palco.onpointercancel=solta;
+    palco.onwheel=e=>{e.preventDefault();const r=palco.getBoundingClientRect();zoomPara(sc*(e.deltaY<0?1.1:.9),e.clientX-r.left,e.clientY-r.top)};
+    ov.querySelector('[data-ctgira]').onclick=()=>{rot=(rot+90)%360;const c=document.createElement('canvas'),w=img.naturalWidth,h=img.naturalHeight;const vira=rot%180!==0;c.width=vira?h:w;c.height=vira?w:h;const g=c.getContext('2d');g.translate(c.width/2,c.height/2);g.rotate(rot*Math.PI/180);g.drawImage(img,-w/2,-h/2);src=c;prepara()};
+    const fim=b=>{URL.revokeObjectURL(url);ov.remove();document.body.style.overflow='';res(b)};
+    ov.querySelector('[data-ctx]').onclick=()=>fim(null);
+    const gera=inteira=>{const N=900,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);
+      if(inteira){const k=Math.min(N/W,N/H);g.drawImage(src,(N-W*k)/2,(N-H*k)/2,W*k,H*k)}else{const k=N/S;g.drawImage(src,x*k,y*k,W*sc*k,H*sc*k)}
+      c.toBlob(b=>fim(b),'image/jpeg',.88)};
+    ov.querySelector('[data-ctok]').onclick=()=>gera(false);ov.querySelector('[data-ctinteira]').onclick=()=>gera(true)};
+  img.src=url})}
 const blocoFoto=(url,id)=>`<div class="fo-box" ${id?`data-foid="${id}"`:''}><div class="fo-prev">${url?`<img src="${esc(url)}" alt="">`:'<span>📷<br>sem foto</span>'}</div><div class="fo-bts"><button class="btn sm pri" type="button" data-focam>📸 Tirar foto</button><button class="btn sm" type="button" data-fogal>🖼️ Da galeria</button><small class="note" data-fost>A foto aparece aqui e na vitrine.</small></div></div>`;
 /* liga o bloco de foto: produto que já existe sobe na hora; produto novo sobe ao salvar */
 function ligaFoto(box,e,poe){const prev=box.querySelector('.fo-prev'),st=box.querySelector('[data-fost]');
-  const usa=async f=>{if(!f)return;prev.innerHTML=`<img src="${URL.createObjectURL(f)}" alt=""><em>nova</em>`;
+  const usa=async f=>{if(!f)return;f=await cortaFoto(f);if(!f)return;prev.innerHTML=`<img src="${URL.createObjectURL(f)}" alt=""><em>nova</em>`;
     if(e){st.textContent='Enviando a foto…';prev.classList.add('subindo');try{await fotoProduto(e,f);st.textContent='✅ Foto salva';prev.querySelector('em').textContent='salva';toast(`📷 Foto de ${cap(e.p)} ${nz(e.m)} salva`)}catch(er){st.textContent='❌ '+msgErro(er);toast('A foto não subiu: '+msgErro(er))}prev.classList.remove('subindo')}
     else{poe(f);st.textContent='A foto sobe quando você cadastrar.'}};
   box.querySelector('[data-focam]').onclick=async()=>usa(await pegaFoto());box.querySelector('[data-fogal]').onclick=async()=>usa(await escolheArquivo(false))}
@@ -1849,7 +1892,7 @@ function ligaEst(box){
     const poe=q=>{q=Math.max(0,q);i.value=q;c.classList.toggle('zero',q<=0);c.classList.toggle('acaba',q===1);i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');salvaQtdEst(e,q)};
     c.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>poe(e.qt+ +b.dataset.eq));i.onchange=()=>poe(parseInt(i.value)||0);i.onfocus=()=>i.select();
     c.querySelector('[data-eed]').onclick=()=>{EST.ed=e.id;renderEstoque()};
-    c.querySelector('[data-esfoto]').onclick=async()=>{const a=await pegaFoto();if(!a)return;const fb=c.querySelector('.es-foto');fb.innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><i class="es-sobe"></i>`;
+    c.querySelector('[data-esfoto]').onclick=async()=>{let a=await pegaFoto();if(!a)return;a=await cortaFoto(a);if(!a)return;const fb=c.querySelector('.es-foto');fb.innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><i class="es-sobe"></i>`;
       busy(null,async()=>{await fotoProduto(e,a);toast(`📷 Foto de ${cap(e.p)} ${nz(e.m)} salva`);renderEstoque()})}});
   const f=box.querySelector('.es-form');if(!f)return;const id=+f.dataset.fid||null,e=id&&S.est.find(x=>x.id===id);const g=k=>f.querySelector(`[data-ef="${k}"]`);
   f.querySelectorAll('[data-efx]').forEach(b=>b.onclick=()=>{EST.ed=null;EST_FOTO=null;renderEstoque()});
