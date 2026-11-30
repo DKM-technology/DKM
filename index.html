@@ -943,6 +943,33 @@ html.menos-mov .ms-caixa,html.menos-mov .ms-fundo{transition:none}html.menos-mov
 .ctn-sug{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.ctn-sug:empty{display:none}
 .ctn-sug button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 11px;font-size:13px;cursor:pointer}
 .ctn-sug button:active{background:var(--accent);color:#fff}.ctn-sug .note{align-self:center;font-size:11.5px}
+
+/* estoque */
+.es-barra .es-chips{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.es-chips:empty{display:none}
+.es-chips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.es-chips button small{color:var(--muted);font-size:11px}.es-chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.es-chips button[aria-pressed="true"] small{color:inherit;opacity:.7}
+.es-lista{display:grid;gap:8px}
+.es{display:grid;grid-template-columns:48px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);animation:entraEnc .3s ease-out both;animation-delay:calc(var(--i,0) * 18ms)}
+.es.zero{border-left:5px solid #e5484d}.es.acaba{border-left:5px solid var(--warn)}.es.chegou{box-shadow:0 0 0 3px var(--accent)}
+.es-foto{width:48px;height:48px;border-radius:12px;overflow:hidden;background:var(--surface-2);display:grid;place-items:center;font-weight:800;color:var(--muted)}.es-foto img{width:100%;height:100%;object-fit:cover}
+.es-n{display:grid;gap:2px;min-width:0}.es-n b{font-size:14.5px}.es-n b em{font-style:normal;color:var(--accent)}.es-n>span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.es-loc{font-style:normal;font-weight:700;color:var(--accent)}.es-p b{color:var(--ink);font-weight:700}.es-p i{font-style:normal;font-weight:700;color:var(--good)}.es-p i.baixa{color:var(--warn)}
+.es-q{display:grid;grid-template-columns:36px 52px 36px;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);overflow:hidden}
+.es-q button{height:38px;border:0;background:transparent;font-size:19px;cursor:pointer;color:var(--ink)}.es-q button:active{background:var(--line)}
+.es-q input{width:100%;border:0;background:transparent;text-align:center;font-weight:800;font-size:17px;color:var(--ink);padding:0}.es.zero .es-q input{color:#e5484d}
+.es-q input.pop{animation:popN .3s}@keyframes popN{50%{transform:scale(1.3)}}
+@media (max-width:560px){.es{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"f n e" "f q q"}.es-foto{grid-area:f;width:44px;height:44px;align-self:start}.es-n{grid-area:n}.es-ed{grid-area:e;align-self:start}.es-q{grid-area:q;justify-self:start}}
+.es-form{border:1.5px solid var(--accent);border-radius:16px;padding:14px;display:grid;gap:12px;background:color-mix(in srgb,var(--accent) 5%,var(--surface));position:relative}
+.es-mg{font-size:13px;color:var(--muted)}.es-mg b{color:var(--ink)}.es-mg b.baixa{color:var(--warn)}.es-conf:empty{display:none}
+/* contagem: perdi / deixei de ganhar */
+.res-cnt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media (max-width:700px){.res-cnt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res-cnt.ok{display:block;padding:12px 14px;border-radius:14px;background:var(--good-soft);color:var(--good);font-weight:700}
+.rc-i{display:grid;gap:2px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
+.rc-i i{font-style:normal;font-size:20px}.rc-i span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.rc-i b{font-size:20px}.rc-i small{font-size:11.5px;color:var(--muted);line-height:1.3}
+.rc-i.perdi b{color:#e5484d}.rc-i.deixei b{color:var(--warn)}.rc-i.achei b{color:var(--good)}.rc-i.saldo.neg{border-color:color-mix(in srgb,#e5484d 45%,var(--line))}.rc-i.saldo.neg b{color:#e5484d}.rc-i.saldo.pos b{color:var(--good)}
+.ac-h{display:grid;gap:6px;padding:10px 0;border-bottom:1px dashed var(--line)}.ac-h>div:first-child{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ac-v{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.ac-it summary{cursor:pointer;font-size:12.5px;color:var(--accent)}.ac-it>div{display:flex;justify-content:space-between;font-size:12.5px;padding:2px 0}.ac-it .neg{color:#e5484d}.ac-it .pos{color:var(--good)}
 </style>
 </head>
 <body>
@@ -1136,6 +1163,14 @@ html.menos-mov .ms-caixa,html.menos-mov .ms-fundo{transition:none}html.menos-mov
     </section>
 
     <!-- COMPRAS (RC) -->
+    <section id="v-estoque" class="view" hidden>
+      <div class="head"><div><h1>Estoque</h1><p>Tudo o que você tem: quantidade, custo, venda e onde fica. Toque no − e + para ajustar na hora.</p></div><button class="btn pri" type="button" id="estNovo">+ Novo produto</button></div>
+      <div class="tiles" id="estTiles"></div>
+      <div class="panel vn-barra es-barra"><input class="inp" id="estQ" type="search" placeholder="Buscar produto, modelo, cor ou local" autocomplete="off">
+        <div class="seg" role="group" aria-label="Ordenar"><button type="button" data-eord="nome">A-Z</button><button type="button" data-eord="qtd">Mais peças</button><button type="button" data-eord="valor">Mais valor</button><button type="button" data-eord="local">Local</button></div>
+        <div class="es-chips" id="estCats"></div><div class="es-chips" id="estLocs"></div><span class="note vn-res" id="estRes"></span></div>
+      <div class="es-lista" id="estLista"></div>
+    </section>
     <section id="v-compras" class="view" hidden>
       <div class="head"><div><h1>Compras</h1><p>Tire foto da nota, do cupom, das embalagens ou da lista. O Claude lê e você confere antes de entrar no estoque.</p></div><span class="chip" id="rcMes"></span></div>
       <div class="tiles" id="rcTiles"></div>
@@ -1191,6 +1226,7 @@ html.menos-mov .ms-caixa,html.menos-mov .ms-fundo{transition:none}html.menos-mov
       <div class="row-f" style="justify-content:space-between;align-items:center"><p class="note">Aqui o dono vê o que bateu e o que não bateu com o sistema, e acerta o estoque.</p><span class="chip" id="cntData"></span></div>
       <div class="cnt-top" id="cntKpi"></div>
       <div class="panel" id="cntDifs"></div>
+      <details class="panel" id="cntHist"><summary class="cnt-sum">📜 Acertos anteriores</summary><div id="cntHistL"></div></details>
       <div class="panel">
         <details id="cntTudo"><summary class="cnt-sum">Ver a lista completa (todos os produtos)</summary>
         <div class="row-f" style="margin:12px 0">
@@ -1461,7 +1497,7 @@ async function carregar(){
     try{const dp=await sb.from('despesas').select('*').order('data',{ascending:false}).limit(500);if(dp.error)throw dp.error;S.desp=dp.data.map(x=>({...x,valor:+x.valor}));S.finOk=true}catch(x){S.desp=[];S.finOk=false}
     S.cnt={};c.data.forEach(x=>S.cnt[x.produto_id]=x.contado);
     S.cntDt=c.data.reduce((a,x)=>!a||x.atualizado_em<a?x.atualizado_em:a,null);
-    const cf=Object.fromEntries(g.data.map(x=>[x.chave,x.valor]));S.meta=+cf.meta_ano||100000;S.encCfg=cf.encomendas||null;S.sug=Array.isArray(cf.sugestao)?cf.sugestao:[];
+    const cf=Object.fromEntries(g.data.map(x=>[x.chave,x.valor]));S.acertos=Array.isArray(cf.acertos)?cf.acertos:[];S.meta=+cf.meta_ano||100000;S.encCfg=cf.encomendas||null;S.sug=Array.isArray(cf.sugestao)?cf.sugestao:[];
     S.compras=cp.data;S.carregadoEm=new Date();
     S.clientes=Object.fromEntries(cl.data.map(x=>[chave(x.nome),x]));S.cupons=cu.data;S.precos=mergePrecos(cf.precos);S.cli=calcClientes();
     renderAll();carregarCatalogo();carregarEncomendas();
@@ -1481,6 +1517,7 @@ const VIEWS=[
  {id:'cupons',nome:'Cupons',mob:false,ic:'<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>'},
  {id:'parceiros',nome:'Parceiros',mob:false,ic:'<path d="M2 12l4-4 4 2 4-3 4 3 4-2"/><path d="M6 8v5l4 4 2-1 2 1 4-4V8"/><path d="M10 17l-1.5 1.5M14 17l1.5 1.5"/>'},
  {id:'financeiro',nome:'Financeiro',mob:false,ic:'<path d="M3 7h18v12H3z"/><path d="M3 11h18"/><circle cx="16.5" cy="15" r="1.3"/><path d="M7 4h10"/>'},
+ {id:'estoque',nome:'Estoque',mob:false,ic:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="M7.5 5.5l9 5"/>'},
  {id:'compras',nome:'Compras',ic:'<path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>'},
  {id:'contagem',nome:'Contagem',ic:'<path d="M9 4h6v3H9zM6 5H5v16h14V5h-1M9 12l2 2 4-4M9 17h6"/>'},
  {id:'catalogo',nome:'Catálogo',mob:false,ic:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/>'},
@@ -1711,6 +1748,75 @@ async function renomeiaCliente(velho,novoTxt){const novo=chave(novoTxt),pat=Stri
   if(antigo&&chave(antigo.nome)!==novo)must(await sb.from('clientes').delete().eq('nome',antigo.nome));
   else if(antigo&&antigo.nome!==novo)await sb.from('clientes').update({nome:novo}).eq('nome',antigo.nome)}
 function contaN(el,para){if(MENOS_MOV()||!para){el.textContent=para;return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/700);el.textContent=Math.round(para*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+/* ===== ESTOQUE: tudo que tem, com quantidade, custo, venda e local — editar na hora ===== */
+let EST={q:'',cat:'Todas',loc:'',f:'todos',ord:'nome',lim:60,ed:null},estFila={};
+const estPeca=e=>e.qt>0?e.qt:0;
+function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
+  const pecas=L.reduce((a,e)=>a+estPeca(e),0),custo=L.reduce((a,e)=>a+estPeca(e)*e.c,0),venda=L.reduce((a,e)=>a+estPeca(e)*e.v,0),zer=L.filter(e=>e.qt<=0).length,aca=L.filter(e=>e.qt===1).length;
+  $('#estTiles').innerHTML=[{ic:'📦',lbl:'Peças no estoque',val:pecas,foot:`${L.length} produtos`,k:'todos',on:EST.f==='todos'},{ic:'💰',lbl:'Valor em custo',val:custo,fmt:'brl0',foot:'o que você pagou'},{ic:'🏷️',lbl:'Valor de venda',val:venda,fmt:'brl0',foot:`lucro previsto ${brl0(venda-custo)}`},
+    {ic:'⚠️',lbl:'Acabando',val:aca,foot:'só 1 peça',k:'acaba',on:EST.f==='acaba',cls:aca?'warn':''},{ic:'🚫',lbl:'Zerados',val:zer,foot:'sem peça',k:'zero',on:EST.f==='zero',cls:zer?'bad':''}].map(tileHTML).join('');
+  animaNums($('#estTiles'));$$('#estTiles [data-tk]').forEach(b=>b.onclick=()=>{EST.f=EST.f===b.dataset.tk&&b.dataset.tk!=='todos'?'todos':b.dataset.tk;EST.lim=60;renderEstoque()});
+  $('#estCats').innerHTML=['Todas',...CATS()].map(c=>`<button type="button" data-ecat="${esc(c)}" aria-pressed="${c===EST.cat}">${esc(c)}<small>${c==='Todas'?L.length:L.filter(e=>e.cat===c).length}</small></button>`).join('');
+  const locs=LOCAIS();$('#estLocs').innerHTML=locs.length?[['','📍 Todos os locais'],...locs.map(l=>[l,'📍 '+l]),['*','Sem local']].map(([k,t])=>`<button type="button" data-eloc="${esc(k)}" aria-pressed="${k===EST.loc}">${esc(t)}</button>`).join(''):'';
+  $$('[data-ecat]').forEach(b=>b.onclick=()=>{EST.cat=b.dataset.ecat;EST.lim=60;renderEstoque()});$$('[data-eloc]').forEach(b=>b.onclick=()=>{EST.loc=b.dataset.eloc;EST.lim=60;renderEstoque()});
+  $$('[data-eord]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.eord===EST.ord));
+  const q=chave(semAc(EST.q)).split(/\s+/).filter(Boolean),F={todos:()=>true,zero:e=>e.qt<=0,acaba:e=>e.qt===1};
+  const ORD={nome:(a,b)=>a.cat.localeCompare(b.cat)||a.p.localeCompare(b.p)||a.m.localeCompare(b.m,undefined,{numeric:true}),qtd:(a,b)=>b.qt-a.qt||a.p.localeCompare(b.p),valor:(a,b)=>b.qt*b.c-a.qt*a.c,local:(a,b)=>(a.l||'~').localeCompare(b.l||'~',undefined,{numeric:true})||a.p.localeCompare(b.p)};
+  const V=L.filter(e=>F[EST.f](e)&&(EST.cat==='Todas'||e.cat===EST.cat)&&(!EST.loc||(EST.loc==='*'?!e.l:e.l===EST.loc))&&q.every(w=>chave(semAc(e.p+' '+e.m+' '+e.t+' '+e.cat+' '+e.l)).includes(w))).sort(ORD[EST.ord]);
+  $('#estRes').innerHTML=`<b>${V.length}</b> produto${V.length===1?'':'s'} · <b class="num">${V.reduce((a,e)=>a+estPeca(e),0)}</b> peças · <span class="num">${brl(V.reduce((a,e)=>a+estPeca(e)*e.c,0))}</span> em custo`;
+  const novo=EST.ed==='novo'?formEst(null):'';
+  box.innerHTML=novo+(V.slice(0,EST.lim).map((e,i)=>EST.ed===e.id?formEst(e):cartaoEst(e,i)).join('')||(novo?'':'<div class="panel"><div class="empty">Nenhum produto com esse filtro.</div></div>'))+(V.length>EST.lim?`<button class="btn" type="button" id="estMais" style="justify-self:center">Ver mais ${Math.min(60,V.length-EST.lim)} de ${V.length-EST.lim}</button>`:'');
+  if($('#estMais'))$('#estMais').onclick=()=>{EST.lim+=60;renderEstoque()};ligaEst(box)}
+function cartaoEst(e,i){const mg=e.v>0?Math.round((e.v-e.c)/e.v*100):null,ft=fotoEst(e.id);
+  return `<article class="es${e.qt<=0?' zero':e.qt===1?' acaba':''}" style="--i:${Math.min(i,20)}" data-eid="${e.id}">
+    <div class="es-foto">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>${esc(iniciais(e.p))}</span>`}</div>
+    <div class="es-n"><b>${esc(cap(e.p))}${nz(e.m)?` <em>${esc(e.m)}</em>`:''}</b><span>${esc(e.cat)}${nz(e.t)?' · '+esc(cap(e.t)):''}${e.l?` · <i class="es-loc">📍${esc(e.l)}</i>`:''}</span>
+      <span class="es-p">custo <b class="num">${brl(e.c)}</b> · venda <b class="num">${brl(e.v)}</b>${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}</span></div>
+    <div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>
+    <button class="ic-bt es-ed" type="button" data-eed title="Editar">✏️</button></article>`}
+function formEst(e){const n=!e;e=e||{p:'',m:'',t:'',cat:EST.cat!=='Todas'?EST.cat:'',qt:1,c:0,v:0,l:EST.loc&&EST.loc!=='*'?EST.loc:''};
+  return `<article class="es-form" data-fid="${n?'':e.id}"><div class="ve-h"><b>${n?'＋ Novo produto':'✏️ Editar '+esc(cap(e.p))+' '+esc(e.m)}</b><button class="ic-bt" type="button" data-efx aria-label="Fechar">✕</button></div>
+    <div class="ctn-g"><div class="field"><label>Produto *</label><input class="inp" data-ef="p" value="${esc(cap(e.p))}" placeholder="Ex.: Película privacidade" autocomplete="off"><div class="ctn-sug" data-sug="p"></div></div>
+      <div class="field"><label>Modelo</label><input class="inp" data-ef="m" value="${esc(e.m)}" placeholder="Ex.: A15" autocomplete="off"></div>
+      <div class="field"><label>Cor</label><input class="inp" data-ef="t" value="${esc(cap(e.t))}" placeholder="opcional" autocomplete="off"></div>
+      <div class="field"><label>Categoria</label><input class="inp" data-ef="cat" value="${esc(e.cat)}" autocomplete="off"><div class="ctn-sug" data-sug="cat"></div></div>
+      <div class="field"><label>Quantidade</label><div class="ctn-q"><button type="button" data-efq="-1">−</button><input class="inp num" data-ef="qt" inputmode="numeric" value="${e.qt}"><button type="button" data-efq="1">+</button></div></div>
+      <div class="field"><label>Local</label><input class="inp" data-ef="l" value="${esc(e.l)}" placeholder="Ex.: A1" autocomplete="off" style="text-transform:uppercase"><div class="ctn-sug" data-sug="l"></div></div>
+      <div class="field"><label>Custo (R$)</label><input class="inp num" data-ef="c" inputmode="decimal" value="${e.c?String(e.c).replace('.',','):''}"></div>
+      <div class="field"><label>Venda (R$)</label><input class="inp num" data-ef="v" inputmode="decimal" value="${e.v?String(e.v).replace('.',','):''}"></div></div>
+    <div class="es-mg" data-emg></div><p class="note" data-emsg style="margin:0;color:var(--bad,#e5484d)"></p>
+    <div class="row-f" style="gap:8px"><button class="btn pri" type="button" data-esalva>${n?'Cadastrar':'Salvar'}</button><button class="btn" type="button" data-efx>Cancelar</button>${n?'':'<button class="btn danger" type="button" data-etira style="margin-left:auto">Tirar do estoque</button>'}</div><div class="es-conf"></div></article>`}
+async function salvaQtdEst(e,q){e.qt=Math.max(0,q);clearTimeout(estFila[e.id]);estFila[e.id]=setTimeout(async()=>{const r=await sb.from('produtos').update({qtd:e.qt,atualizado_em:new Date().toISOString()}).eq('id',e.id);if(r.error)toast('Não salvou: '+msgErro(r.error));else{renderSide&&renderSide();toast(`📦 ${cap(e.p)} ${nz(e.m)}: ${e.qt} peça${e.qt===1?'':'s'}`)}},600)}
+function ligaEst(box){
+  box.querySelectorAll('.es').forEach(c=>{const e=S.est.find(x=>x.id===+c.dataset.eid);if(!e)return;const i=c.querySelector('[data-eqi]');
+    const poe=q=>{q=Math.max(0,q);i.value=q;c.classList.toggle('zero',q<=0);c.classList.toggle('acaba',q===1);i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');salvaQtdEst(e,q)};
+    c.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>poe(e.qt+ +b.dataset.eq));i.onchange=()=>poe(parseInt(i.value)||0);i.onfocus=()=>i.select();
+    c.querySelector('[data-eed]').onclick=()=>{EST.ed=e.id;renderEstoque()}});
+  const f=box.querySelector('.es-form');if(!f)return;const id=+f.dataset.fid||null,e=id&&S.est.find(x=>x.id===id);const g=k=>f.querySelector(`[data-ef="${k}"]`);
+  f.querySelectorAll('[data-efx]').forEach(b=>b.onclick=()=>{EST.ed=null;renderEstoque()});
+  f.querySelectorAll('[data-efq]').forEach(b=>b.onclick=()=>{g('qt').value=Math.max(0,(parseInt(g('qt').value)||0)+ +b.dataset.efq)});
+  const mg=()=>{const c=dec(g('c').value)||0,v=dec(g('v').value)||0;f.querySelector('[data-emg]').innerHTML=v>0?`Lucro por peça: <b>${brl(v-c)}</b> · margem <b class="${(v-c)/v<.3?'baixa':''}">${Math.round((v-c)/v*100)}%</b>`:''};g('c').oninput=mg;g('v').oninput=mg;mg();
+  /* sugestões em botões (mesmo jeito do cadastro da contagem) */
+  const sg=(k,lista,ao)=>{const inp=g(k),bx=f.querySelector(`[data-sug="${k}"]`);const m=ev=>{const T=lista(),ig=T.some(x=>chave(x)===chave(inp.value)),fo=ev&&ev.type==='focus';const t=fo&&ig?'':chave(semAc(inp.value)),Lx=T.filter(x=>!t||chave(semAc(x)).includes(t));bx.innerHTML=(!fo&&ig&&Lx.length===1)?'':Lx.slice(0,10).map(x=>`<button type="button" data-sg="${esc(x)}">${esc(x)}</button>`).join('')};
+    inp.addEventListener('focus',m);inp.addEventListener('input',m);inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp)bx.innerHTML=''},150));bx.onmousedown=ev=>ev.preventDefault();bx.onclick=ev=>{const b=ev.target.closest('[data-sg]');if(!b)return;inp.value=b.dataset.sg;bx.innerHTML='';if(ao)ao()}};
+  const prods=[...new Set(S.est.map(x=>cap(x.p)))].sort();
+  const iguala=()=>{const o=S.est.find(x=>chave(x.p)===chave(g('p').value)&&x!==e);if(!o)return;if(!g('cat').value)g('cat').value=o.cat;if(!dec(g('c').value)&&o.c)g('c').value=String(o.c).replace('.',',');if(!dec(g('v').value)&&o.v)g('v').value=String(o.v).replace('.',',');mg()};
+  sg('p',()=>prods,iguala);sg('cat',CATS);sg('l',LOCAIS);g('l').addEventListener('input',()=>{g('l').value=normLoc(g('l').value)});g('p').addEventListener('blur',()=>{if(!e)iguala()});
+  if(!e)setTimeout(()=>g('p').focus(),60);
+  f.querySelector('[data-esalva]').onclick=ev=>busy(ev.currentTarget,async()=>{const msg=f.querySelector('[data-emsg]');msg.textContent='';
+    const P=g('p').value.trim().replace(/\s+/g,' ').toUpperCase(),M=g('m').value.trim().toUpperCase(),C=g('t').value.trim().toUpperCase(),L=normLoc(g('l').value),q=Math.max(0,parseInt(g('qt').value)||0);
+    if(!P){msg.textContent='Falta o nome do produto.';g('p').focus();return}
+    const dup=S.est.find(x=>x!==e&&chave(x.p)===chave(P)&&chave(x.m)===chave(M)&&chave(x.t)===chave(C));if(dup){msg.innerHTML=`Já existe <b>${esc(cap(dup.p))} ${esc(dup.m)}</b> no estoque. Mude o modelo ou a cor, ou edite o que já existe.`;return}
+    const row={produto:P,modelo:M,cor:C,categoria:g('cat').value.trim()||categoria(P),qtd:q,custo:dec(g('c').value)||0,venda:dec(g('v').value)||0,...(S.locOk?{local:L}:{})};
+    let r=e?await sb.from('produtos').update(row).eq('id',e.id).select().single():await sb.from('produtos').insert(row).select().single();
+    if(r.error&&/local/i.test(r.error.message||'')){delete row.local;S.locOk=false;r=e?await sb.from('produtos').update(row).eq('id',e.id).select().single():await sb.from('produtos').insert(row).select().single()}must(r);
+    const nid=e?e.id:r.data.id;if(!S.locOk)await poeLocal(nid,L);EST.ed=null;toast(e?'✏️ Produto atualizado':`✅ ${cap(P)} ${M} cadastrado`);await carregar();
+    setTimeout(()=>{const c=$(`.es[data-eid="${nid}"]`);if(c){c.classList.add('chegou');c.scrollIntoView({block:'center',behavior:'smooth'})}},150)});
+  const tb=f.querySelector('[data-etira]');if(tb)tb.onclick=()=>confirmBox(f.querySelector('.es-conf'),`Tirar <b>${esc(cap(e.p))} ${esc(e.m)}</b> do estoque? Ele some das listas (as vendas antigas continuam).`,'Tirar',()=>busy(null,async()=>{must(await sb.from('produtos').update({ativo:false}).eq('id',e.id));EST.ed=null;toast('Produto tirado do estoque');await carregar()}))}
+
+$('#estQ').oninput=()=>{EST.q=$('#estQ').value;EST.lim=60;renderEstoque()};
+$('#estNovo').onclick=()=>{EST.ed='novo';renderEstoque();$('#estLista').scrollIntoView({block:'start',behavior:'smooth'})};
+$$('[data-eord]').forEach(b=>b.onclick=()=>{EST.ord=b.dataset.eord;renderEstoque()});
 /* ===== Vendas: lista de tudo que foi vendido, com edição (o A receber, financeiro e clientes atualizam juntos) ===== */
 const q1=(s,c)=>(c||document).querySelector(s);
 let VEN={q:'',st:'todas',per:'mes',lim:30,ed:null,novo:[]};
@@ -2205,7 +2311,7 @@ function renderCompras(){
 
 /* ===== CONTAGEM ===== */
 let cntCat='Todas',cntF='todos';
-function cntStats(){let feitos=0,faltas=0,sobras=0,vd=0;S.est.forEach(e=>{const c=S.cnt[e.id];if(c==null)return;feitos++;const d=c-e.qt;if(d<0)faltas+=-d;if(d>0)sobras+=d;vd+=d*e.c});return{feitos,faltas,sobras,vd}}
+function cntStats(){let feitos=0,faltas=0,sobras=0,vd=0,perdaC=0,perdaV=0,sobraC=0,sobraV=0;S.est.forEach(e=>{const c=S.cnt[e.id];if(c==null)return;feitos++;const d=c-e.qt;if(d<0){faltas+=-d;perdaC+=-d*e.c;perdaV+=-d*e.v}if(d>0){sobras+=d;sobraC+=d*e.c;sobraV+=d*e.v}vd+=d*e.c});return{feitos,faltas,sobras,vd,perdaC,perdaV,lucroP:perdaV-perdaC,sobraC,sobraV}}
 const pc=n=>n+' peça'+(n===1?'':'s');
 function renderContagem(){
   const st=cntStats(),n=S.est.length||1,pct=Math.round(st.feitos/n*100);badge('contagem',st.feitos?pct+'%':'');
@@ -2220,6 +2326,8 @@ function renderContagem(){
   const q=$('#cq').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const vis=S.est.filter(e=>(cntCat==='Todas'||e.cat===cntCat)&&q.every(w=>(e.p+' '+e.m+' '+e.t).toLowerCase().includes(w))&&(cntF==='todos'||(cntF==='falta'&&S.cnt[e.id]==null)||(cntF==='dif'&&S.cnt[e.id]!=null&&S.cnt[e.id]!==e.qt)));
   renderContagem.vis=vis;renderDifs();
+  {const H=S.acertos||[];$('#cntHist').hidden=!H.length;$('#cntHistL').innerHTML=H.map(a=>`<div class="ac-h"><div><b>${new Date(a.em).toLocaleDateString('pt-BR')}</b><span class="note">${a.feitos} contados · faltaram ${a.faltas} · sobraram ${a.sobras}</span></div><div class="ac-v"><span>💸 perdeu <b class="num">${brl(a.perdaC)}</b></span><span>📉 deixou de ganhar <b class="num">${brl(a.lucroP)}</b></span>${a.sobraC?`<span>🎁 achou <b class="num">${brl(a.sobraC)}</b></span>`:''}</div>
+    ${(a.itens||[]).length?`<details class="ac-it"><summary>ver os ${a.itens.length} produtos</summary>${a.itens.map(i=>`<div><span>${esc(i.p)} ${esc(i.m||'')}</span><b class="num ${i.para<i.de?'neg':'pos'}">${i.de} → ${i.para}</b></div>`).join('')}</details>`:''}</div>`).join('')}
   $('#cntBody').innerHTML=vis.length?vis.map(e=>{const c=S.cnt[e.id];const d=c==null?null:c-e.qt;
     return `<tr class="cnt-row ${d==null?'':d===0?'done':'diff'}"><td class="prod"><b>${esc(cap(e.p))}</b><span>${esc(descr(e))}</span></td><td class="r num sis">${e.qt}</td>
     <td><div class="qty"><button type="button" data-cm="${e.id}" data-d="-1" aria-label="Menos">−</button><input class="num" data-ci="${e.id}" value="${c??''}" placeholder="–" inputmode="numeric" aria-label="Contado"><button type="button" data-cm="${e.id}" data-d="1" aria-label="Mais">+</button></div></td>
@@ -2383,10 +2491,15 @@ function confeteConta(){if(MENOS_MOV())return;const c=document.createElement('ca
   const P=Array.from({length:120},()=>({x:W/2,y:H/3,vx:(Math.random()-.5)*16,vy:-Math.random()*14-3,r:Math.random()*7+3,c:cores[Math.random()*5|0],a:Math.random()*6,g:.3+Math.random()*.2}));
   const t0=performance.now();const f=t=>{x.clearRect(0,0,W,H);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(t-t0<1800)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
 /* Conferir: só o que não bateu, em cartões grandes */
+function resultadoConta(st){if(!st.faltas&&!st.sobras)return st.feitos?'<div class="res-cnt ok">✅ Tudo bateu: nada sumiu e nada sobrou.</div>':'';
+  return `<div class="res-cnt"><div class="rc-i perdi"><i>💸</i><span>Perdi</span><b class="num">${brl(st.perdaC)}</b><small>custo das ${st.faltas} peça${st.faltas===1?'':'s'} que sumi${st.faltas===1?'u':'ram'}</small></div>
+    <div class="rc-i deixei"><i>📉</i><span>Deixei de ganhar</span><b class="num">${brl(st.lucroP)}</b><small>lucro que essas peças dariam (venderiam por ${brl(st.perdaV)})</small></div>
+    <div class="rc-i achei"><i>🎁</i><span>Achei a mais</span><b class="num">${brl(st.sobraC)}</b><small>${st.sobras} peça${st.sobras===1?'':'s'} que o sistema não tinha</small></div>
+    <div class="rc-i saldo ${st.vd<0?'neg':'pos'}"><i>${st.vd<0?'🔻':'🔺'}</i><span>Resultado</span><b class="num">${brl(st.vd)}</b><small>no custo do estoque</small></div></div>`}
 function renderDifs(){const box=$('#cntDifs');if(!box)return;const st=cntStats();
   const dif=S.est.filter(e=>S.cnt[e.id]!=null&&S.cnt[e.id]!==e.qt).sort((a,b)=>Math.abs((S.cnt[b.id]-b.qt)*b.c)-Math.abs((S.cnt[a.id]-a.qt)*a.c));
   const falta=S.est.length-st.feitos;
-  box.innerHTML=`<h2>O que não bateu <span class="sub">${dif.length?dif.length+' produto'+(dif.length===1?'':'s')+' · sistema → contado':''}</span></h2>
+  box.innerHTML=resultadoConta(st)+`<h2>O que não bateu <span class="sub">${dif.length?dif.length+' produto'+(dif.length===1?'':'s')+' · sistema → contado':''}</span></h2>
     ${dif.length?`<div class="difs">${dif.map(e=>{const d=S.cnt[e.id]-e.qt;return `<div class="dif ${d<0?'neg':'pos'}"><div class="dif-p"><b>${esc(nz(e.m)||cap(e.p))}</b><span>${esc(nz(e.m)?cap(e.p):'')}${nz(e.t)?' · '+esc(cap(e.t)):''}</span></div>
       <div class="dif-n" aria-label="Sistema ${e.qt}, contado ${S.cnt[e.id]}"><span class="num">${e.qt}</span><span class="seta">→</span><b class="num">${S.cnt[e.id]}</b></div>
       <div class="dif-r"><b>${d<0?'faltam '+(-d):'sobram '+d}</b><small class="num">${brl(d*e.c)} no custo</small></div>
@@ -2402,8 +2515,11 @@ function confirmBox(el,html,yesTxt,onYes){el.innerHTML=`<span class="cb-txt">${h
   el.querySelector('[data-y]').onclick=e=>{el.hidden=true;onYes()};el.querySelector('[data-n]').onclick=()=>el.hidden=true}
 $('#cntLimpa').onclick=()=>confirmBox($('#cntConfirm'),'Apagar tudo o que foi contado até agora?','Apagar',()=>busy(null,async()=>{must(await sb.from('contagem_itens').delete().gte('produto_id',0));S.cnt={};S.cntDt=null;contaLista=null;renderContagem();toast('Contagem limpa')}));
 $('#cntAplica').onclick=()=>{const st=cntStats();if(!st.feitos){toast('Conte pelo menos um produto antes');return}
-  confirmBox($('#cntConfirm'),`O estoque de <b>${st.feitos}</b> produtos vai ficar igual ao contado (faltas ${st.faltas}, sobras ${st.sobras}).`,'Acertar estoque',()=>busy($('#cntAplica'),async()=>{
-    await new Promise(r=>setTimeout(r,450));must(await sb.rpc('aplicar_contagem'));contaLista=null;toast('Estoque acertado pela contagem');await carregar()}))};
+  confirmBox($('#cntConfirm'),`O estoque de <b>${st.feitos}</b> produtos vai ficar igual ao contado.${st.faltas||st.sobras?`<br>💸 <b>Perdeu ${brl(st.perdaC)}</b> em custo (${st.faltas} peça${st.faltas===1?'':'s'}) e <b>deixou de ganhar ${brl(st.lucroP)}</b> de lucro${st.sobras?` · 🎁 achou ${brl(st.sobraC)} a mais`:''}.`:''}`,'Acertar estoque',()=>busy($('#cntAplica'),async()=>{
+    const itens=S.est.filter(e=>S.cnt[e.id]!=null&&S.cnt[e.id]!==e.qt).map(e=>({p:cap(e.p),m:e.m,t:e.t,de:e.qt,para:S.cnt[e.id],c:e.c,v:e.v}));
+    await new Promise(r=>setTimeout(r,450));must(await sb.rpc('aplicar_contagem'));
+    try{const h=(S.acertos||[]).slice(0,29);h.unshift({em:new Date().toISOString(),feitos:st.feitos,faltas:st.faltas,sobras:st.sobras,perdaC:r2(st.perdaC),perdaV:r2(st.perdaV),lucroP:r2(st.lucroP),sobraC:r2(st.sobraC),vd:r2(st.vd),itens:itens.slice(0,80)});await sb.from('config').upsert({chave:'acertos',valor:h})}catch(e){}
+    contaLista=null;toast(st.faltas?`Estoque acertado · perdeu ${brl(st.perdaC)}, deixou de ganhar ${brl(st.lucroP)}`:'Estoque acertado pela contagem');await carregar()}))};
 $('#cntCopia').onclick=()=>{const st=cntStats();const dif=S.est.filter(e=>S.cnt[e.id]!=null&&S.cnt[e.id]!==e.qt);copy(`*Contagem DKM · ${new Date().toLocaleDateString('pt-BR')}*\nContados: ${st.feitos} de ${S.est.length}\nFaltas: ${st.faltas} · Sobras: ${st.sobras}\nDiferença em custo: ${brlR(st.vd)}\n\n`+(dif.length?dif.map(e=>`${cap(e.p)} ${descr(e)}: sistema ${e.qt}, contado ${S.cnt[e.id]}`).join('\n'):'Sem diferenças.'))};
 
 /* ===== GESTÃO: importar planilha ===== */
@@ -3096,7 +3212,7 @@ $('#enSalva').onclick=()=>{const cli=$('#enCli').value.trim();if(!cli){$('#enMsg
     must(await sb.from('encomenda_itens').insert(ENC.nova.map(o=>{const est=o.c.produto_id&&S.est.find(x=>x.id===o.c.produto_id);return{encomenda_id:id,catalogo_id:o.c.id,nome:o.c.nome,categoria:o.c.categoria,fornecedor:o.c.fornecedor||'',pronta:!!(est&&est.qt>0),qtd:o.q,preco:o.c.preco,custo:o.c.custo}})));
     ENC.nova=[];$('#enCli').value='';$('#enFone').value='';$('#enMsg').textContent='';$('#encNova').hidden=true;renderNova();toast('Encomenda nº '+cod+' salva');await carregarEncomendas()})};
 
-function renderAll(){renderOpinioes();renderParceiros();renderVendas();renderControle();renderFinanceiro();renderPedidoStatic();renderBusca();repreco();renderCliInfo();renderCart();renderClientes();renderRepo();renderCompras();renderContagem();if(ENC.ok)renderEncomendas();if(contaModo==='contar')renderConta();renderSide()}
+function renderAll(){renderOpinioes();renderParceiros();renderVendas();renderEstoque();renderControle();renderFinanceiro();renderPedidoStatic();renderBusca();repreco();renderCliInfo();renderCart();renderClientes();renderRepo();renderCompras();renderContagem();if(ENC.ok)renderEncomendas();if(contaModo==='contar')renderConta();renderSide()}
 iniciar();
 </script>
 </body>
