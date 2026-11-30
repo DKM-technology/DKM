@@ -990,6 +990,10 @@ label.es-foto{cursor:pointer;position:relative}label.es-foto span{font-size:18px
 .camx.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:camFlash .25s ease-out forwards}@keyframes camFlash{to{opacity:0}}
 button.es-foto{border:0;padding:0;cursor:pointer}
 .fo-prev.subindo::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35) }
+
+.prat-cats .cat-mais{flex:none;display:grid;place-items:center;align-content:center;min-width:64px;border:1.5px dashed var(--accent);background:var(--accent-soft,transparent);color:var(--accent);border-radius:12px;font-size:22px;font-weight:800;line-height:1;cursor:pointer;padding:6px 10px}
+.prat-cats .cat-mais small{font-size:11px;font-weight:700;margin-top:2px}
+.es-chips .cat-mais{border:1.5px dashed var(--accent);color:var(--accent);font-weight:800;background:transparent}
 </style>
 </head>
 <body>
@@ -1805,9 +1809,10 @@ function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
   $('#estTiles').innerHTML=[{ic:'📦',lbl:'Peças no estoque',val:pecas,foot:`${L.length} produtos`,k:'todos',on:EST.f==='todos'},{ic:'💰',lbl:'Valor em custo',val:custo,fmt:'brl0',foot:'o que você pagou'},{ic:'🏷️',lbl:'Valor de venda',val:venda,fmt:'brl0',foot:`lucro previsto ${brl0(venda-custo)}`},
     {ic:'⚠️',lbl:'Acabando',val:aca,foot:'só 1 peça',k:'acaba',on:EST.f==='acaba',cls:aca?'warn':''},{ic:'🚫',lbl:'Zerados',val:zer,foot:'sem peça',k:'zero',on:EST.f==='zero',cls:zer?'bad':''}].map(tileHTML).join('');
   animaNums($('#estTiles'));$$('#estTiles [data-tk]').forEach(b=>b.onclick=()=>{EST.f=EST.f===b.dataset.tk&&b.dataset.tk!=='todos'?'todos':b.dataset.tk;EST.lim=60;renderEstoque()});
-  $('#estCats').innerHTML=['Todas',...CATS()].map(c=>`<button type="button" data-ecat="${esc(c)}" aria-pressed="${c===EST.cat}">${esc(c)}<small>${c==='Todas'?L.length:L.filter(e=>e.cat===c).length}</small></button>`).join('');
+  $('#estCats').innerHTML=`<button type="button" class="cat-mais" data-enovo aria-label="Cadastrar produto">＋ Cadastrar</button>`+['Todas',...CATS()].map(c=>`<button type="button" data-ecat="${esc(c)}" aria-pressed="${c===EST.cat}">${esc(c)}<small>${c==='Todas'?L.length:L.filter(e=>e.cat===c).length}</small></button>`).join('');
   const locs=LOCAIS();$('#estLocs').innerHTML=locs.length?[['','📍 Todos os locais'],...locs.map(l=>[l,'📍 '+l]),['*','Sem local']].map(([k,t])=>`<button type="button" data-eloc="${esc(k)}" aria-pressed="${k===EST.loc}">${esc(t)}</button>`).join(''):'';
-  $$('[data-ecat]').forEach(b=>b.onclick=()=>{EST.cat=b.dataset.ecat;EST.lim=60;renderEstoque()});$$('[data-eloc]').forEach(b=>b.onclick=()=>{EST.loc=b.dataset.eloc;EST.lim=60;renderEstoque()});
+  $$('[data-ecat]').forEach(b=>b.onclick=()=>{EST.cat=b.dataset.ecat;EST.lim=60;renderEstoque()});
+  $$('[data-enovo]').forEach(b=>b.onclick=()=>{EST.ed='novo';renderEstoque();$('#estLista').scrollIntoView({block:'start',behavior:'smooth'})});$$('[data-eloc]').forEach(b=>b.onclick=()=>{EST.loc=b.dataset.eloc;EST.lim=60;renderEstoque()});
   $$('[data-eord]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.eord===EST.ord));
   const q=chave(semAc(EST.q)).split(/\s+/).filter(Boolean),F={todos:()=>true,zero:e=>e.qt<=0,acaba:e=>e.qt===1};
   const ORD={nome:(a,b)=>a.cat.localeCompare(b.cat)||a.p.localeCompare(b.p)||a.m.localeCompare(b.m,undefined,{numeric:true}),qtd:(a,b)=>b.qt-a.qt||a.p.localeCompare(b.p),valor:(a,b)=>b.qt*b.c-a.qt*a.c,local:(a,b)=>(a.l||'~').localeCompare(b.l||'~',undefined,{numeric:true})||a.p.localeCompare(b.p)};
@@ -2449,8 +2454,8 @@ function renderConta(){
       <div class="prat-tit"><h2>Toque no produto <u>uma vez para cada peça</u> que está na sua mão</h2><p class="note">Errou? Toque no <b>−</b>. Não achou nenhuma? <b>Não tem</b>. Muitas peças? <b>✎</b> e digite. Tudo é salvo na hora.</p></div></div>
     <div class="prat-modo"><div class="seg" role="group" aria-label="Contar por"><button type="button" data-cpor="cat" aria-pressed="${contaPor==='cat'}">🗂️ Por categoria</button><button type="button" data-cpor="loc" aria-pressed="${contaPor==='loc'}">📍 Por local</button></div>
       <label class="chk prat-ver"><input type="checkbox" id="ctVer"${contaVer?' checked':''}> 👁️ Mostrar o que já tinha</label></div>
-    ${contaPor==='cat'?`<div class="prat-cats" role="group" aria-label="Partes do estoque">${['Tudo',...CATS()].map(c=>`<button type="button" data-ccat="${esc(c)}" aria-pressed="${c===contaCat}"><span>${esc(c)}</span><small class="num"></small><i></i></button>`).join('')}</div>`
-    :`<div class="prat-cats prat-locs" role="group" aria-label="Locais">${[['','Tudo'],...LOCAIS().map(l=>[l,'📍 '+l]),['*','Sem local']].map(([k,t])=>`<button type="button" data-cloc="${esc(k)}" aria-pressed="${k===contaLoc}"><span>${esc(t)}</span><small class="num"></small><i></i></button>`).join('')}<button type="button" class="loc-novo" data-clocnovo>＋ Novo local</button></div>
+    ${contaPor==='cat'?`<div class="prat-cats" role="group" aria-label="Partes do estoque"><button type="button" class="cat-mais" data-ctnovo title="Cadastrar produto${contaCat!=='Tudo'?' em '+esc(contaCat):''}" aria-label="Cadastrar produto">＋<small>Cadastrar</small></button>${['Tudo',...CATS()].map(c=>`<button type="button" data-ccat="${esc(c)}" aria-pressed="${c===contaCat}"><span>${esc(c)}</span><small class="num"></small><i></i></button>`).join('')}</div>`
+    :`<div class="prat-cats prat-locs" role="group" aria-label="Locais"><button type="button" class="cat-mais" data-ctnovo aria-label="Cadastrar produto">＋<small>Cadastrar</small></button>${[['','Tudo'],...LOCAIS().map(l=>[l,'📍 '+l]),['*','Sem local']].map(([k,t])=>`<button type="button" data-cloc="${esc(k)}" aria-pressed="${k===contaLoc}"><span>${esc(t)}</span><small class="num"></small><i></i></button>`).join('')}<button type="button" class="loc-novo" data-clocnovo>＋ Novo local</button></div>
       ${contaLoc&&contaLoc!=='*'?`<div class="loc-cab"><b class="loc-cod">📍 ${esc(contaLoc)}</b><span class="note">Conte só o que está neste lugar.</span><button class="btn sm" type="button" id="locPoeBt">${locAbre?'✓ Pronto':'＋ Colocar produto aqui'}</button></div>
         ${locAbre?`<div class="loc-poe"><span class="loc-sub">Um grupo inteiro vai para o ${esc(contaLoc)}:</span><div class="loc-grupos">${CATS().map(c=>{const n=S.est.filter(e=>e.cat===c&&e.l!==contaLoc).length;return n?`<button type="button" data-lgrp="${esc(c)}"><b>${esc(c)}</b><small>${n} produto${n===1?'':'s'}</small></button>`:''}).join('')||'<span class="note">Todos os grupos já estão aqui.</span>'}</div><div class="loc-conf" id="locConf"></div>
           <span class="loc-sub">Ou um por um:</span><input class="inp" id="locPoeQ" placeholder="Qual produto está no ${esc(contaLoc)}? (ex.: A15, carregador)" value="${esc(locPoe)}" autocomplete="off"><div class="loc-res" id="locRes"></div></div>`:''}`
