@@ -1010,6 +1010,24 @@ button.es-foto{border:0;padding:0;cursor:pointer}
 .es-bts{display:flex;gap:4px}.es-bts .ic-bt{font-size:15px}.es-dup{position:relative}.es-dup b{position:absolute;right:3px;bottom:1px;font-size:12px;color:var(--accent)}
 .es-n>span.es-p{white-space:normal}
 @media (max-width:560px){.es-bts{grid-area:e;align-self:start}}
+
+/* DRE */
+.dre-cab{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.dre-cab h2{margin:0 0 2px}
+.dre-res{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;margin-bottom:12px;border:1.5px solid}
+.dre-res.lucro{background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 45%,transparent)}.dre-res.prej{background:color-mix(in srgb,#e5484d 10%,transparent);border-color:color-mix(in srgb,#e5484d 45%,transparent)}
+.dre-res>i{font-style:normal;font-size:30px}.dre-res span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.dre-res b{display:block;font-family:var(--f-display,inherit);font-size:30px;line-height:1.1}.dre-res.lucro b{color:var(--good)}.dre-res.prej b{color:#e5484d}.dre-res small{font-size:12.5px;color:var(--muted)}
+.dre-mini{display:flex;gap:6px;align-items:flex-end;height:66px}.dre-mini>div{display:grid;justify-items:center;gap:3px;align-content:end;height:100%}
+.dre-mini span{width:14px;border-radius:4px 4px 2px 2px;animation:sobeBar .5s ease-out both;animation-delay:calc(var(--i) * 60ms)}.dre-mini span.p{background:var(--good)}.dre-mini span.n{background:#e5484d}.dre-mini small{font-size:10px;color:var(--muted)}
+@keyframes sobeBar{from{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:560px){.dre-res{grid-template-columns:auto minmax(0,1fr)}.dre-mini{grid-column:1/-1;justify-content:space-between}}
+.dre-tbl{width:100%;border-collapse:collapse;font-size:14px}.dre-tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line);text-transform:capitalize}
+.dre-tbl td{padding:8px;border-bottom:1px dashed var(--line);vertical-align:baseline}.dre-tbl td small{color:var(--muted);font-size:11.5px}.dre-tbl .r{text-align:right;white-space:nowrap}
+.dre-tbl .dre-pc,.dre-tbl .ant{color:var(--muted);font-size:12.5px}.dre-tbl .var{font-size:12px;font-weight:700}.dre-tbl td.neg{color:#e5484d}.dre-tbl .var.bom{color:var(--good)}.dre-tbl .var.ruim{color:#e5484d}
+.dre-tbl tr.sub td{background:var(--surface-2);border-bottom:1px solid var(--line)}
+.dre-tbl tr.tot td{font-size:16px;border-bottom:0;border-top:2px solid var(--line);padding:12px 8px}.dre-tbl tr.tot.lucro td:nth-child(2){color:var(--good);font-weight:800}.dre-tbl tr.tot.prej td:nth-child(2){color:#e5484d;font-weight:800}
+@media (max-width:640px){.dre-tbl .dre-pc,.dre-tbl th:nth-child(3),.dre-tbl .var,.dre-tbl th:nth-child(5),.dre-tbl td small{display:none}.dre-tbl{font-size:13.5px}.dre-tbl td{padding:8px 4px}.dre-tbl tr.tot td{font-size:15px}}
+.dre-txt{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--surface-2);font-size:14px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -1167,6 +1185,7 @@ button.es-foto{border:0;padding:0;cursor:pointer}
       <div id="finAviso" class="alert warn" hidden></div>
       <div class="tiles" id="finTiles"></div>
       <div class="panel" id="finForm" hidden></div>
+      <div class="panel dre" id="finDre"></div>
       <div class="grid g-main" style="align-items:start">
         <div class="panel"><h2>Movimento do mês <span class="sub">entradas e saídas por dia</span></h2><div id="finChart"></div>
           <div class="abas" id="finAbas" style="margin-top:14px"><button type="button" data-fa="tudo">Tudo</button><button type="button" data-fa="entra">💚 Entradas</button><button type="button" data-fa="sai">🔻 Saídas</button><button type="button" data-fa="pend">⏳ A receber</button></div>
@@ -1531,8 +1550,8 @@ async function carregar(){
       sb.from('cupons').select('*').order('criado_em',{ascending:false})]);
     [p,v,c,g,cp,cl,cu].forEach(r=>{if(r.error)throw r.error});
     S.locOk='local' in (p.data[0]||{local:''});S.marcaOk='marca' in (p.data[0]||{marca:''});const LL=locLS();S.est=p.data.map(x=>({id:x.id,qt:x.qtd,p:x.produto,m:x.modelo||'',t:x.cor||'',c:+x.custo,v:+x.venda,cat:x.categoria||categoria(x.produto),l:(x.local||LL[x.id]||'').toUpperCase(),b:x.marca||''}));
-    S.ven=v.data.map(x=>({id:x.id,q:x.qtd,p:x.produto,m:x.modelo||'',val:+x.valor,who:x.cliente,st:x.status,d:x.data,cat:x.categoria||categoria(x.produto),forma:x.forma||'',ped:x.pedido||null,cu:x.custo_unit!=null?+x.custo_unit:null,pid:x.produto_id||null,rec:x.recebido_em||null,em:x.criado_em||null}));
-    try{const pc=await sb.from('parceiros').select('id,criado_em,nome,codigo,instagram,telefone,pix,cupom,desconto,comissao_tipo,comissao_valor,ativo,obs').order('id');if(pc.error)throw pc.error;S.parc=pc.data.map(p=>({...p,desconto:+p.desconto,comissao_valor:+p.comissao_valor}));S.parcRes={};const pr=await sb.rpc('parceiros_resumo');(pr.data||[]).forEach(x=>S.parcRes[x.id]=x);S.parcOk=true}catch(x){S.parc=[];S.parcRes={};S.parcOk=false}
+    S.ven=v.data.map(x=>({ch:x.preco_cheio!=null?+x.preco_cheio:null,id:x.id,q:x.qtd,p:x.produto,m:x.modelo||'',val:+x.valor,who:x.cliente,st:x.status,d:x.data,cat:x.categoria||categoria(x.produto),forma:x.forma||'',ped:x.pedido||null,cu:x.custo_unit!=null?+x.custo_unit:null,pid:x.produto_id||null,rec:x.recebido_em||null,em:x.criado_em||null}));
+    try{const pc=await sb.from('parceiros').select('id,criado_em,nome,codigo,instagram,telefone,pix,cupom,desconto,comissao_tipo,comissao_valor,ativo,obs').order('id');if(pc.error)throw pc.error;S.parc=pc.data.map(p=>({...p,desconto:+p.desconto,comissao_valor:+p.comissao_valor}));S.parcRes={};const pr=await sb.rpc('parceiros_resumo');(pr.data||[]).forEach(x=>S.parcRes[x.id]=x);S.parcOk=true;const pp=await sb.from('parceiro_pagamentos').select('valor,pago_em');S.parcPag=(pp.data||[]).map(x=>({v:+x.valor,d:String(x.pago_em).slice(0,10)}))}catch(x){S.parc=[];S.parcRes={};S.parcOk=false;S.parcPag=[]}
     try{const o=await sb.from('opinioes').select('*').order('criado_em',{ascending:false}).limit(300);if(o.error)throw o.error;S.opi=o.data;S.opiOk=true}catch(x){S.opi=[];S.opiOk=false}
     try{const dp=await sb.from('despesas').select('*').order('data',{ascending:false}).limit(500);if(dp.error)throw dp.error;S.desp=dp.data.map(x=>({...x,valor:+x.valor}));S.finOk=true}catch(x){S.desp=[];S.finOk=false}
     S.cnt={};c.data.forEach(x=>S.cnt[x.produto_id]=x.contado);
@@ -3025,7 +3044,43 @@ function casaBusca(x,txt){const q=chave(txt);if(!q)return true;
   const alvo=chave([x.nome,x.categoria,x.fornecedor,x.ref,origemTxt?origemTxt(x):'',codDKM(x)].filter(Boolean).join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   return q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(' ').every(w=>alvo.includes(w))}
 /* ===== FINANCEIRO ===== */
-let FIN={mes:null,aba:'tudo'};
+let FIN={mes:null,aba:'tudo'},DRE_MODO=(()=>{try{return localStorage.getItem('dkm-dre')||'comp'}catch(e){return'comp'}})();
+/* ===== DRE: lucro ou prejuízo do mês, linha por linha ===== */
+function calcDRE(y,m){const noM=d=>{if(!d)return false;const t=String(d).slice(0,10);return +t.slice(0,4)===y&&+t.slice(5,7)===m+1};
+  const V=S.ven.filter(v=>DRE_MODO==='caixa'?(v.st==='PAGO'&&noM(v.rec||v.d)):noM(v.d||v.em));
+  const liq=V.reduce((a,v)=>a+v.val,0),bruta=V.reduce((a,v)=>a+Math.max(v.val,v.ch||0),0),desc=bruta-liq,cmv=V.reduce((a,v)=>a+custoVenda(v),0);
+  const D=(S.desp||[]).filter(d=>noM(d.data)),cats={};D.forEach(d=>{cats[d.categoria]=(cats[d.categoria]||0)+d.valor});const pro=cats['Retirada (pró-labore)']||0;delete cats['Retirada (pró-labore)'];
+  const despOp=Object.values(cats).reduce((a,v)=>a+v,0),com=(S.parcPag||[]).filter(x=>noM(x.d)).reduce((a,x)=>a+x.v,0);
+  const ac=(S.acertos||[]).filter(a=>noM(a.em)),perda=ac.reduce((a,x)=>a+(+x.perdaC||0),0),sobra=ac.reduce((a,x)=>a+(+x.sobraC||0),0);
+  const bruto=liq-cmv,oper=bruto-despOp-com-perda+sobra,res=oper-pro;
+  return{n:new Set(V.map(v=>v.ped||v.who+(v.d||v.em))).size,bruta,desc,liq,cmv,bruto,cats,despOp,com,perda,sobra,oper,pro,res}}
+function renderDRE(y,m){const box=$('#finDre');if(!box)return;const A=calcDRE(y,m),pm=m?[y,m-1]:[y-1,11],B=calcDRE(pm[0],pm[1]);
+  const nomeM=(yy,mm)=>new Date(yy,mm,1).toLocaleDateString('pt-BR',{month:'long'}),pc=(v,b)=>b?(Math.round(v/b*1000)/10).toLocaleString('pt-BR')+'%':'–',sv=(v,menos)=>menos?(v?'−':'')+brl(Math.abs(v)):(v<-0.004?'−':'')+brl(Math.abs(v));
+  const linha=(rot,a,b,o={})=>{const d=a-b,neg=o.menos;return `<tr class="${o.cls||''}"><td>${rot}</td><td class="r num ${!o.menos&&a<-0.004?'neg':''}">${sv(a,o.menos)}</td><td class="r dre-pc">${o.av===false?'':pc(Math.abs(a),A.liq)}</td><td class="r num ant">${sv(b,o.menos)}</td><td class="r var ${Math.abs(d)<0.005?'':((neg?d<0:d>0)?'bom':'ruim')}">${Math.abs(d)<0.005?'=':(d>0?'▲ ':'▼ ')+brl(Math.abs(d))}</td></tr>`};
+  const cats=[...new Set([...Object.keys(A.cats),...Object.keys(B.cats)])].sort((a,b)=>(A.cats[b]||0)-(A.cats[a]||0));
+  const lucro=A.res>=0,mg=A.liq?A.res/A.liq*100:0,maior=cats[0];
+  const meses=[];for(let i=5;i>=0;i--){let mm=m-i,yy=y;while(mm<0){mm+=12;yy--}meses.push([yy,mm,calcDRE(yy,mm).res])}const mx=Math.max(1,...meses.map(x=>Math.abs(x[2])));
+  box.innerHTML=`<div class="dre-cab"><div><h2>📊 DRE · Lucro ou prejuízo <span class="sub">${nomeM(y,m)} de ${y}</span></h2><p class="note" style="margin:0">Demonstração do resultado: quanto vendeu, quanto custou e quanto sobrou de verdade.</p></div>
+      <div class="seg" role="group" aria-label="Como contar"><button type="button" data-dre="comp" aria-pressed="${DRE_MODO==='comp'}" title="Conta a venda no mês em que foi feita">Vendas feitas</button><button type="button" data-dre="caixa" aria-pressed="${DRE_MODO==='caixa'}" title="Conta a venda no mês em que o dinheiro entrou">Dinheiro recebido</button></div></div>
+    <div class="dre-res ${lucro?'lucro':'prej'}"><i>${lucro?'🟢':'🔴'}</i><div><span>${lucro?'Lucro':'Prejuízo'} do mês</span><b class="num">${brl(Math.abs(A.res))}</b><small>${A.liq?`margem de ${mg.toFixed(1).replace('.',',')}% sobre o que vendeu`:'sem vendas neste mês'} · ${nomeM(pm[0],pm[1])}: ${B.res>=0?'lucro':'prejuízo'} de ${brl(Math.abs(B.res))}</small></div>
+      <div class="dre-mini" aria-label="Resultado dos últimos 6 meses">${meses.map(([yy,mm,r],k)=>`<div title="${nomeM(yy,mm)}: ${brlR(r)}"><span class="${r>=0?'p':'n'}" style="height:${Math.max(3,Math.abs(r)/mx*44)}px;--i:${k}"></span><small>${nomeM(yy,mm).slice(0,3)}</small></div>`).join('')}</div></div>
+    <div class="tbl-wrap"><table class="dre-tbl"><thead><tr><th></th><th class="r">${nomeM(y,m)}</th><th class="r">%</th><th class="r">${nomeM(pm[0],pm[1])}</th><th class="r">variação</th></tr></thead><tbody>
+      ${linha(`(+) Vendas <small>${A.n} venda${A.n===1?'':'s'}, preço cheio</small>`,A.bruta,B.bruta,{av:false})}
+      ${A.desc||B.desc?linha('(−) Descontos, cupons e preço de cliente',A.desc,B.desc,{menos:true}):''}
+      ${linha('<b>= Receita líquida</b> <small>o que você vendeu de fato</small>',A.liq,B.liq,{cls:'sub',av:false})}
+      ${linha('(−) Custo das peças vendidas <small>CMV</small>',A.cmv,B.cmv,{menos:true})}
+      ${linha('<b>= Lucro bruto</b>',A.bruto,B.bruto,{cls:'sub'})}
+      ${cats.map(c=>linha('(−) '+esc(c),A.cats[c]||0,B.cats[c]||0,{menos:true})).join('')}
+      ${A.com||B.com?linha('(−) Comissões pagas a parceiros',A.com,B.com,{menos:true}):''}
+      ${A.perda||B.perda?linha('(−) Perdas no estoque <small>contagem</small>',A.perda,B.perda,{menos:true}):''}
+      ${A.sobra||B.sobra?linha('(+) Sobras achadas na contagem',A.sobra,B.sobra):''}
+      ${linha('<b>= Resultado operacional</b> <small>o que a loja gerou</small>',A.oper,B.oper,{cls:'sub'})}
+      ${A.pro||B.pro?linha('(−) Retiradas do dono <small>pró-labore</small>',A.pro,B.pro,{menos:true}):''}
+      ${linha(`<b>= ${lucro?'LUCRO':'PREJUÍZO'} LÍQUIDO</b> <small>lucro (+) ou prejuízo (−)</small>`,A.res,B.res,{cls:'tot '+(lucro?'lucro':'prej')})}
+    </tbody></table></div>
+    <div class="dre-txt">${A.liq?`💬 Em ${nomeM(y,m)} você vendeu <b>${brl(A.liq)}</b>. As peças custaram <b>${brl(A.cmv)}</b> (sobrou ${brl(A.bruto)}, margem bruta de ${pc(A.bruto,A.liq)}).${A.despOp?` Gastou <b>${brl(A.despOp)}</b> com despesas${maior?`, a maior foi <b>${esc(maior)}</b> (${brl(A.cats[maior])})`:''}.`:' Não lançou despesas neste mês.'} ${lucro?'Sobrou':'Faltou'} <b>${brl(Math.abs(A.res))}</b>${B.liq?`, ${A.res>=B.res?'melhor':'pior'} que ${nomeM(pm[0],pm[1])} em ${brl(Math.abs(A.res-B.res))}`:''}.`:'Sem vendas neste mês ainda.'}
+      <br><small class="note">Compras de mercadoria não entram como gasto aqui: elas viram estoque e só contam quando a peça é vendida (custo das peças vendidas).${S.finOk===false?' Para ver as despesas, rode o 12-financeiro.sql.':''}</small></div>`;
+  $$('[data-dre]',box).forEach(b=>b.onclick=()=>{DRE_MODO=b.dataset.dre;try{localStorage.setItem('dkm-dre',DRE_MODO)}catch(e){}renderDRE(y,m)})}
 const FORMAS=['Pix','Dinheiro','Cartão de crédito','Cartão de débito','Outro'];
 const CAT_DESP=['Viagem ao fornecedor','Frete e entrega','Embalagem','Aluguel e contas','Internet e celular','Marketing','Retirada (pró-labore)','Outros'];
 const formaCurta=f=>/pix/i.test(f)?'Pix':/dinheiro/i.test(f)?'Dinheiro':/cr[eé]dito/i.test(f)?'Cartão de crédito':/d[eé]bito/i.test(f)?'Cartão de débito':f?'Outro':'';
@@ -3044,7 +3099,7 @@ function renderFinanceiro(){if(!$('#v-financeiro'))return;const hj=new Date();if
     {ic:'🔻',lbl:'Saiu',val:saiu,fmt:'brl',foot:`compras ${brl0(saiuC)} · despesas ${brl0(saiuD)}`,cls:'sai',k:'sai'},
     {ic:'📈',lbl:'Lucro do mês',val:lucro,fmt:'brl',foot:'vendas − custo das peças − despesas',cls:lucro>=0?'ok':'alerta'},
     {ic:'🏦',lbl:'Saldo do caixa',val:saldo,fmt:'brl',foot:'entrou − saiu',cls:saldo>=0?'destaque':'alerta'}].map(t=>tileHTML({...t,on:t.k&&t.k===FIN.aba})).join('');
-  animaNums($('#finTiles'),true);$$('#finTiles [data-tk]').forEach(b=>b.onclick=()=>{FIN.aba=FIN.aba===b.dataset.tk?'tudo':b.dataset.tk;renderFinanceiro()});
+  renderDRE(y,m);animaNums($('#finTiles'),true);$$('#finTiles [data-tk]').forEach(b=>b.onclick=()=>{FIN.aba=FIN.aba===b.dataset.tk?'tudo':b.dataset.tk;renderFinanceiro()});
   // gráfico por dia
   const dias=new Date(y,m+1,0).getDate(),E=Array(dias).fill(0),Sd=Array(dias).fill(0);
   pagos.forEach(v=>{const d=new Date(String(v.rec||v.d).slice(0,10)+'T12:00').getDate();E[d-1]+=v.val});comp.forEach(c=>{Sd[new Date(c.data+'T12:00').getDate()-1]+=+c.total||0});desp.forEach(d=>{Sd[new Date(String(d.data).slice(0,10)+'T12:00').getDate()-1]+=d.valor});
