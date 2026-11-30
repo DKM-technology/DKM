@@ -970,6 +970,15 @@ html.menos-mov .ms-caixa,html.menos-mov .ms-fundo{transition:none}html.menos-mov
 .rc-i.perdi b{color:#e5484d}.rc-i.deixei b{color:var(--warn)}.rc-i.achei b{color:var(--good)}.rc-i.saldo.neg{border-color:color-mix(in srgb,#e5484d 45%,var(--line))}.rc-i.saldo.neg b{color:#e5484d}.rc-i.saldo.pos b{color:var(--good)}
 .ac-h{display:grid;gap:6px;padding:10px 0;border-bottom:1px dashed var(--line)}.ac-h>div:first-child{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .ac-v{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.ac-it summary{cursor:pointer;font-size:12.5px;color:var(--accent)}.ac-it>div{display:flex;justify-content:space-between;font-size:12.5px;padding:2px 0}.ac-it .neg{color:#e5484d}.ac-it .pos{color:var(--good)}
+
+/* foto do produto (estoque e contagem) */
+.fo-box{display:flex;gap:12px;align-items:center}
+.fo-prev{position:relative;width:92px;height:92px;flex:none;border-radius:16px;overflow:hidden;background:var(--surface-2);border:1.5px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--muted)}
+.fo-prev img{width:100%;height:100%;object-fit:cover}.fo-prev em{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10.5px;font-weight:800;background:var(--accent);color:#fff;border-radius:99px;padding:1px 7px}
+.fo-bts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fo-bts label{cursor:pointer}.fo-bts .note{flex-basis:100%;margin:0}
+label.es-foto{cursor:pointer;position:relative}label.es-foto span{font-size:18px;opacity:.6}
+.es-sobe{position:absolute;inset:0;background:rgba(0,0,0,.35)}.es-sobe::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;border:2.5px solid #fff;border-top-color:transparent;animation:giraSobe .7s linear infinite}
+@keyframes giraSobe{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -1749,7 +1758,15 @@ async function renomeiaCliente(velho,novoTxt){const novo=chave(novoTxt),pat=Stri
   else if(antigo&&antigo.nome!==novo)await sb.from('clientes').update({nome:novo}).eq('nome',antigo.nome)}
 function contaN(el,para){if(MENOS_MOV()||!para){el.textContent=para;return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/700);el.textContent=Math.round(para*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* ===== ESTOQUE: tudo que tem, com quantidade, custo, venda e local — editar na hora ===== */
-let EST={q:'',cat:'Todas',loc:'',f:'todos',ord:'nome',lim:60,ed:null},estFila={};
+let EST={q:'',cat:'Todas',loc:'',f:'todos',ord:'nome',lim:60,ed:null},estFila={},EST_FOTO=null;
+/* foto do produto do estoque: vai para o catálogo (a mesma foto aparece na vitrine) */
+async function fotoProduto(e,arquivo){if(!CAT.ok)throw new Error('O catálogo ainda não está ligado (02_catalogo.sql).');const b=await reduzFoto(arquivo,900);const path=`manual/est-${e.id}-${Date.now()}.jpg`;
+  const {error}=await sb.storage.from('catalogo').upload(path,b,{contentType:'image/jpeg',upsert:true,cacheControl:'31536000'});if(error)throw error;
+  const ref='EST:'+e.id,ag=new Date().toISOString(),ja=CAT.itens.find(x=>x.ref===ref)||CAT.itens.find(x=>x.produto_id===e.id);
+  if(ja){must(await sb.from('catalogo_itens').update({foto:path,atualizado_em:ag}).eq('id',ja.id));ja.foto=path}
+  else{const r=await sb.from('catalogo_itens').insert({ref,origem:'ESTOQUE',fornecedor:'',produto_id:e.id,nome:[cap(e.p),nz(e.m),nz(e.t)?cap(e.t):''].filter(Boolean).join(' '),categoria:e.cat,custo:e.c,preco:e.v||0,preco_manual:true,foto:path,ativo:e.v>0,destaque:false,atualizado_em:ag}).select().single();must(r);CAT.itens.push(r.data)}
+  return path}
+const blocoFoto=(url,id)=>`<div class="fo-box" ${id?`data-foid="${id}"`:''}><div class="fo-prev">${url?`<img src="${esc(url)}" alt="">`:'<span>📷<br>sem foto</span>'}</div><div class="fo-bts"><label class="btn sm pri">📸 Tirar foto<input type="file" accept="image/*" capture="environment" data-fofile hidden></label><label class="btn sm">🖼️ Da galeria<input type="file" accept="image/*" data-fofile hidden></label><small class="note">A foto aparece aqui e na vitrine.</small></div></div>`;
 const estPeca=e=>e.qt>0?e.qt:0;
 function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
   const pecas=L.reduce((a,e)=>a+estPeca(e),0),custo=L.reduce((a,e)=>a+estPeca(e)*e.c,0),venda=L.reduce((a,e)=>a+estPeca(e)*e.v,0),zer=L.filter(e=>e.qt<=0).length,aca=L.filter(e=>e.qt===1).length;
@@ -1769,13 +1786,14 @@ function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
   if($('#estMais'))$('#estMais').onclick=()=>{EST.lim+=60;renderEstoque()};ligaEst(box)}
 function cartaoEst(e,i){const mg=e.v>0?Math.round((e.v-e.c)/e.v*100):null,ft=fotoEst(e.id);
   return `<article class="es${e.qt<=0?' zero':e.qt===1?' acaba':''}" style="--i:${Math.min(i,20)}" data-eid="${e.id}">
-    <div class="es-foto">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>${esc(iniciais(e.p))}</span>`}</div>
+    <label class="es-foto" title="${ft?'Trocar a foto':'Pôr foto'}">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>📷</span>`}<input type="file" accept="image/*" data-esfoto hidden></label>
     <div class="es-n"><b>${esc(cap(e.p))}${nz(e.m)?` <em>${esc(e.m)}</em>`:''}</b><span>${esc(e.cat)}${nz(e.t)?' · '+esc(cap(e.t)):''}${e.l?` · <i class="es-loc">📍${esc(e.l)}</i>`:''}</span>
       <span class="es-p">custo <b class="num">${brl(e.c)}</b> · venda <b class="num">${brl(e.v)}</b>${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}</span></div>
     <div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>
     <button class="ic-bt es-ed" type="button" data-eed title="Editar">✏️</button></article>`}
 function formEst(e){const n=!e;e=e||{p:'',m:'',t:'',cat:EST.cat!=='Todas'?EST.cat:'',qt:1,c:0,v:0,l:EST.loc&&EST.loc!=='*'?EST.loc:''};
   return `<article class="es-form" data-fid="${n?'':e.id}"><div class="ve-h"><b>${n?'＋ Novo produto':'✏️ Editar '+esc(cap(e.p))+' '+esc(e.m)}</b><button class="ic-bt" type="button" data-efx aria-label="Fechar">✕</button></div>
+    ${blocoFoto(n?'':fotoEst(e.id))}
     <div class="ctn-g"><div class="field"><label>Produto *</label><input class="inp" data-ef="p" value="${esc(cap(e.p))}" placeholder="Ex.: Película privacidade" autocomplete="off"><div class="ctn-sug" data-sug="p"></div></div>
       <div class="field"><label>Modelo</label><input class="inp" data-ef="m" value="${esc(e.m)}" placeholder="Ex.: A15" autocomplete="off"></div>
       <div class="field"><label>Cor</label><input class="inp" data-ef="t" value="${esc(cap(e.t))}" placeholder="opcional" autocomplete="off"></div>
@@ -1791,9 +1809,12 @@ function ligaEst(box){
   box.querySelectorAll('.es').forEach(c=>{const e=S.est.find(x=>x.id===+c.dataset.eid);if(!e)return;const i=c.querySelector('[data-eqi]');
     const poe=q=>{q=Math.max(0,q);i.value=q;c.classList.toggle('zero',q<=0);c.classList.toggle('acaba',q===1);i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');salvaQtdEst(e,q)};
     c.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>poe(e.qt+ +b.dataset.eq));i.onchange=()=>poe(parseInt(i.value)||0);i.onfocus=()=>i.select();
-    c.querySelector('[data-eed]').onclick=()=>{EST.ed=e.id;renderEstoque()}});
+    c.querySelector('[data-eed]').onclick=()=>{EST.ed=e.id;renderEstoque()};
+    c.querySelector('[data-esfoto]').onchange=ev=>{const a=ev.target.files[0];ev.target.value='';if(!a)return;const fb=c.querySelector('.es-foto');fb.innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><i class="es-sobe"></i>`;
+      busy(null,async()=>{await fotoProduto(e,a);toast(`📷 Foto de ${cap(e.p)} ${nz(e.m)} salva`);renderEstoque()})}});
   const f=box.querySelector('.es-form');if(!f)return;const id=+f.dataset.fid||null,e=id&&S.est.find(x=>x.id===id);const g=k=>f.querySelector(`[data-ef="${k}"]`);
-  f.querySelectorAll('[data-efx]').forEach(b=>b.onclick=()=>{EST.ed=null;renderEstoque()});
+  f.querySelectorAll('[data-efx]').forEach(b=>b.onclick=()=>{EST.ed=null;EST_FOTO=null;renderEstoque()});
+  EST_FOTO=null;f.querySelectorAll('[data-fofile]').forEach(inp=>inp.onchange=()=>{const a=inp.files[0];inp.value='';if(!a)return;EST_FOTO=a;f.querySelector('.fo-prev').innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><em>nova</em>`});
   f.querySelectorAll('[data-efq]').forEach(b=>b.onclick=()=>{g('qt').value=Math.max(0,(parseInt(g('qt').value)||0)+ +b.dataset.efq)});
   const mg=()=>{const c=dec(g('c').value)||0,v=dec(g('v').value)||0;f.querySelector('[data-emg]').innerHTML=v>0?`Lucro por peça: <b>${brl(v-c)}</b> · margem <b class="${(v-c)/v<.3?'baixa':''}">${Math.round((v-c)/v*100)}%</b>`:''};g('c').oninput=mg;g('v').oninput=mg;mg();
   /* sugestões em botões (mesmo jeito do cadastro da contagem) */
@@ -1807,10 +1828,12 @@ function ligaEst(box){
     const P=g('p').value.trim().replace(/\s+/g,' ').toUpperCase(),M=g('m').value.trim().toUpperCase(),C=g('t').value.trim().toUpperCase(),L=normLoc(g('l').value),q=Math.max(0,parseInt(g('qt').value)||0);
     if(!P){msg.textContent='Falta o nome do produto.';g('p').focus();return}
     const dup=S.est.find(x=>x!==e&&chave(x.p)===chave(P)&&chave(x.m)===chave(M)&&chave(x.t)===chave(C));if(dup){msg.innerHTML=`Já existe <b>${esc(cap(dup.p))} ${esc(dup.m)}</b> no estoque. Mude o modelo ou a cor, ou edite o que já existe.`;return}
-    const row={produto:P,modelo:M,cor:C,categoria:g('cat').value.trim()||categoria(P),qtd:q,custo:dec(g('c').value)||0,venda:dec(g('v').value)||0,...(S.locOk?{local:L}:{})};
+    const row={produto:P,modelo:M,cor:C,categoria:g('cat').value.trim()||categoria(P),qtd:q,custo:dec(g('c').value)||0,venda:dec(g('v').value)||0,...(e?{}:{ativo:true}),...(S.locOk?{local:L}:{})};
     let r=e?await sb.from('produtos').update(row).eq('id',e.id).select().single():await sb.from('produtos').insert(row).select().single();
     if(r.error&&/local/i.test(r.error.message||'')){delete row.local;S.locOk=false;r=e?await sb.from('produtos').update(row).eq('id',e.id).select().single():await sb.from('produtos').insert(row).select().single()}must(r);
-    const nid=e?e.id:r.data.id;if(!S.locOk)await poeLocal(nid,L);EST.ed=null;toast(e?'✏️ Produto atualizado':`✅ ${cap(P)} ${M} cadastrado`);await carregar();
+    const nid=e?e.id:r.data.id;if(!S.locOk)await poeLocal(nid,L);
+    if(EST_FOTO){const x={id:nid,p:P,m:M,t:C,cat:row.categoria,c:row.custo,v:row.venda};try{await fotoProduto(x,EST_FOTO)}catch(er){toast('Produto salvo, mas a foto não subiu: '+msgErro(er))}EST_FOTO=null}
+    EST.ed=null;toast(e?'✏️ Produto atualizado':`✅ ${cap(P)} ${M} cadastrado`);await carregar();
     setTimeout(()=>{const c=$(`.es[data-eid="${nid}"]`);if(c){c.classList.add('chegou');c.scrollIntoView({block:'center',behavior:'smooth'})}},150)});
   const tb=f.querySelector('[data-etira]');if(tb)tb.onclick=()=>confirmBox(f.querySelector('.es-conf'),`Tirar <b>${esc(cap(e.p))} ${esc(e.m)}</b> do estoque? Ele some das listas (as vendas antigas continuam).`,'Tirar',()=>busy(null,async()=>{must(await sb.from('produtos').update({ativo:false}).eq('id',e.id));EST.ed=null;toast('Produto tirado do estoque');await carregar()}))}
 
@@ -2454,6 +2477,7 @@ function abreCadConta(){const box=$('#ctNovo');if(!box)return;const q=contaBusca
       <div class="field"><label for="cnL">Local</label><input class="inp" id="cnL" value="${esc(loc)}" placeholder="Ex.: A1" autocomplete="off" style="text-transform:uppercase"><div class="ctn-sug" id="cnLS"></div></div>
       <div class="field"><label for="cnCu">Custo (R$)</label><input class="inp num" id="cnCu" inputmode="decimal" placeholder="opcional"></div>
       <div class="field"><label for="cnV">Venda (R$)</label><input class="inp num" id="cnV" inputmode="decimal" placeholder="opcional"></div></div>
+    ${blocoFoto('')}
     <p class="note" id="cnMsg" style="margin:0;color:var(--bad,#e5484d)"></p>
     <div class="row-f" style="gap:8px"><button class="btn pri" type="button" id="cnOk">Cadastrar e contar</button><button class="btn" type="button" data-ctx>Cancelar</button></div>`;
   box.scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>{const i=$('#cnP').value?$('#cnM'):$('#cnP');i.focus()},250);
@@ -2468,12 +2492,14 @@ function abreCadConta(){const box=$('#ctNovo');if(!box)return;const q=contaBusca
   $('#cnP').onchange=iguala;$('#cnP').onblur=iguala;$('#cnL').oninput=()=>{$('#cnL').value=normLoc($('#cnL').value)};
   $$('[data-cnq]',box).forEach(b=>b.onclick=()=>{const i=$('#cnQ');i.value=Math.max(0,(parseInt(i.value)||0)+ +b.dataset.cnq)});
   $$('[data-ctx]',box).forEach(b=>b.onclick=()=>{box.hidden=true;box.innerHTML=''});
+  let cnFoto=null;$$('[data-fofile]',box).forEach(inp=>inp.onchange=()=>{const a=inp.files[0];inp.value='';if(!a)return;cnFoto=a;box.querySelector('.fo-prev').innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><em>nova</em>`});
   $('#cnOk').onclick=()=>busy($('#cnOk'),async()=>{const m=$('#cnMsg');m.textContent='';const P=$('#cnP').value.trim().replace(/\s+/g,' ').toUpperCase(),M=$('#cnM').value.trim().toUpperCase(),C=$('#cnC').value.trim().toUpperCase(),q=Math.max(0,parseInt($('#cnQ').value)||0),L=normLoc($('#cnL').value);
     if(!P){m.textContent='Falta o nome do produto.';$('#cnP').focus();return}
     const ja=S.est.find(e=>chave(e.p)===chave(P)&&chave(e.m)===chave(M)&&chave(e.t)===chave(C));if(ja){m.innerHTML=`Esse produto já existe na lista (<b>${esc(cap(ja.p))} ${esc(ja.m)}</b>). Procure por ele e toque para contar.`;return}
-    const row={produto:P,modelo:M,cor:C,categoria:$('#cnCat').value.trim()||categoria(P),qtd:q,custo:dec($('#cnCu').value)||0,venda:dec($('#cnV').value)||0,...(L&&S.locOk?{local:L}:{})};
+    const row={ativo:true,produto:P,modelo:M,cor:C,categoria:$('#cnCat').value.trim()||categoria(P),qtd:q,custo:dec($('#cnCu').value)||0,venda:dec($('#cnV').value)||0,...(L&&S.locOk?{local:L}:{})};
     let r=await sb.from('produtos').insert(row).select().single();if(r.error&&/local/i.test(r.error.message||'')){delete row.local;S.locOk=false;r=await sb.from('produtos').insert(row).select().single()}must(r);
     const x=r.data,e={id:x.id,qt:+x.qtd||q,p:x.produto,m:x.modelo||'',t:x.cor||'',c:+x.custo||0,v:+x.venda||0,cat:x.categoria,l:L};S.est.push(e);if(L&&!S.locOk)await poeLocal(x.id,L);
+    if(cnFoto){try{await fotoProduto(e,cnFoto)}catch(er){toast('Produto salvo, mas a foto não subiu: '+msgErro(er))}}
     setC(x.id,q);CC_NOVO=x.id;box.hidden=true;box.innerHTML='';contaBusca='';toast(`✅ ${cap(P)}${M?' '+M:''} cadastrado com ${q} peça${q===1?'':'s'}`);renderConta();
     setTimeout(()=>{const c=$(`[data-ccid="${x.id}"]`);if(c)c.scrollIntoView({block:'center',behavior:'smooth'})},120)})}
 function escolheLocal(card,id){const e=S.est.find(x=>x.id===id);if(!e)return;const ac=card.querySelector('.cc-acoes');const L=LOCAIS();
@@ -2596,7 +2622,7 @@ async function carregarCatalogo(){
   try{const [it,cf]=await Promise.all([todas(()=>sb.from('catalogo_itens').select('*').order('categoria').order('nome').order('id')),sb.from('config').select('*').eq('chave','catalogo')]);
     if(it.error)throw it.error;CAT.itens=it.data.map(x=>({...x,custo:+x.custo,preco:+x.preco}));CAT.cfg={...CAT_PADRAO,...((cf.data&&cf.data[0]&&cf.data[0].valor)||{})};CAT.ok=true;$('#catErro').hidden=true}
   catch(e){CAT.ok=false;const m=msgErro(e);$('#catErro').textContent=/não foi criado|does not exist|Could not find/i.test(m+String(e&&e.message))?'O catálogo ainda não foi criado no banco. Rode o arquivo 02_catalogo.sql no SQL Editor do Supabase e toque em atualizar (↻).':m;$('#catErro').hidden=false}
-  renderCatalogo();if(ENC.ok)renderEncomendas()}
+  renderCatalogo();if(ENC.ok)renderEncomendas();try{renderEstoque()}catch(e){}}
 let ABA_CAT=lsGet('-abacat')||'produtos';
 function abaCat(a){ABA_CAT=a;lsSet('-abacat',a);$$('#catAbas [data-aba]').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===a));
   $$('#v-catalogo [data-p]').forEach(el=>{const vis=el.dataset.p.split(' ').includes(a);el.hidden=!vis;if(vis&&el.classList.contains('panel')){el.classList.remove('entra-aba');void el.offsetWidth;el.classList.add('entra-aba')}});
