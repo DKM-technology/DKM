@@ -979,6 +979,17 @@ html.menos-mov .ms-caixa,html.menos-mov .ms-fundo{transition:none}html.menos-mov
 label.es-foto{cursor:pointer;position:relative}label.es-foto span{font-size:18px;opacity:.6}
 .es-sobe{position:absolute;inset:0;background:rgba(0,0,0,.35)}.es-sobe::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;border:2.5px solid #fff;border-top-color:transparent;animation:giraSobe .7s linear infinite}
 @keyframes giraSobe{to{transform:rotate(360deg)}}
+
+/* câmera dentro do painel */
+.camx{position:fixed;inset:0;z-index:200;background:#000;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%;padding:0;margin:0;border:0;border-radius:0}
+.camx video{width:100%;height:100%;object-fit:cover;min-height:0}
+.cam-msg{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);color:#fff;text-align:center;font-weight:700;width:80%}.cam-msg small{font-weight:400;opacity:.8}
+.cam-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 24px calc(22px + env(safe-area-inset-bottom,0px));background:#000}
+.cam-x,.cam-gal{justify-self:center;border:0;background:rgba(255,255,255,.15);color:#fff;width:56px;height:56px;border-radius:50%;font-size:20px;cursor:pointer;display:grid;place-items:center;line-height:1.1}.cam-gal small{font-size:9.5px}
+.cam-tira{width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:transparent;padding:5px;cursor:pointer}.cam-tira i{display:block;width:100%;height:100%;border-radius:50%;background:#fff;transition:transform .1s}.cam-tira:active i{transform:scale(.85)}
+.camx.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:camFlash .25s ease-out forwards}@keyframes camFlash{to{opacity:0}}
+button.es-foto{border:0;padding:0;cursor:pointer}
+.fo-prev.subindo::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35) }
 </style>
 </head>
 <body>
@@ -1766,7 +1777,28 @@ async function fotoProduto(e,arquivo){if(!CAT.ok)throw new Error('O catálogo ai
   if(ja){must(await sb.from('catalogo_itens').update({foto:path,atualizado_em:ag}).eq('id',ja.id));ja.foto=path}
   else{const r=await sb.from('catalogo_itens').insert({ref,origem:'ESTOQUE',fornecedor:'',produto_id:e.id,nome:[cap(e.p),nz(e.m),nz(e.t)?cap(e.t):''].filter(Boolean).join(' '),categoria:e.cat,custo:e.c,preco:e.v||0,preco_manual:true,foto:path,ativo:e.v>0,destaque:false,atualizado_em:ag}).select().single();must(r);CAT.itens.push(r.data)}
   return path}
-const blocoFoto=(url,id)=>`<div class="fo-box" ${id?`data-foid="${id}"`:''}><div class="fo-prev">${url?`<img src="${esc(url)}" alt="">`:'<span>📷<br>sem foto</span>'}</div><div class="fo-bts"><label class="btn sm pri">📸 Tirar foto<input type="file" accept="image/*" capture="environment" data-fofile hidden></label><label class="btn sm">🖼️ Da galeria<input type="file" accept="image/*" data-fofile hidden></label><small class="note">A foto aparece aqui e na vitrine.</small></div></div>`;
+/* câmera dentro do painel: no celular, abrir o app da câmera fazia o navegador recarregar a página e a foto se perdia */
+function escolheArquivo(cap){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';if(cap)i.setAttribute('capture','environment');i.style.display='none';document.body.appendChild(i);
+  let ok=false;i.onchange=()=>{ok=true;const f=i.files[0];i.remove();res(f||null)};addEventListener('focus',function v(){setTimeout(()=>{if(!ok){i.remove();res(null)}},800);removeEventListener('focus',v)});i.click()})}
+function pegaFoto(){return new Promise(async res=>{
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){res(await escolheArquivo(true));return}
+  const ov=document.createElement('div');ov.className='camx';ov.innerHTML=`<video playsinline autoplay muted></video><div class="cam-msg">Abrindo a câmera…</div>
+    <div class="cam-bar"><button type="button" class="cam-x" data-camx>✕</button><button type="button" class="cam-tira" data-camtira aria-label="Tirar a foto"><i></i></button><button type="button" class="cam-gal" data-camgal>🖼️<small>Galeria</small></button></div>`;
+  document.body.appendChild(ov);document.body.style.overflow='hidden';const v=ov.querySelector('video');let st=null;
+  const fim=b=>{try{st&&st.getTracks().forEach(t=>t.stop())}catch(e){}ov.remove();document.body.style.overflow='';res(b)};
+  ov.querySelector('[data-camx]').onclick=()=>fim(null);
+  ov.querySelector('[data-camgal]').onclick=async()=>{try{st&&st.getTracks().forEach(t=>t.stop())}catch(e){}const f=await escolheArquivo(false);fim(f)};
+  ov.querySelector('[data-camtira]').onclick=()=>{if(!v.videoWidth)return;const c=document.createElement('canvas'),k=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+    ov.classList.add('flash');c.toBlob(b=>setTimeout(()=>fim(b),180),'image/jpeg',.88)};
+  try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:1280}},audio:false});v.srcObject=st;await v.play().catch(()=>{});ov.querySelector('.cam-msg').remove()}
+  catch(e){ov.querySelector('.cam-msg').innerHTML='Não deu para abrir a câmera aqui.<br><small>Use a <b>Galeria</b> ou libere a câmera para este site.</small>'}})}
+const blocoFoto=(url,id)=>`<div class="fo-box" ${id?`data-foid="${id}"`:''}><div class="fo-prev">${url?`<img src="${esc(url)}" alt="">`:'<span>📷<br>sem foto</span>'}</div><div class="fo-bts"><button class="btn sm pri" type="button" data-focam>📸 Tirar foto</button><button class="btn sm" type="button" data-fogal>🖼️ Da galeria</button><small class="note" data-fost>A foto aparece aqui e na vitrine.</small></div></div>`;
+/* liga o bloco de foto: produto que já existe sobe na hora; produto novo sobe ao salvar */
+function ligaFoto(box,e,poe){const prev=box.querySelector('.fo-prev'),st=box.querySelector('[data-fost]');
+  const usa=async f=>{if(!f)return;prev.innerHTML=`<img src="${URL.createObjectURL(f)}" alt=""><em>nova</em>`;
+    if(e){st.textContent='Enviando a foto…';prev.classList.add('subindo');try{await fotoProduto(e,f);st.textContent='✅ Foto salva';prev.querySelector('em').textContent='salva';toast(`📷 Foto de ${cap(e.p)} ${nz(e.m)} salva`)}catch(er){st.textContent='❌ '+msgErro(er);toast('A foto não subiu: '+msgErro(er))}prev.classList.remove('subindo')}
+    else{poe(f);st.textContent='A foto sobe quando você cadastrar.'}};
+  box.querySelector('[data-focam]').onclick=async()=>usa(await pegaFoto());box.querySelector('[data-fogal]').onclick=async()=>usa(await escolheArquivo(false))}
 const estPeca=e=>e.qt>0?e.qt:0;
 function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
   const pecas=L.reduce((a,e)=>a+estPeca(e),0),custo=L.reduce((a,e)=>a+estPeca(e)*e.c,0),venda=L.reduce((a,e)=>a+estPeca(e)*e.v,0),zer=L.filter(e=>e.qt<=0).length,aca=L.filter(e=>e.qt===1).length;
@@ -1786,7 +1818,7 @@ function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
   if($('#estMais'))$('#estMais').onclick=()=>{EST.lim+=60;renderEstoque()};ligaEst(box)}
 function cartaoEst(e,i){const mg=e.v>0?Math.round((e.v-e.c)/e.v*100):null,ft=fotoEst(e.id);
   return `<article class="es${e.qt<=0?' zero':e.qt===1?' acaba':''}" style="--i:${Math.min(i,20)}" data-eid="${e.id}">
-    <label class="es-foto" title="${ft?'Trocar a foto':'Pôr foto'}">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>📷</span>`}<input type="file" accept="image/*" data-esfoto hidden></label>
+    <button type="button" class="es-foto" data-esfoto title="${ft?'Trocar a foto':'Pôr foto'}">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>📷</span>`}</button>
     <div class="es-n"><b>${esc(cap(e.p))}${nz(e.m)?` <em>${esc(e.m)}</em>`:''}</b><span>${esc(e.cat)}${nz(e.t)?' · '+esc(cap(e.t)):''}${e.l?` · <i class="es-loc">📍${esc(e.l)}</i>`:''}</span>
       <span class="es-p">custo <b class="num">${brl(e.c)}</b> · venda <b class="num">${brl(e.v)}</b>${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}</span></div>
     <div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>
@@ -1810,11 +1842,11 @@ function ligaEst(box){
     const poe=q=>{q=Math.max(0,q);i.value=q;c.classList.toggle('zero',q<=0);c.classList.toggle('acaba',q===1);i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop');salvaQtdEst(e,q)};
     c.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>poe(e.qt+ +b.dataset.eq));i.onchange=()=>poe(parseInt(i.value)||0);i.onfocus=()=>i.select();
     c.querySelector('[data-eed]').onclick=()=>{EST.ed=e.id;renderEstoque()};
-    c.querySelector('[data-esfoto]').onchange=ev=>{const a=ev.target.files[0];ev.target.value='';if(!a)return;const fb=c.querySelector('.es-foto');fb.innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><i class="es-sobe"></i>`;
+    c.querySelector('[data-esfoto]').onclick=async()=>{const a=await pegaFoto();if(!a)return;const fb=c.querySelector('.es-foto');fb.innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><i class="es-sobe"></i>`;
       busy(null,async()=>{await fotoProduto(e,a);toast(`📷 Foto de ${cap(e.p)} ${nz(e.m)} salva`);renderEstoque()})}});
   const f=box.querySelector('.es-form');if(!f)return;const id=+f.dataset.fid||null,e=id&&S.est.find(x=>x.id===id);const g=k=>f.querySelector(`[data-ef="${k}"]`);
   f.querySelectorAll('[data-efx]').forEach(b=>b.onclick=()=>{EST.ed=null;EST_FOTO=null;renderEstoque()});
-  EST_FOTO=null;f.querySelectorAll('[data-fofile]').forEach(inp=>inp.onchange=()=>{const a=inp.files[0];inp.value='';if(!a)return;EST_FOTO=a;f.querySelector('.fo-prev').innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><em>nova</em>`});
+  EST_FOTO=null;ligaFoto(f,e||null,a=>{EST_FOTO=a});
   f.querySelectorAll('[data-efq]').forEach(b=>b.onclick=()=>{g('qt').value=Math.max(0,(parseInt(g('qt').value)||0)+ +b.dataset.efq)});
   const mg=()=>{const c=dec(g('c').value)||0,v=dec(g('v').value)||0;f.querySelector('[data-emg]').innerHTML=v>0?`Lucro por peça: <b>${brl(v-c)}</b> · margem <b class="${(v-c)/v<.3?'baixa':''}">${Math.round((v-c)/v*100)}%</b>`:''};g('c').oninput=mg;g('v').oninput=mg;mg();
   /* sugestões em botões (mesmo jeito do cadastro da contagem) */
@@ -2492,7 +2524,7 @@ function abreCadConta(){const box=$('#ctNovo');if(!box)return;const q=contaBusca
   $('#cnP').onchange=iguala;$('#cnP').onblur=iguala;$('#cnL').oninput=()=>{$('#cnL').value=normLoc($('#cnL').value)};
   $$('[data-cnq]',box).forEach(b=>b.onclick=()=>{const i=$('#cnQ');i.value=Math.max(0,(parseInt(i.value)||0)+ +b.dataset.cnq)});
   $$('[data-ctx]',box).forEach(b=>b.onclick=()=>{box.hidden=true;box.innerHTML=''});
-  let cnFoto=null;$$('[data-fofile]',box).forEach(inp=>inp.onchange=()=>{const a=inp.files[0];inp.value='';if(!a)return;cnFoto=a;box.querySelector('.fo-prev').innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><em>nova</em>`});
+  let cnFoto=null;ligaFoto(box,null,a=>{cnFoto=a});
   $('#cnOk').onclick=()=>busy($('#cnOk'),async()=>{const m=$('#cnMsg');m.textContent='';const P=$('#cnP').value.trim().replace(/\s+/g,' ').toUpperCase(),M=$('#cnM').value.trim().toUpperCase(),C=$('#cnC').value.trim().toUpperCase(),q=Math.max(0,parseInt($('#cnQ').value)||0),L=normLoc($('#cnL').value);
     if(!P){m.textContent='Falta o nome do produto.';$('#cnP').focus();return}
     const ja=S.est.find(e=>chave(e.p)===chave(P)&&chave(e.m)===chave(M)&&chave(e.t)===chave(C));if(ja){m.innerHTML=`Esse produto já existe na lista (<b>${esc(cap(ja.p))} ${esc(ja.m)}</b>). Procure por ele e toque para contar.`;return}
@@ -2834,7 +2866,7 @@ $('#catFotos').onclick=()=>{if(!CAT.ok){toast('O catálogo ainda não carregou')
 /* importar o zip de um fornecedor (planilha .csv + fotos) */
 function carregaZip(){return window.JSZip?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=res;s.onerror=()=>rej(new Error('Não carregou o leitor de zip. Confira a internet.'));document.head.appendChild(s)})}
 function lerCSV(t){const linhas=[];let campo='',lin=[],q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){campo+='"';i++}else q=false}else campo+=c}else if(c==='"')q=true;else if(c===';'){lin.push(campo);campo=''}else if(c==='\n'){lin.push(campo.replace(/\r$/,''));linhas.push(lin);lin=[];campo=''}else campo+=c}if(campo||lin.length){lin.push(campo);linhas.push(lin)}return linhas}
-function reduzFoto(blob,max=640){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('foto')),'image/jpeg',.82)};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('foto'))};img.src=u})}
+function reduzFoto(blob,max=640){return new Promise((res,rej)=>{const u=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('Não consegui preparar a foto. Tente de novo.')),'image/jpeg',.82)};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('Não consegui ler essa foto. Tire de novo ou escolha outra (JPG ou PNG).'))};img.src=u})}
 async function abrirZip(f){const box=$('#zipRes');if(!CAT.ok){box.innerHTML='<div class="alert warn">Rode antes o 02_catalogo.sql no Supabase.</div>';return}
   if(!fornNome($('#zForn').value)){const m=/(?:fotos|produtos)[-_ ]+([a-z0-9][a-z0-9 _-]*)\.zip$/i.exec(f.name);if(m)$('#zForn').value=fornNome(m[1].replace(/[-_]+/g,' '))}
   const forn=fornNome($('#zForn').value);
