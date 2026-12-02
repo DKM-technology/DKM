@@ -623,7 +623,7 @@ html.menos-mov .tile,html.menos-mov .bar i,html.menos-mov #chart rect.b,html.men
 .pc2.sem{opacity:.5;cursor:not-allowed}
 .pc2.no-ped{border-color:var(--accent);background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--surface)),var(--surface))}
 .pc2-f{position:relative;height:74px;border-radius:9px;background:#fff;display:grid;place-items:center;overflow:visible}
-.pc2-f img{max-width:100%;max-height:100%;object-fit:contain}.pc2-f i{font-style:normal;font-size:32px}
+.pc2-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:9px;padding:3px;box-sizing:border-box}.pc2-f i{font-style:normal;font-size:32px}
 .pc2-q{position:absolute;top:-8px;right:-8px;min-width:26px;height:26px;border-radius:99px;background:var(--accent);color:#fff;font-style:normal;font-weight:800;font-size:13px;display:grid;place-items:center;padding:0 6px;border:2px solid var(--surface);animation:pulaN .4s cubic-bezier(.3,1.6,.5,1)}
 .pc2-n b{display:block;font-size:13.5px;line-height:1.2}.pc2-n small{font-size:11.5px;color:var(--muted)}
 .pc2-pe{display:flex;justify-content:space-between;align-items:flex-end;gap:6px}.pc2-pe b{font-size:15px}.pc2-pe small{font-size:10.5px;font-weight:600}.pc2-pe .tem{color:var(--good)}.pc2-pe .acabou{color:#e5484d}
@@ -1098,6 +1098,20 @@ button.es-foto{border:0;padding:0;cursor:pointer}
 .es-tem input:checked+.es-sw{background:var(--good)}.es-tem input:checked+.es-sw::after{transform:translateX(14px)}
 .es-tem:has(input:checked){border-color:var(--good);color:var(--good)}
 .es-tem input:focus-visible+.es-sw{outline:2px solid var(--accent);outline-offset:2px}
+
+/* cobrar no WhatsApp */
+.cob-bt{white-space:nowrap}
+.cob-ult{font-weight:600;font-size:11px;color:var(--muted);margin-left:4px}
+.cob-ov{position:fixed;inset:0;z-index:300;background:rgba(5,6,12,.6);display:grid;place-items:center;padding:16px;animation:entraEnc .2s ease-out}
+.cob-box{width:min(560px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.cob-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.cob-h>div{display:grid;gap:2px}.cob-h b#cobTit{font-size:17px}.cob-h span{font-size:13px;color:var(--muted)}
+.cob-campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cob-campos .field{margin:0}
+.cob-tom{justify-self:start}
+.cob-txt{min-height:180px;resize:vertical;font:inherit;font-size:14px;line-height:1.45;white-space:pre-wrap}
+.cob-bts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.zap-bt{background:#25d366!important;border-color:#25d366!important;color:#06290f!important;font-weight:800}
+.cob-dica{margin:0}
+@media (max-width:560px){.cob-ov{place-items:end center;padding:0}.cob-box{border-radius:18px 18px 0 0;max-height:92dvh;padding:14px}.cob-campos{grid-template-columns:1fr}.cob-bts>*{flex:1}.cob-txt{min-height:150px}}
 </style>
 </head>
 <body>
@@ -1215,7 +1229,7 @@ button.es-foto{border:0;padding:0;cursor:pointer}
         <div class="panel" style="grid-column:1/-1" id="ultimoBox" hidden>
           <h2>Pedido fechado <span class="sub">texto pronto para mandar no WhatsApp</span></h2>
           <pre class="receipt" id="recibo"></pre>
-          <div class="row-f" style="margin-top:10px"><button class="btn" id="copiaRecibo" type="button">Copiar texto</button></div>
+          <div class="row-f" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn" id="copiaRecibo" type="button">Copiar texto</button><button class="btn" id="zapRecibo" type="button">💬 Mandar no WhatsApp</button><button class="btn pri cob-bt" id="cobRecibo" type="button" hidden>💸 Cobrar no WhatsApp</button></div>
         </div>
       </div>
       <div id="pt-compra" hidden class="grid g-main">
@@ -1635,7 +1649,7 @@ async function carregar(){
     try{const dp=await sb.from('despesas').select('*').order('data',{ascending:false}).limit(500);if(dp.error)throw dp.error;S.desp=dp.data.map(x=>({...x,valor:+x.valor}));S.finOk=true}catch(x){S.desp=[];S.finOk=false}
     S.cnt={};c.data.forEach(x=>S.cnt[x.produto_id]=x.contado);
     S.cntDt=c.data.reduce((a,x)=>!a||x.atualizado_em<a?x.atualizado_em:a,null);
-    const cf=Object.fromEntries(g.data.map(x=>[x.chave,x.valor]));S.acertos=Array.isArray(cf.acertos)?cf.acertos:[];S.meta=+cf.meta_ano||100000;S.encCfg=cf.encomendas||null;S.sug=Array.isArray(cf.sugestao)?cf.sugestao:[];
+    const cf=Object.fromEntries(g.data.map(x=>[x.chave,x.valor]));S.acertos=Array.isArray(cf.acertos)?cf.acertos:[];S.meta=+cf.meta_ano||100000;S.encCfg=cf.encomendas||null;S.cobCfg=cf.cobranca&&typeof cf.cobranca==='object'?cf.cobranca:{};S.sug=Array.isArray(cf.sugestao)?cf.sugestao:[];
     S.compras=cp.data;S.carregadoEm=new Date();
     S.clientes=Object.fromEntries(cl.data.map(x=>[chave(x.nome),x]));S.cupons=cu.data;S.precos=mergePrecos(cf.precos);S.cli=calcClientes();
     renderAll();carregarCatalogo();carregarEncomendas();
@@ -1734,13 +1748,14 @@ function renderControle(){
       const det=`<div class="rec-det"${ab?'':' hidden'}>${ord.map(v=>{const d=String(v.d||'').slice(0,10),h=d!==dia?(dia=d,`<h5>${d?new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})+(vDate(v)?` · há ${Math.max(0,Math.floor((Date.now()-vDate(v))/864e5))} dias`:''):'sem data'}</h5>`):'';
           return `${h}<div class="rec-it"><span class="q">${v.q}x</span><span class="pn">${esc(cap(v.p))}${v.m?` <small>${esc(nz(v.m))}</small>`:''}</span><b class="num">${brl(v.val)}</b><button type="button" class="link-bt" data-pagoum="${v.id}" title="Ela pagou só este item">recebi este</button></div>`}).join('')}
         <div class="rec-tot"><span>${it.length} ite${it.length===1?'m':'ns'} · ${it.reduce((a,v)=>a+v.q,0)} peça${it.reduce((a,v)=>a+v.q,0)===1?'':'s'}</span><b class="num">${brl(tot)}</b></div></div>`;
-      return `<div class="rec-c${ab?' aberto':''}" style="--i:${i}" data-recab="${esc(p)}" title="Toque para ver o que ${esc(cap(p).split(' ')[0])} levou"><span class="av">${esc(iniciais(p))}</span><div class="rec-n"><b>${esc(cap(p))}</b><span>${it.slice(0,2).map(v=>esc(cap(v.p)+' '+nz(v.m))).join(' · ')}${it.length>2?` <em>+${it.length-2}</em>`:''}</span></div><b class="num rec-v">${brl(tot)}</b>
-        <div class="rec-bts">${fone.length>=10?`<a class="ic-bt" href="https://wa.me/${fone.length<=11?'55'+fone:fone}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" title="Cobrar no WhatsApp">💬</a>`:`<button class="ic-bt" type="button" data-copiacob="${esc(p)}" title="Copiar mensagem de cobrança">📋</button>`}<button class="ic-bt" type="button" data-receda="${esc(p)}" title="Corrigir as vendas de ${esc(cap(p).split(' ')[0])}">✏️</button><button class="btn sm ok-bt" data-pago="${esc(p)}" type="button">✓ Recebi tudo</button></div><span class="rec-seta" aria-hidden="true">▾</span>${det}</div>`}).join('')}</div>`:'<div class="empty">Ninguém devendo. Tudo recebido. 🎉</div>';
+      return `<div class="rec-c${ab?' aberto':''}" style="--i:${i}" data-recab="${esc(p)}" title="Toque para ver o que ${esc(cap(p).split(' ')[0])} levou"><span class="av">${esc(iniciais(p))}</span><div class="rec-n"><b>${esc(cap(p))}${cobUlt(p)}</b><span>${it.slice(0,2).map(v=>esc(cap(v.p)+' '+nz(v.m))).join(' · ')}${it.length>2?` <em>+${it.length-2}</em>`:''}</span></div><b class="num rec-v">${brl(tot)}</b>
+        <div class="rec-bts"><button class="btn sm cob-bt" type="button" data-cobrar="${esc(p)}" title="Mandar cobrança no WhatsApp">💬 Cobrar</button><button class="ic-bt" type="button" data-receda="${esc(p)}" title="Corrigir as vendas de ${esc(cap(p).split(' ')[0])}">✏️</button><button class="btn sm ok-bt" data-pago="${esc(p)}" type="button">✓ Recebi tudo</button></div><span class="rec-seta" aria-hidden="true">▾</span>${det}</div>`}).join('')}</div>`:'<div class="empty">Ninguém devendo. Tudo recebido. 🎉</div>';
   $$('[data-recab]').forEach(c=>c.onclick=e=>{if(e.target.closest('button,a,.rec-det'))return;const p=c.dataset.recab,ab=!REC_AB.has(p);ab?REC_AB.add(p):REC_AB.delete(p);c.classList.toggle('aberto',ab);c.querySelector('.rec-det').hidden=!ab});
   $$('[data-pagoum]').forEach(b=>b.onclick=()=>busy(b,async()=>{const v=S.ven.find(x=>String(x.id)===b.dataset.pagoum);if(!v)return;const linha=b.closest('.rec-it');if(linha&&!MENOS_MOV()){linha.classList.add('pago1');await new Promise(r=>setTimeout(r,450))}
     must(await sb.from('vendas').update({status:'PAGO',...(v.d?{}:{data:hoje()}),...(S.finOk?{recebido_em:hoje()}:{})}).eq('id',v.id));toast(`💚 ${cap(v.who).split(' ')[0]} pagou ${cap(v.p)} · ${brl(v.val)}`);await carregar()}));
   $$('[data-receda]').forEach(b=>b.onclick=()=>{const p=b.dataset.receda;VEN.q=cap(p);VEN.st='receber';VEN.lim=30;VEN.ed=null;$('#venQ').value=cap(p);location.hash='#vendas';renderVendas();
     const g=gruposVenda().filter(x=>chave(x.who)===chave(p)&&x.deve>0.004);if(g.length===1){VEN.ed=g[0].k;renderVendas()}});
+  $$('[data-cobrar]').forEach(b=>b.onclick=()=>abreCobranca(b.dataset.cobrar));
   $$('[data-copiacob]').forEach(b=>b.onclick=()=>{const p=b.dataset.copiacob,it=byP[p],tot=it.reduce((s,v)=>s+v.val,0);copy(`Oi ${cap(p).split(' ')[0]}, tudo bem? Passando para lembrar do valor de *${brlR(tot)}* das suas compras na DKM:\n${it.map(v=>'• '+cap(v.p)+' '+nz(v.m)+' ('+brlR(v.val)+')').join('\n')}\n\nPode pagar no Pix quando puder. Obrigado! 💜`)});
   $$('[data-pago]').forEach(b=>b.onclick=()=>busy(b,async()=>{const p=b.dataset.pago;const card=b.closest('.rec-c');if(card&&!MENOS_MOV()){card.classList.add('pago');await new Promise(r=>setTimeout(r,650))}
     must(await sb.from('vendas').update({data:hoje()}).eq('cliente',p).eq('status','A RECEBER').is('data',null));
@@ -1801,7 +1816,7 @@ const descCupom=c=>c.tipo==='PCT'?(+c.valor).toLocaleString('pt-BR')+'%':brl(c.v
 function repreco(){const n=nivelPedido();cart.forEach(c=>{if(c.manual||c.id==null)return;const e=S.est.find(x=>x.id===c.id);if(e)c.v=precoNivel(e,n)})}
 function renderCliInfo(){const k=cliPedido(),box=$('#cliInfo');if(!k){box.innerHTML='';return}const c=S.cli[k],n=nivelDe(k),pr=P().niveis[n]||{};
   box.innerHTML=(c?'':'<span class="pill p-mute">cliente novo</span>')+`<span class="pill ${n==='VAREJO'?'p-mute':'p-acc'}">${ICONE[n]} ${NOME_NIVEL[n]}${n!=='VAREJO'?` · ${pr.acess||0}% acessórios · ${pr.eletr||0}% eletrônicos`:''}</span>`+
-  (c&&c.deve>0?`<span class="pill p-bad">deve ${brl(c.deve)}: cobre antes de dar desconto</span>`:'')+(c&&c.semComprar!=null?`<span class="note">última compra há ${c.semComprar} dias</span>`:'')}
+  (c&&c.deve>0?`<span class="pill p-bad">deve ${brl(c.deve)}: cobre antes de dar desconto</span><button class="btn sm cob-bt" type="button" data-cobrar="${esc(k)}">💬 Cobrar no WhatsApp</button>`:'')+(c&&c.semComprar!=null?`<span class="note">última compra há ${c.semComprar} dias</span>`:'');$$('[data-cobrar]',box).forEach(b=>b.onclick=()=>abreCobranca(b.dataset.cobrar))}
 $('#cli').oninput=()=>{repreco();if(cupomAtivo){const r=validaCupom(cupomAtivo.codigo.toUpperCase(),cliPedido());if(typeof r==='string'){cupomAtivo=null;$('#cupomInfo').innerHTML=`<p class="note" style="color:var(--bad)">${esc(r)}</p>`}}renderCliInfo();renderCart()};
 $('#cupomOk').onclick=()=>{const cod=$('#cupom').value.trim().toUpperCase();if(!cod){cupomAtivo=null;renderCart();return}
   const r=validaCupom(cod,cliPedido());if(typeof r==='string'){cupomAtivo=null;$('#cupomInfo').innerHTML=`<p class="note" style="color:var(--bad)">${esc(r)}</p>`;renderCart();return}
@@ -1840,8 +1855,54 @@ $('#fechar').onclick=()=>{const cli=$('#cli').value.trim();if(!cli){$('#fecharMs
     const lin=cart.map(c=>`${c.q}x ${cap(c.p)}${nz(c.m)?' '+c.m:''}  ${brlR(c.q*(c.cheio??c.v))}`).join('\n');
     const desc=[t.nivel>0.004?`Desconto ${n!=='VAREJO'?'cliente '+NOME_NIVEL[n]:''}: -${brlR(t.nivel)}`:'',t.d?`Desconto ${t.d}%: -${brlR(t.sub-t.sub*(1-t.d/100))}`:'',t.cup?`Cupom ${cupomAtivo.codigo}: -${brlR(t.cup)}`:''].filter(Boolean).join('\n');
     $('#recibo').textContent=`*DKM · Pedido de ${cap(cli)}*\n${new Date().toLocaleDateString('pt-BR')}\n\n${lin}\n${desc?'\n'+desc:''}\n*Total: ${brlR(t.tot)}*${t.eco>0.004?`\nVocê economizou ${brlR(t.eco)} 🎉`:''}\n${pag==='PAGO'?'Pago ✔':'Fica a receber'}`;
-    $('#ultimoBox').hidden=false;cart=[];cupomAtivo=null;$('#cupom').value='';$('#cupomInfo').innerHTML='';$('#cli').value='';$('#desc').value='0';renderCliInfo();toast('Pedido fechado e estoque baixado');await carregar()})};
+    ULT_PED={cli:chave(cli),pag};$('#cobRecibo').hidden=pag==='PAGO';$('#ultimoBox').hidden=false;cart=[];cupomAtivo=null;$('#cupom').value='';$('#cupomInfo').innerHTML='';$('#cli').value='';$('#desc').value='0';renderCliInfo();toast('Pedido fechado e estoque baixado');await carregar()})};
 $('#copiaRecibo').onclick=()=>copy($('#recibo').textContent);
+let ULT_PED=null;
+$('#zapRecibo').onclick=()=>{if(!ULT_PED)return;abreZap(ULT_PED.cli,$('#recibo').textContent,'Mandar o recibo')};
+$('#cobRecibo').onclick=()=>{if(ULT_PED)abreCobranca(ULT_PED.cli)};
+
+/* ---------- cobrar no WhatsApp ---------- */
+const foneZap=f=>{f=String(f||'').replace(/\D/g,'');return f.length>=10?(f.length<=11?'55'+f:f):''};
+function cobUlt(p){const u=S.cobCfg&&S.cobCfg.ult&&S.cobCfg.ult[chave(p)];if(!u)return'';const d=Math.floor((Date.now()-new Date(u))/864e5);return ` <small class="cob-ult" title="Última cobrança">💬 cobrado ${d<=0?'hoje':d===1?'ontem':'há '+d+' dias'}</small>`}
+function devendo(k){return S.ven.filter(v=>v.st!=='PAGO'&&chave(v.who)===k).sort((a,b)=>String(a.d||a.em||'').localeCompare(String(b.d||b.em||'')))}
+function msgCobranca(k,tom,pix){const it=devendo(k),tot=it.reduce((a,v)=>a+v.val,0),nome=cap(k).split(' ')[0];
+  const dias=Math.max(0,...it.map(v=>{const d=vDate(v);return d?Math.floor((Date.now()-d)/864e5):0}));
+  const lista=it.map(v=>{const d=vDate(v);return `• ${v.q>1?v.q+'x ':''}${cap(v.p)}${nz(v.m)?' '+nz(v.m):''}${d?' ('+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+')':''}: ${brlR(v.val)}`}).join('\n');
+  const px=pix?`\n\nChave Pix: *${pix}*`:'';
+  const ate=new Date(Date.now()+3*864e5).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
+  if(tom==='direto')return `Oi ${nome}! Tudo certo? Ficou em aberto *${brlR(tot)}* aqui na DKM:\n${lista}\n\nConsegue acertar até ${ate}?${px}\n\nQualquer coisa me chama aqui. 👍`;
+  if(tom==='atraso')return `Oi ${nome}, tudo bem? Sua conta na DKM está em aberto${dias?' há '+dias+' dias':''}, no total de *${brlR(tot)}*:\n${lista}\n\nPreciso que acerte o quanto antes, combinado?${px}\n\nSe já pagou, me manda o comprovante que eu dou baixa. Obrigado!`;
+  return `Oi ${nome}, tudo bem? 😊 Passando para lembrar do valor de *${brlR(tot)}* das suas compras na DKM:\n${lista}\n\n${pix?'Pode fazer o Pix quando puder:'+px.replace('\n\n','\n'):'Pode pagar no Pix quando puder.'}\n\nObrigado! 💜`}
+function fechaCob(){const o=$('#cobOv');if(o)o.remove();document.removeEventListener('keydown',escCob)}
+function escCob(e){if(e.key==='Escape')fechaCob()}
+async function salvaFone(k,f){if(!k||!f||String(S.clientes[k]?.telefone||'').replace(/\D/g,'')===f)return;
+  try{must(await sb.from('clientes').upsert({nome:k,telefone:f,nivel:S.clientes[k]?.nivel??null}));S.clientes[k]={...(S.clientes[k]||{nome:k,obs:''}),telefone:f}}catch(e){}}
+function abreZap(k,texto,tit){abreCobranca(k,{texto,tit})}
+function abreCobranca(k,extra){k=chave(k);fechaCob();const it=devendo(k),tot=it.reduce((a,v)=>a+v.val,0),nome=cap(k);
+  const ehCob=!extra;const dias=Math.max(0,...it.map(v=>{const d=vDate(v);return d?Math.floor((Date.now()-d)/864e5):0}));
+  let tom=dias>=30?'atraso':dias>=10?'direto':'gentil';const pix0=(S.cobCfg&&S.cobCfg.pix)||'';
+  const ov=document.createElement('div');ov.id='cobOv';ov.className='cob-ov';ov.innerHTML=`<div class="cob-box" role="dialog" aria-modal="true" aria-labelledby="cobTit">
+    <div class="cob-h"><div><b id="cobTit">${ehCob?'💸 Cobrar no WhatsApp':'💬 '+esc(extra.tit||'Mandar no WhatsApp')}</b><span>${esc(nome)}${ehCob?` · deve <b class="num">${brl(tot)}</b>${dias?` · ${dias} dia${dias===1?'':'s'} em aberto`:''}`:''}</span></div><button class="ic-bt" type="button" data-cobx aria-label="Fechar">✕</button></div>
+    ${ehCob&&!it.length?'<div class="alert info">Esse cliente não está devendo nada. 🎉</div>':''}
+    <div class="cob-campos"><div class="field"><label for="cobFone">WhatsApp do cliente</label><input class="inp" id="cobFone" inputmode="tel" placeholder="(62) 9 9999-9999" value="${esc(S.clientes[k]?.telefone||'')}" autocomplete="off"><small class="note">Fica salvo no cadastro do cliente.</small></div>
+    ${ehCob?`<div class="field"><label for="cobPix">Sua chave Pix <span class="note">(opcional)</span></label><input class="inp" id="cobPix" value="${esc(pix0)}" placeholder="CPF, e-mail, telefone ou aleatória" autocomplete="off"><small class="note">Fica salva para as próximas.</small></div>`:''}</div>
+    ${ehCob?`<div class="seg cob-tom" role="group" aria-label="Jeito da mensagem"><button type="button" data-ctom="gentil">😊 Lembrete</button><button type="button" data-ctom="direto">👉 Direto</button><button type="button" data-ctom="atraso">⏰ Atrasado</button></div>`:''}
+    <div class="field"><label for="cobTxt">Mensagem <span class="note">(pode mexer antes de mandar)</span></label><textarea class="inp cob-txt" id="cobTxt" rows="9"></textarea></div>
+    <div class="cob-bts"><button class="btn" type="button" data-cobcp>📋 Copiar</button><button class="btn pri zap-bt" type="button" data-cobgo>💬 Abrir no WhatsApp</button></div>
+    <p class="note cob-dica" id="cobDica"></p></div>`;
+  document.body.appendChild(ov);document.addEventListener('keydown',escCob);
+  const txt=$('#cobTxt'),fone=$('#cobFone'),pix=$('#cobPix');let mexeu=false;
+  const monta=()=>{if(!ehCob){txt.value=extra.texto;return}if(!mexeu)txt.value=msgCobranca(k,tom,(pix&&pix.value.trim())||'');$$('[data-ctom]',ov).forEach(b=>b.setAttribute('aria-pressed',b.dataset.ctom===tom))};
+  const dica=()=>{$('#cobDica').textContent=foneZap(fone.value)?'Abre a conversa com o cliente já com a mensagem escrita. É só apertar enviar.':'Sem número: o WhatsApp abre para você escolher o contato.'};
+  monta();dica();txt.oninput=()=>{mexeu=true};fone.oninput=dica;if(pix)pix.oninput=()=>monta();
+  $$('[data-ctom]',ov).forEach(b=>b.onclick=()=>{tom=b.dataset.ctom;mexeu=false;monta()});
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-cobx]'))fechaCob()};
+  const guarda=async(marca)=>{const f=fone.value.replace(/\D/g,'');await salvaFone(k,f);const px=pix?pix.value.trim():pix0;
+    if(px!==pix0||marca){const cfg={...(S.cobCfg||{}),pix:px,ult:{...((S.cobCfg&&S.cobCfg.ult)||{})}};if(marca)cfg.ult[k]=new Date().toISOString();try{must(await sb.from('config').upsert({chave:'cobranca',valor:cfg}));S.cobCfg=cfg}catch(e){}}};
+  $('[data-cobcp]',ov).onclick=()=>{copy(txt.value);guarda(ehCob).then(()=>{try{renderControle()}catch(e){}})};
+  $('[data-cobgo]',ov).onclick=()=>{const z=foneZap(fone.value);window.open(`https://wa.me/${z}?text=${encodeURIComponent(txt.value)}`,'_blank','noopener');
+    guarda(ehCob).then(()=>{if(ehCob)toast(`💬 Cobrança de ${nome.split(' ')[0]} aberta no WhatsApp`);try{renderControle()}catch(e){}});fechaCob()};
+  setTimeout(()=>(fone.value?$('[data-cobgo]',ov):fone).focus(),50)}
 let repoList=[];
 function renderRepo(){
   const min=+$('#minimo').value||0,alvo=Math.max(1,+$('#alvo').value||1);
@@ -2361,7 +2422,7 @@ function renderClientes(){
       ${ab?`<div class="cc2-mais">
         <div class="cc2-info"><span>🧾 <b>${c.compras}</b> compra${c.compras===1?'':'s'} no total</span><span>💰 <b>${brl0(c.tot)}</b> no total</span><span>📅 última: <b>${c.ult?dataBR(c.ult):'—'}</b></span>${fone?`<span>📱 <b>${esc(fone)}</b></span>`:''}</div>
         <label class="cc2-niv">Nível<select class="inp" data-niv="${esc(c.nome)}" aria-label="Nível de ${esc(cap(c.nome))}"><option value="">Automático (${NOME_NIVEL[nivelAuto(c)]})</option>${NIVEIS.map(x=>`<option value="${x}"${man===x?' selected':''}>${ICONE[x]} ${NOME_NIVEL[x]}</option>`).join('')}</select></label>
-        <div class="row-f" style="gap:6px"><button class="btn sm pri" type="button" data-cup="${esc(c.nome)}">🎟️ Mandar cupom</button>${fone.length>=10?`<a class="btn sm" href="https://wa.me/${fone.length<=11?'55'+fone:fone}" target="_blank" rel="noopener">💬 WhatsApp</a>`:''}<button class="btn sm" type="button" data-novoped="${esc(c.nome)}">🛒 Novo pedido</button><button class="btn sm" type="button" data-renome="${esc(c.nome)}">✏️ Mudar nome</button></div><div class="ren" hidden></div>${histCliente(c.nome)}</div>`:''}
+        <div class="row-f" style="gap:6px">${c.deve>0?`<button class="btn sm cob-bt" type="button" data-cobrar="${esc(c.nome)}">💸 Cobrar ${brl(c.deve)}</button>`:''}<button class="btn sm pri" type="button" data-cup="${esc(c.nome)}">🎟️ Mandar cupom</button>${fone.length>=10?`<a class="btn sm" href="https://wa.me/${fone.length<=11?'55'+fone:fone}" target="_blank" rel="noopener">💬 WhatsApp</a>`:''}<button class="btn sm" type="button" data-novoped="${esc(c.nome)}">🛒 Novo pedido</button><button class="btn sm" type="button" data-renome="${esc(c.nome)}">✏️ Mudar nome</button></div><div class="ren" hidden></div>${histCliente(c.nome)}</div>`:''}
     </article>`}).join(''):'<div class="panel"><div class="empty">Nenhum cliente nesse grupo.</div></div>')+(mostra.length<vis.length?`<div class="cli-mais"><button class="btn" type="button" id="cliMais">Ver todos os ${vis.length}</button></div>`:'');
   if($('#cliMais'))$('#cliMais').onclick=()=>{cliTodos=true;renderClientes()};
   $$('[data-abre]').forEach(b=>b.onclick=()=>{cliAberto=cliAberto===b.dataset.abre?null:b.dataset.abre;cliHistTodos=false;renderClientes()});
@@ -2378,6 +2439,7 @@ function renderClientes(){
   $$('[data-niv]').forEach(sel=>sel.onchange=()=>busy(sel,async()=>{const k=sel.dataset.niv,nv=sel.value||null;
     must(await sb.from('clientes').upsert({nome:k,nivel:nv,atualizado_em:new Date().toISOString()}));S.clientes[k]={...(S.clientes[k]||{nome:k,telefone:'',obs:''}),nivel:nv};
     toast(cap(k)+': '+(nv?NOME_NIVEL[nv]:'nível automático'));renderClientes();repreco();renderCliInfo();renderCart()}));
+  $$('#cliLista [data-cobrar]').forEach(b=>b.onclick=()=>abreCobranca(b.dataset.cobrar));
   $$('[data-cup]').forEach(b=>b.onclick=()=>{const c=S.cli[b.dataset.cup];abrirCupom(c.nome,sumido(c)?'volta':(nivelDe(c.nome)==='OURO'?'vip':'volta'))});
   // ideias: cartões curtos com um botão
   const dia={};S.ven.forEach(v=>{if(!v.d)return;const k=chave(v.who)+'|'+v.d;(dia[k]=dia[k]||new Set()).add(v.cat.startsWith('Película')?'P':v.cat==='Capas'?'C':'O')});
