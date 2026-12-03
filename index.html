@@ -1112,6 +1112,44 @@ button.es-foto{border:0;padding:0;cursor:pointer}
 .zap-bt{background:#25d366!important;border-color:#25d366!important;color:#06290f!important;font-weight:800}
 .cob-dica{margin:0}
 @media (max-width:560px){.cob-ov{place-items:end center;padding:0}.cob-box{border-radius:18px 18px 0 0;max-height:92dvh;padding:14px}.cob-campos{grid-template-columns:1fr}.cob-bts>*{flex:1}.cob-txt{min-height:150px}}
+
+.es-vazio{display:grid;gap:8px;justify-items:center;text-align:center}.es-vazio b{font-size:15px;color:var(--ink)}.es-vazio span{color:var(--muted)}
+.es-vbts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}.es-vbts .btn b{font-weight:800;color:inherit;font-size:inherit}
+#estLocs button small{margin-left:6px;opacity:.65;font-size:11px}
+
+/* compras: dizer os modelos de películas e capas */
+.rv-gen{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--warn) 14%,transparent);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);font-size:13.5px;font-weight:600}
+.mod-box{width:min(620px,100%)}
+.mod-cont{display:grid;gap:6px}.mod-cont b{font-size:14px}.mod-cont b.neg{color:var(--bad)}.mod-cont b.pos{color:var(--good)}
+.mod-bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}.mod-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}.mod-bar i.ok{background:var(--good)}.mod-bar i.mais{background:var(--bad)}
+.mod-add{display:flex;gap:8px}.mod-add .inp{flex:1;text-transform:uppercase}
+.mod-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:168px;overflow:auto;padding:2px}
+.mod-chip{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:38px}
+.mod-chip.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}.mod-chip b{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--accent);color:#fff;font-size:11px;margin-left:4px;padding:0 5px}
+.mod-chip:active{transform:scale(.96)}
+.mod-lista{display:grid;gap:6px}.mod-lista:empty{display:none}
+.mod-ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 8px 6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.mod-ln span{display:grid;min-width:0}.mod-ln small{font-size:11.5px;color:var(--muted)}
+
+/* perdas */
+.per-box{width:min(560px,100%)}
+.per-prod{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.per-prod .ln-f{width:44px;height:44px;border-radius:10px}.per-prod span{display:grid;min-width:0}.per-prod small{color:var(--muted);font-size:12px}
+.per-res{display:grid;gap:6px;max-height:260px;overflow:auto}
+.per-op{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--ink);cursor:pointer;font:inherit}
+.per-op:hover{border-color:var(--accent)}.per-op small{color:var(--muted);white-space:nowrap}
+.per-lin{display:flex;gap:14px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.per-val{display:grid;text-align:right}.per-val span{font-size:15px}.per-val b{color:var(--bad);font-size:20px}.per-val small{color:var(--muted)}
+.per-mot{display:flex;flex-wrap:wrap;gap:6px}
+.per-ok:not(:disabled){background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.es-perdas{margin-top:14px;display:grid;gap:12px}
+.per-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.per-head h2{margin:0}.per-mes{width:auto}
+.per-tot{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.per-tot>div{display:grid}.per-tot span{font-size:12px;color:var(--muted)}.per-tot b{font-size:20px}.per-tot b.neg{color:var(--bad)}.per-tot small{font-size:12px;color:var(--muted)}
+.per-tot .per-mots b{font-size:13px;margin-left:4px}.per-mots{display:flex!important;flex-wrap:wrap;gap:6px;flex:1;justify-content:flex-end}
+.per-lista{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.per-it{display:grid;grid-template-columns:46px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}.per-it:last-child{border-bottom:0}
+.per-d{font-size:12px;color:var(--muted)}.per-cf{grid-column:1/-1}.per-cf:empty{display:none}.per-n{display:grid;min-width:0}.per-n small{font-size:12px;color:var(--muted)}.per-it b.neg{color:var(--bad)}
+@media (max-width:560px){.per-it{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.per-d{grid-column:1/-1}.per-it .btn{grid-column:2}.per-mots{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -1313,7 +1351,7 @@ button.es-foto{border:0;padding:0;cursor:pointer}
 
     <!-- COMPRAS (RC) -->
     <section id="v-estoque" class="view" hidden>
-      <div class="head"><div><h1>Estoque</h1><p>Tudo o que você tem: quantidade, custo, venda e onde fica. Toque no − e + para ajustar na hora.</p></div><button class="btn pri" type="button" id="estNovo">+ Novo produto</button></div>
+      <div class="head"><div><h1>Estoque</h1><p>Tudo o que você tem: quantidade, custo, venda e onde fica. Toque no − e + para ajustar na hora.</p></div><div class="row-f" style="gap:8px"><button class="btn" type="button" id="estPerda">💔 Lançar perda</button><button class="btn pri" type="button" id="estNovo">+ Novo produto</button></div></div>
       <div class="tiles" id="estTiles"></div>
       <div class="panel vn-barra es-barra"><input class="inp" id="estQ" type="search" placeholder="Buscar produto, marca, modelo, cor ou local" autocomplete="off">
         <div class="es-modos" role="group" aria-label="Modo de exibição" id="estModos"></div>
@@ -1322,6 +1360,7 @@ button.es-foto{border:0;padding:0;cursor:pointer}
         <div class="es-chips" id="estCats"></div><div class="es-chips" id="estLocs"></div><span class="note vn-res" id="estRes"></span></div>
       <div class="alert warn es-dif" id="estDif" hidden></div>
       <div class="es-lista" id="estLista"></div>
+      <div class="panel es-perdas" id="estPerdas" hidden></div>
     </section>
     <section id="v-compras" class="view" hidden>
       <div class="head"><div><h1>Compras</h1><p>Tire foto da nota, do cupom, das embalagens ou da lista. O Claude lê e você confere antes de entrar no estoque.</p></div><span class="chip" id="rcMes"></span></div>
@@ -1649,7 +1688,7 @@ async function carregar(){
     try{const dp=await sb.from('despesas').select('*').order('data',{ascending:false}).limit(500);if(dp.error)throw dp.error;S.desp=dp.data.map(x=>({...x,valor:+x.valor}));S.finOk=true}catch(x){S.desp=[];S.finOk=false}
     S.cnt={};c.data.forEach(x=>S.cnt[x.produto_id]=x.contado);
     S.cntDt=c.data.reduce((a,x)=>!a||x.atualizado_em<a?x.atualizado_em:a,null);
-    const cf=Object.fromEntries(g.data.map(x=>[x.chave,x.valor]));S.acertos=Array.isArray(cf.acertos)?cf.acertos:[];S.meta=+cf.meta_ano||100000;S.encCfg=cf.encomendas||null;S.cobCfg=cf.cobranca&&typeof cf.cobranca==='object'?cf.cobranca:{};S.sug=Array.isArray(cf.sugestao)?cf.sugestao:[];
+    const cf=Object.fromEntries(g.data.map(x=>[x.chave,x.valor]));S.acertos=Array.isArray(cf.acertos)?cf.acertos:[];S.meta=+cf.meta_ano||100000;S.encCfg=cf.encomendas||null;S.cobCfg=cf.cobranca&&typeof cf.cobranca==='object'?cf.cobranca:{};S.perdas=Array.isArray(cf.perdas)?cf.perdas:[];S.sug=Array.isArray(cf.sugestao)?cf.sugestao:[];
     S.compras=cp.data;S.carregadoEm=new Date();
     S.clientes=Object.fromEntries(cl.data.map(x=>[chave(x.nome),x]));S.cupons=cu.data;S.precos=mergePrecos(cf.precos);S.cli=calcClientes();
     renderAll();carregarCatalogo();carregarEncomendas();
@@ -1900,7 +1939,7 @@ function abreCobranca(k,extra){k=chave(k);fechaCob();const it=devendo(k),tot=it.
   const guarda=async(marca)=>{const f=fone.value.replace(/\D/g,'');await salvaFone(k,f);const px=pix?pix.value.trim():pix0;
     if(px!==pix0||marca){const cfg={...(S.cobCfg||{}),pix:px,ult:{...((S.cobCfg&&S.cobCfg.ult)||{})}};if(marca)cfg.ult[k]=new Date().toISOString();try{must(await sb.from('config').upsert({chave:'cobranca',valor:cfg}));S.cobCfg=cfg}catch(e){}}};
   $('[data-cobcp]',ov).onclick=()=>{copy(txt.value);guarda(ehCob).then(()=>{try{renderControle()}catch(e){}})};
-  $('[data-cobgo]',ov).onclick=()=>{const z=foneZap(fone.value);window.open(`https://wa.me/${z}?text=${encodeURIComponent(txt.value)}`,'_blank','noopener');
+  $('[data-cobgo]',ov).onclick=()=>{const z=foneZap(fone.value);window.open(`https://api.whatsapp.com/send?phone=${z}&text=${encodeURIComponent(txt.value)}`,'_blank','noopener');
     guarda(ehCob).then(()=>{if(ehCob)toast(`💬 Cobrança de ${nome.split(' ')[0]} aberta no WhatsApp`);try{renderControle()}catch(e){}});fechaCob()};
   setTimeout(()=>(fone.value?$('[data-cobgo]',ov):fone).focus(),50)}
 let repoList=[];
@@ -2045,26 +2084,32 @@ function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
   $('#estTiles').innerHTML=[{ic:'📦',lbl:'Peças no estoque',val:pecas,foot:`${L.length} produtos`,k:'todos',on:EST.f==='todos'},{ic:'💰',lbl:'Valor em custo',val:custo,fmt:'brl0',foot:'o que você pagou'},{ic:'🏷️',lbl:'Valor de venda',val:venda,fmt:'brl0',foot:`lucro previsto ${brl0(venda-custo)}`},
     {ic:'⚠️',lbl:'Acabando',val:aca,foot:'só 1 peça',k:'acaba',on:EST.f==='acaba',cls:aca?'warn':''},{ic:'🚫',lbl:'Zerados',val:zer,foot:'sem peça',k:'zero',on:EST.f==='zero',cls:zer?'bad':''}].map(tileHTML).join('');
   animaNums($('#estTiles'));$$('#estTiles [data-tk]').forEach(b=>b.onclick=()=>{EST.f=EST.f===b.dataset.tk&&b.dataset.tk!=='todos'?'todos':b.dataset.tk;if(EST.f==='zero')EST.tem=false;EST.lim=60;renderEstoque()});
-  $('#estCats').innerHTML=`<button type="button" class="cat-mais" data-enovo aria-label="Cadastrar produto">＋ Cadastrar</button>`+['Todas',...CATS()].map(c=>`<button type="button" data-ecat="${esc(c)}" aria-pressed="${c===EST.cat}">${esc(c)}<small>${c==='Todas'?L.filter(e=>!EST.tem||e.qt>0).length:L.filter(e=>e.cat===c&&(!EST.tem||e.qt>0)).length}</small></button>`).join('');
-  const locs=LOCAIS();$('#estLocs').innerHTML=locs.length?[['','📍 Todos os locais'],...locs.map(l=>[l,'📍 '+l]),['*','Sem local']].map(([k,t])=>`<button type="button" data-eloc="${esc(k)}" aria-pressed="${k===EST.loc}">${esc(t)}</button>`).join(''):'';
+  const q=chave(semAc(EST.q)).split(/\s+/).filter(Boolean),F={todos:()=>true,zero:e=>e.qt<=0,acaba:e=>e.qt===1};
+  const passa=(e,sem='')=>(sem==='tem'||!EST.tem||e.qt>0)&&(sem==='f'||F[EST.f](e))&&(sem==='cat'||EST.cat==='Todas'||e.cat===EST.cat)&&(sem==='loc'||!EST.loc||(EST.loc==='*'?!e.l:e.l===EST.loc))&&(sem==='q'||q.every(w=>chave(semAc(e.p+' '+e.b+' '+e.m+' '+e.t+' '+e.cat+' '+e.l)).includes(w)));
+  const conta=(sem,ok)=>L.reduce((a,e)=>a+(ok(e)&&passa(e,sem)?1:0),0);
+  $('#estCats').innerHTML=`<button type="button" class="cat-mais" data-enovo aria-label="Cadastrar produto">＋ Cadastrar</button>`+['Todas',...CATS()].map(c=>`<button type="button" data-ecat="${esc(c)}" aria-pressed="${c===EST.cat}">${esc(c)}<small>${conta('cat',e=>c==='Todas'||e.cat===c)}</small></button>`).join('');
+  const locs=LOCAIS();$('#estLocs').innerHTML=locs.length?[['','📍 Todos os locais'],...locs.map(l=>[l,'📍 '+l]),['*','Sem local']].map(([k,t])=>`<button type="button" data-eloc="${esc(k)}" aria-pressed="${k===EST.loc}">${esc(t)}<small>${conta('loc',e=>!k||(k==='*'?!e.l:e.l===k))}</small></button>`).join(''):'';
   $$('[data-ecat]').forEach(b=>b.onclick=()=>{EST.cat=b.dataset.ecat;EST.lim=60;renderEstoque()});
   $$('[data-enovo]').forEach(b=>b.onclick=()=>{EST.ed='novo';EST.base=null;renderEstoque();$('#estLista').scrollIntoView({block:'start',behavior:'smooth'})});$$('[data-eloc]').forEach(b=>b.onclick=()=>{EST.loc=b.dataset.eloc;EST.lim=60;renderEstoque()});
   $$('[data-eord]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.eord===EST.ord));
   {const t=$('#estTem');t.checked=EST.tem;t.onchange=()=>{EST.tem=t.checked;if(EST.tem&&EST.f==='zero')EST.f='todos';try{localStorage.setItem('dkm-est-tem',EST.tem?'1':'0')}catch(e){}EST.lim=60;renderEstoque()}}
   $('#estModos').innerHTML=MODOS_EST.map(([k,t,ic])=>`<button type="button" data-emodo="${k}" aria-pressed="${EST.modo===k}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${t}</span></button>`).join('');
   $$('[data-emodo]').forEach(b=>b.onclick=()=>{EST.modo=b.dataset.emodo;try{localStorage.setItem('dkm-est-modo',EST.modo)}catch(e){}EST.lim=EST.modo==='detalhes'||EST.modo==='lista'||EST.modo==='pequenos'?200:60;renderEstoque()});
-  const q=chave(semAc(EST.q)).split(/\s+/).filter(Boolean),F={todos:()=>true,zero:e=>e.qt<=0,acaba:e=>e.qt===1};
   const tx=(a,b)=>!a&&!b?0:!a?1:!b?-1:String(a).localeCompare(String(b),'pt-BR',{numeric:true});
   const ORD={nome:(a,b)=>a.cat.localeCompare(b.cat)||a.p.localeCompare(b.p)||a.m.localeCompare(b.m,undefined,{numeric:true}),qtd:(a,b)=>b.qt-a.qt||a.p.localeCompare(b.p),valor:(a,b)=>b.qt*b.c-a.qt*a.c,local:(a,b)=>tx(a.l,b.l)||a.p.localeCompare(b.p),
     marca:(a,b)=>tx(a.b,b.b)||a.p.localeCompare(b.p),modelo:(a,b)=>tx(a.m,b.m),cor:(a,b)=>tx(a.t,b.t),cat:(a,b)=>tx(a.cat,b.cat)||a.p.localeCompare(b.p),custo:(a,b)=>b.c-a.c,venda:(a,b)=>b.v-a.v,margem:(a,b)=>(mgE(b)??-999)-(mgE(a)??-999)};
-  const V=L.filter(e=>(!EST.tem||e.qt>0)&&F[EST.f](e)&&(EST.cat==='Todas'||e.cat===EST.cat)&&(!EST.loc||(EST.loc==='*'?!e.l:e.l===EST.loc))&&q.every(w=>chave(semAc(e.p+' '+e.b+' '+e.m+' '+e.t+' '+e.cat+' '+e.l)).includes(w))).sort((a,b)=>EST.dir*(ORD[EST.ord]||ORD.nome)(a,b));
+  const V=L.filter(e=>passa(e)).sort((a,b)=>EST.dir*(ORD[EST.ord]||ORD.nome)(a,b));
   {const vit=e=>CAT.ok?(CAT.itens.find(x=>x.ref==='EST:'+e.id)||CAT.itens.find(x=>x.produto_id===e.id)):null;const nomeV=e=>[cap(e.p),nz(e.m),nz(e.t)?cap(e.t):''].filter(Boolean).join(' '),difN=e=>{const c=vit(e);return c&&chave(c.nome)!==chave(nomeV(e))};
     const D=L.filter(e=>{const c=vit(e);return c&&((e.v>0&&Math.abs((+c.preco||0)-e.v)>0.004)||difN(e))});const bx=$('#estDif');bx.hidden=!D.length;
     if(D.length){bx.innerHTML=`<div><b>🔄 ${D.length} produto${D.length===1?'':'s'} diferente${D.length===1?'':'s'} na vitrine</b><span>${D.slice(0,4).map(e=>{const c=vit(e);return `<b>${esc(nomeV(e))}</b> ${brl(e.v)} · na vitrine: ${difN(e)?esc(c.nome)+' ':''}${brl(c.preco)}`}).join('<br>')}${D.length>4?'<br>…':''}</span></div><button class="btn sm pri" type="button" id="estDifOk">Atualizar a vitrine com o estoque</button>`;
       $('#estDifOk').onclick=()=>busy($('#estDifOk'),async()=>{for(const e of D)await syncCatalogo(e);toast(`🔄 ${D.length} produto${D.length===1?'':'s'} atualizado${D.length===1?'':'s'} na vitrine`);renderEstoque();try{renderCatalogo()}catch(er){}})}}
   $('#estRes').innerHTML=`<b>${V.length}</b> produto${V.length===1?'':'s'} · <b class="num">${V.reduce((a,e)=>a+estPeca(e),0)}</b> peças · <span class="num">${brl(V.reduce((a,e)=>a+estPeca(e)*e.c,0))}</span> em custo`;
   const novo=EST.ed==='novo'?formEst(null):'';
-  const VV=V.slice(0,EST.lim),vazio=novo?'':'<div class="panel"><div class="empty">Nenhum produto com esse filtro.</div></div>';box.className='es-lista modo-'+EST.modo;
+  const VV=V.slice(0,EST.lim),vazio=novo?'':(()=>{
+    const fs=[EST.q.trim()&&['q',`busca “${esc(EST.q.trim())}”`,'Limpar a busca'],EST.cat!=='Todas'&&['cat',`categoria ${esc(EST.cat)}`,'Ver todas as categorias'],EST.loc&&['loc',EST.loc==='*'?'sem local':`local ${esc(EST.loc)}`,EST.loc==='*'?'Ver todos os locais':`Tirar o local ${esc(EST.loc)}`],EST.tem&&['tem','só o que tem','Mostrar os zerados também'],EST.f!=='todos'&&['f',EST.f==='zero'?'só zerados':'só acabando','Tirar o filtro de '+(EST.f==='zero'?'zerados':'acabando')]].filter(Boolean);
+    if(!fs.length)return '<div class="panel"><div class="empty">Nenhum produto cadastrado ainda.</div></div>';
+    const bts=fs.map(([k,,t])=>{const n=conta(k,()=>true);return `<button type="button" class="btn sm${n?' pri':''}" data-elimpa="${k}">${t}${n?` <b>· aparecem ${n}</b>`:''}</button>`}).join('');
+    return `<div class="panel"><div class="empty es-vazio"><b>Nenhum produto com: ${fs.map(f=>f[1]).join(' + ')}</b><span>${EST.loc&&EST.loc!=='*'&&EST.q.trim()?`Não tem “${esc(EST.q.trim())}” guardado no ${esc(EST.loc)}. `:''}Tire um dos filtros:</span><div class="es-vbts">${bts}${fs.length>1?'<button type="button" class="btn sm" data-elimpa="tudo">Limpar tudo</button>':''}</div></div></div>`})();box.className='es-lista modo-'+EST.modo;
   const edF=EST.ed&&EST.ed!=='novo'&&EST.modo!=='blocos'?S.est.find(e=>e.id===EST.ed):null;
   box.innerHTML=novo+(edF?formEst(edF):'')+(!VV.length?vazio:EST.modo==='blocos'?VV.map((e,i)=>EST.ed===e.id?formEst(e):cartaoEst(e,i)).join(''):EST.modo==='detalhes'?tabelaEst(VV):EST.modo==='lista'?`<div class="es-lns">${VV.map(linhaEst).join('')}</div>`:`<div class="es-grid">${VV.map(iconeEst).join('')}</div>`)+(V.length>EST.lim?`<button class="btn" type="button" id="estMais" style="justify-self:center">Ver mais ${Math.min(60,V.length-EST.lim)} de ${V.length-EST.lim}</button>`:'');
   if($('#estMais'))$('#estMais').onclick=()=>{EST.lim+=60;renderEstoque()};ligaEst(box)}
@@ -2074,7 +2119,7 @@ function cartaoEst(e,i){const mg=e.v>0?Math.round((e.v-e.c)/e.v*100):null,ft=fot
     <div class="es-n"><b>${esc(cap(e.p))}${e.b?` <small class="es-marca">${esc(cap(e.b))}</small>`:''}${nz(e.m)?` <em>${esc(e.m)}</em>`:''}</b><span>${esc(e.cat)}${nz(e.t)?' · '+esc(cap(e.t)):''}${e.l?` · <i class="es-loc">📍${esc(e.l)}</i>`:''}</span>
       <span class="es-p">custo <b class="num">${brl(e.c)}</b> · venda <b class="num">${brl(e.v)}</b>${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}</span></div>
     <div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>
-    <div class="es-bts"><button class="ic-bt es-dup" type="button" data-edp title="Duplicar para outra cor" aria-label="Duplicar para outra cor">🎨<b>+</b></button><button class="ic-bt" type="button" data-eed title="Editar">✏️</button></div></article>`}
+    <div class="es-bts"><button class="ic-bt es-dup" type="button" data-edp title="Duplicar para outra cor" aria-label="Duplicar para outra cor">🎨<b>+</b></button><button class="ic-bt" type="button" data-eperda title="Lançar perda (quebrou, defeito…)" aria-label="Lançar perda">💔</button><button class="ic-bt" type="button" data-eed title="Editar">✏️</button></div></article>`}
 function formEst(e){const n=!e,tp=n&&EST.base;e=e||(tp?{...tp,t:'',qt:1}:{p:'',b:'',m:'',t:'',cat:EST.cat!=='Todas'?EST.cat:'',qt:1,c:0,v:0,l:EST.loc&&EST.loc!=='*'?EST.loc:''});
   return `<article class="es-form" data-fid="${n?'':e.id}"><div class="ve-h"><b>${n?(tp?'⧉ Cópia de '+esc(cap(tp.p))+' '+esc(tp.m)+' · mude a cor':'＋ Novo produto'):'✏️ Editar '+esc(cap(e.p))+' '+esc(e.m)}</b><button class="ic-bt" type="button" data-efx aria-label="Fechar">✕</button></div>
     ${blocoFoto(n?'':fotoEst(e.id))}
@@ -2088,16 +2133,69 @@ function formEst(e){const n=!e,tp=n&&EST.base;e=e||(tp?{...tp,t:'',qt:1}:{p:'',b
       <div class="field"><label>Custo (R$)</label><input class="inp num" data-ef="c" inputmode="decimal" value="${e.c?String(e.c).replace('.',','):''}"></div>
       <div class="field"><label>Venda (R$)</label><input class="inp num" data-ef="v" inputmode="decimal" value="${e.v?String(e.v).replace('.',','):''}"></div></div>
     <div class="es-mg" data-emg></div><p class="note" data-emsg style="margin:0;color:var(--bad,#e5484d)"></p>
-    <div class="row-f es-acoes" style="gap:8px"><button class="btn pri" type="button" data-esalva>${n?'Cadastrar':'Salvar'}</button>${n?'<button class="btn" type="button" data-esalva="outra">Cadastrar e fazer outra cor</button>':'<button class="btn" type="button" data-edup>⧉ Duplicar (outra cor)</button>'}<button class="btn" type="button" data-efx>Cancelar</button>${n?'':'<button class="btn danger" type="button" data-etira style="margin-left:auto">Tirar do estoque</button>'}</div><div class="es-conf"></div></article>`}
+    <div class="row-f es-acoes" style="gap:8px"><button class="btn pri" type="button" data-esalva>${n?'Cadastrar':'Salvar'}</button>${n?'<button class="btn" type="button" data-esalva="outra">Cadastrar e fazer outra cor</button>':'<button class="btn" type="button" data-edup>⧉ Duplicar (outra cor)</button>'}<button class="btn" type="button" data-efx>Cancelar</button>${n?'':'<button class="btn" type="button" data-eperda>💔 Lançar perda</button>'}${n?'':'<button class="btn danger" type="button" data-etira style="margin-left:auto">Tirar do estoque</button>'}</div><div class="es-conf"></div></article>`}
 async function salvaQtdEst(e,q){e.qt=Math.max(0,q);clearTimeout(estFila[e.id]);estFila[e.id]=setTimeout(async()=>{const r=await sb.from('produtos').update({qtd:e.qt,atualizado_em:new Date().toISOString()}).eq('id',e.id);if(r.error)toast('Não salvou: '+msgErro(r.error));else{renderSide&&renderSide();toast(`📦 ${cap(e.p)} ${nz(e.m)}: ${e.qt} peça${e.qt===1?'':'s'}`)}},600)}
-function ligaEst(box){
+/* ---------- perdas: quebrou, defeito, sumiu ---------- */
+const MOTIVOS_PERDA=[['aplicar','🔨 Quebrou ao aplicar'],['defeito','⚠️ Veio com defeito'],['garantia','🔁 Troca na garantia'],['loja','💥 Quebrou na loja'],['sumiu','❓ Sumiu'],['outro','✍️ Outro']];
+const nomeMotivo=k=>(MOTIVOS_PERDA.find(m=>m[0]===k)||[,k||'Outro'])[1];
+async function salvaPerdas(L){must(await sb.from('config').upsert({chave:'perdas',valor:L.slice(0,800)}));S.perdas=L.slice(0,800)}
+function abrePerda(e0){const old=$('#perOv');if(old)old.remove();let e=e0||null,q=1,mot=null,busca='';
+  const ov=document.createElement('div');ov.className='cob-ov';ov.id='perOv';document.body.appendChild(ov);
+  const fim=()=>{ov.remove();document.removeEventListener('keydown',esc1)};const esc1=ev=>{if(ev.key==='Escape')fim()};document.addEventListener('keydown',esc1);
+  ov.onclick=ev=>{if(ev.target===ov||ev.target.closest('[data-px]'))fim()};
+  function desenha(){const ft=e?fotoEst(e.id):null,c=e?q*e.c:0,v=e?q*e.v:0;
+    ov.innerHTML=`<div class="cob-box per-box" role="dialog" aria-modal="true" aria-labelledby="perTit">
+      <div class="cob-h"><div><b id="perTit">💔 Lançar perda</b><span>A peça sai do estoque e o prejuízo vai para o DRE.</span></div><button class="ic-bt" type="button" data-px aria-label="Fechar">✕</button></div>
+      ${e?`<div class="per-prod"><span class="ln-f">${ft?`<img src="${esc(ft)}" alt="">`:''}</span><span><b>${esc(cap(e.p))}${nz(e.m)?' '+esc(e.m):''}${nz(e.t)?' · '+esc(cap(e.t)):''}</b><small>tem ${e.qt} no estoque · custo ${brl(e.c)}</small></span>${e0?'':'<button class="btn sm" type="button" data-ptroca>Trocar</button>'}</div>`
+       :`<div class="field" style="margin:0"><label for="perQ">Qual produto?</label><input class="inp" id="perQ" placeholder="ex.: película 3d a15" value="${esc(busca)}" autocomplete="off"></div><div class="per-res" id="perRes"></div>`}
+      ${e?`<div class="per-lin"><div class="field" style="margin:0"><label>Quantas peças?</label><div class="qty"><button type="button" data-pq="-1" aria-label="Menos">−</button><input class="num" id="perN" value="${q}" inputmode="numeric" aria-label="Quantidade perdida"><button type="button" data-pq="1" aria-label="Mais">+</button></div></div>
+        <div class="per-val"><span>💸 Perde <b class="num">${brl(c)}</b></span><small>deixa de ganhar ${brl(Math.max(0,v-c))}</small></div></div>
+        ${q>e.qt?`<div class="alert warn">O sistema só tem ${e.qt}. O estoque vai ficar em 0.</div>`:''}
+        <div class="field" style="margin:0"><label>O que aconteceu?</label><div class="per-mot">${MOTIVOS_PERDA.map(([k,t])=>`<button type="button" class="mod-chip${mot===k?' on':''}" data-pm="${k}">${t}</button>`).join('')}</div></div>
+        <div class="field" style="margin:0"><label for="perObs">Observação <span class="note">(opcional)</span></label><input class="inp" id="perObs" placeholder="${mot==='defeito'?'ex.: trocar com o fornecedor':'ex.: cliente Geraldo, aplicação no balcão'}" autocomplete="off"></div>
+        <div class="cob-bts"><button class="btn" type="button" data-px>Cancelar</button><button class="btn pri per-ok" type="button" data-pok ${mot?'':'disabled'}>${mot?`Lançar ${q} peça${q===1?'':'s'} de perda`:'Escolha o que aconteceu'}</button></div>`:''}
+      </div>`;
+    if(!e){const inp=$('#perQ',ov);const lista=()=>{const w=chave(semAc(busca)).split(/\s+/).filter(Boolean);
+        const r=w.length?S.est.filter(x=>w.every(t=>chave(semAc(x.p+' '+x.b+' '+x.m+' '+x.t+' '+x.cat)).includes(t))).sort((a,b)=>b.qt-a.qt).slice(0,30):[];
+        $('#perRes',ov).innerHTML=!w.length?'<span class="note">Digite o nome, modelo ou cor.</span>':r.length?r.map(x=>`<button type="button" class="per-op" data-pe="${x.id}"><b>${esc(cap(x.p))}${nz(x.m)?' '+esc(x.m):''}${nz(x.t)?' · '+esc(cap(x.t)):''}</b><small>tem ${x.qt}</small></button>`).join(''):'<span class="note">Nada encontrado.</span>';
+        $$('[data-pe]',ov).forEach(b=>b.onclick=()=>{e=S.est.find(x=>x.id===+b.dataset.pe);q=1;desenha()})};
+      inp.oninput=()=>{busca=inp.value;lista()};lista();setTimeout(()=>inp.focus(),40);return}
+    const tr=$('[data-ptroca]',ov);if(tr)tr.onclick=()=>{e=null;desenha()};
+    $$('[data-pq]',ov).forEach(b=>b.onclick=()=>{q=Math.max(1,q+ +b.dataset.pq);desenha()});
+    {const n=$('#perN',ov);n.onfocus=()=>n.select();n.onchange=()=>{q=Math.max(1,parseInt(n.value)||1);desenha()}}
+    $$('[data-pm]',ov).forEach(b=>b.onclick=()=>{const ob=$('#perObs',ov).value;mot=b.dataset.pm;desenha();$('#perObs',ov).value=ob});
+    const ok=$('[data-pok]',ov);if(ok)ok.onclick=()=>busy(ok,async()=>{const para=Math.max(0,e.qt-q),obs=$('#perObs',ov).value.trim();
+      must(await sb.from('produtos').update({qtd:para,atualizado_em:new Date().toISOString()}).eq('id',e.id));
+      const reg={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),em:new Date().toISOString(),pid:e.id,p:e.p,m:e.m||'',t:e.t||'',cat:e.cat,q,de:e.qt,c:e.c,v:e.v,mot,obs};
+      e.qt=para;try{await salvaPerdas([reg,...(S.perdas||[])])}catch(er){toast('A peça saiu do estoque, mas o registro da perda não salvou: '+msgErro(er))}
+      fim();toast(`💔 Perda lançada: ${q} ${cap(e.p)} ${nz(e.m)} · ${brl(q*e.c)}`);renderEstoque();renderSide&&renderSide();try{renderFinanceiro()}catch(er){}})}
+  desenha()}
+async function desfazPerda(id){const r=(S.perdas||[]).find(x=>x.id===id);if(!r)return;const e=S.est.find(x=>x.id===r.pid);
+  if(e){const n=e.qt+r.q;must(await sb.from('produtos').update({qtd:n,atualizado_em:new Date().toISOString()}).eq('id',e.id));e.qt=n}
+  await salvaPerdas(S.perdas.filter(x=>x.id!==id));toast(e?`Perda desfeita: ${r.q} peça${r.q===1?'':'s'} voltaram para o estoque`:'Perda apagada');renderEstoque();try{renderFinanceiro()}catch(er){}}
+const PER={mes:null};
+function renderPerdas(){const box=$('#estPerdas');if(!box)return;const L=S.perdas||[];box.hidden=!L.length;if(!L.length)return;
+  const meses=[...new Set(L.map(r=>r.em.slice(0,7)))].sort().reverse();if(!PER.mes||!meses.includes(PER.mes))PER.mes=meses[0];
+  const M=L.filter(r=>r.em.slice(0,7)===PER.mes),tc=M.reduce((a,r)=>a+r.q*r.c,0),pc=M.reduce((a,r)=>a+r.q,0),lp=M.reduce((a,r)=>a+Math.max(0,r.q*(r.v-r.c)),0);
+  const pm={};M.forEach(r=>{pm[r.mot]=(pm[r.mot]||0)+r.q*r.c});const nomeM=k=>{const [y,m]=k.split('-');return MES[+m-1]+(y!=String(new Date().getFullYear())?' '+y:'')};
+  box.innerHTML=`<div class="per-head"><h2>💔 Perdas <span class="sub">peças que quebraram, vieram com defeito ou sumiram</span></h2>
+    ${meses.length>1?`<select class="inp per-mes" aria-label="Mês">${meses.map(k=>`<option value="${k}"${k===PER.mes?' selected':''}>${nomeM(k)}</option>`).join('')}</select>`:`<span class="chip">${nomeM(PER.mes)}</span>`}</div>
+    <div class="per-tot"><div><span>Perdi em custo</span><b class="num neg">${brl(tc)}</b><small>${pc} peça${pc===1?'':'s'}</small></div><div><span>Deixei de ganhar</span><b class="num">${brl(lp)}</b><small>lucro que dariam</small></div>
+      <div class="per-mots">${Object.entries(pm).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="pill">${esc(nomeMotivo(k))} <b class="num">${brl(v)}</b></span>`).join('')}</div></div>
+    <div class="per-lista">${M.map(r=>`<div class="per-it"><span class="per-d">${new Date(r.em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><span class="per-n"><b>${r.q}× ${esc(cap(r.p))}${r.m?' '+esc(r.m):''}${r.t?' · '+esc(cap(r.t)):''}</b><small>${esc(nomeMotivo(r.mot))}${r.obs?' · '+esc(r.obs):''}</small></span><b class="num neg">${brl(r.q*r.c)}</b><button class="btn sm" type="button" data-pdes="${r.id}" title="Desfazer: a peça volta para o estoque">Desfazer</button><div class="per-cf es-conf"></div></div>`).join('')}</div>`;
+  {const sm=box.querySelector('.per-mes');if(sm)sm.onchange=()=>{PER.mes=sm.value;renderPerdas()}}
+  $$('[data-pdes]',box).forEach(b=>b.onclick=()=>{const it=b.closest('.per-it');confirmBox(it.querySelector('.per-cf'),'A peça volta para o estoque e sai do prejuízo.','Desfazer',()=>busy(b,()=>desfazPerda(b.dataset.pdes)))})}
+function ligaEst(box){renderPerdas();
+  $$('[data-elimpa]',box).forEach(b=>b.onclick=()=>{const k=b.dataset.elimpa,t=k==='tudo';
+    if(t||k==='q'){EST.q='';$('#estQ').value=''}if(t||k==='cat')EST.cat='Todas';if(t||k==='loc')EST.loc='';if(t||k==='f')EST.f='todos';
+    if(t||k==='tem'){EST.tem=false;try{localStorage.setItem('dkm-est-tem','0')}catch(e){}}EST.lim=60;renderEstoque()});
   $$('[data-eth]',box).forEach(th=>th.onclick=()=>{const k=th.dataset.eth;if(EST.ord===k)EST.dir*=-1;else{EST.ord=k;EST.dir=1}renderEstoque()});
   box.querySelectorAll('.es,.ei').forEach(c=>{const e=S.est.find(x=>x.id===+c.dataset.eid);if(!e)return;const i=c.querySelector('[data-eqi]'),ic=c.querySelector('.ic-q');
     const poe=q=>{q=Math.max(0,q);if(i){i.value=q;i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop')}if(ic)ic.textContent=q;c.classList.toggle('zero',q<=0);c.classList.toggle('acaba',q===1);salvaQtdEst(e,q)};
     c.querySelectorAll('[data-eq]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();poe(e.qt+ +b.dataset.eq)});if(i){i.onchange=()=>poe(parseInt(i.value)||0);i.onfocus=()=>i.select();i.onclick=ev=>ev.stopPropagation()}
     const abre=()=>{EST.ed=e.id;renderEstoque();const f=$('.es-form');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})};
     if(!c.querySelector('[data-eed]')){c.onclick=ev=>{if(ev.target.closest('button,input'))return;abre()};c.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.target.closest('input'))abre()};return}
-    c.querySelector('[data-eed]').onclick=()=>{EST.ed=e.id;renderEstoque()};
+    c.querySelector('[data-eed]').onclick=()=>{EST.ed=e.id;renderEstoque()};{const pb=c.querySelector('[data-eperda]');if(pb)pb.onclick=()=>abrePerda(e)}
     c.querySelector('[data-edp]').onclick=()=>{EST.base={p:e.p,b:e.b,m:e.m,cat:e.cat,c:e.c,v:e.v,l:e.l};EST.ed='novo';renderEstoque();$('#estLista').scrollIntoView({block:'start',behavior:'smooth'})};
     c.querySelector('[data-esfoto]').onclick=async()=>{let a=await pegaFoto();if(!a)return;a=await cortaFoto(a);if(!a)return;const fb=c.querySelector('.es-foto');fb.innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><i class="es-sobe"></i>`;
       busy(null,async()=>{await fotoProduto(e,a);toast(`📷 Foto de ${cap(e.p)} ${nz(e.m)} salva`);renderEstoque()})}});
@@ -2128,8 +2226,10 @@ function ligaEst(box){
     if(outra){EST.base={p:P,b:B,m:M,cat:row.categoria,c:row.custo,v:row.venda,l:L};EST.ed='novo';toast(`✅ ${cap(P)} ${M} ${cap(C)} cadastrado · agora a próxima cor`);await carregar();setTimeout(()=>{const n=$('.es-form [data-ef="t"]');if(n){n.scrollIntoView({block:'center',behavior:'smooth'});n.focus()}},150);return}
     EST.ed=null;EST.base=null;toast(e?'✏️ Produto atualizado':`✅ ${cap(P)} ${M} cadastrado`);await carregar();
     setTimeout(()=>{const c=$(`.es[data-eid="${nid}"]`);if(c){c.classList.add('chegou');c.scrollIntoView({block:'center',behavior:'smooth'})}},150)}));
+  {const pb=f.querySelector('[data-eperda]');if(pb)pb.onclick=()=>abrePerda(e)}
   const tb=f.querySelector('[data-etira]');if(tb)tb.onclick=()=>confirmBox(f.querySelector('.es-conf'),`Tirar <b>${esc(cap(e.p))} ${esc(e.m)}</b> do estoque? Ele some das listas (as vendas antigas continuam).`,'Tirar',()=>busy(null,async()=>{must(await sb.from('produtos').update({ativo:false}).eq('id',e.id));EST.ed=null;toast('Produto tirado do estoque');await carregar()}))}
 
+$('#estPerda').onclick=()=>abrePerda(null);
 $('#estQ').oninput=()=>{EST.q=$('#estQ').value;EST.lim=60;renderEstoque()};
 $('#estNovo').onclick=()=>{EST.ed='novo';EST.base=null;renderEstoque();$('#estLista').scrollIntoView({block:'start',behavior:'smooth'})};
 $$('[data-eord]').forEach(b=>b.onclick=()=>{EST.ord=b.dataset.eord;renderEstoque()});
@@ -2248,7 +2348,7 @@ function ligaRC(box){
   $$('[data-rcok]',box).forEach(c=>c.onchange=()=>{const id=+c.dataset.rcok,li=c.closest('li');li.classList.toggle('ok',c.checked);busy(null,async()=>{const v=await marcaRC([id],c.checked);
     if(v.length)toast(`🎉 Pedido de ${cap(v[0].cliente).split(' ')[0]} completo: foi para 📦 Separar`);else toast(c.checked?'✓ Comprado':'Voltou para comprar');setTimeout(()=>{renderRC();try{renderEncomendas()}catch(e){}},c.checked&&RC.ver==='falta'?650:0)})});
   const its=f=>itensRC().filter(i=>(i.fornecedor||'Sem fornecedor')===f&&!i.comprado);
-  $$('[data-rczap]',box).forEach(b=>b.onclick=()=>{const f=b.dataset.rczap,z=String(zapForn(f)).replace(/\D/g,''),t=msgRC(f,its(f));window.open(z.length>=10?`https://wa.me/${z.length<=11?'55'+z:z}?text=${encodeURIComponent(t)}`:`https://wa.me/?text=${encodeURIComponent(t)}`,'_blank');if(z.length<10)toast('Dica: toque no 📱 e salve o WhatsApp da '+f+' para abrir direto a conversa')});
+  $$('[data-rczap]',box).forEach(b=>b.onclick=()=>{const f=b.dataset.rczap,z=String(zapForn(f)).replace(/\D/g,''),t=msgRC(f,its(f));window.open(z.length>=10?`https://api.whatsapp.com/send?phone=${z.length<=11?'55'+z:z}&text=${encodeURIComponent(t)}`:`https://api.whatsapp.com/send?text=${encodeURIComponent(t)}`,'_blank');if(z.length<10)toast('Dica: toque no 📱 e salve o WhatsApp da '+f+' para abrir direto a conversa')});
   $$('[data-rccopia]',box).forEach(b=>b.onclick=()=>copy(msgRC(b.dataset.rccopia,its(b.dataset.rccopia))));
   $$('[data-rcnum]',box).forEach(b=>b.onclick=()=>{RC.ed=RC.ed===b.dataset.rcnum?null:b.dataset.rcnum;renderRC();const i=$('[data-rcnumi]');if(i)i.focus()});
   $$('[data-rcnumok]',box).forEach(b=>b.onclick=()=>busy(b,async()=>{const f=b.dataset.rcnumok,v=b.parentElement.querySelector('input').value.replace(/\D/g,'');const cfg={...(S.encCfg||{}),zap:{...((S.encCfg&&S.encCfg.zap)||{}),[f]:v}};must(await sb.from('config').upsert({chave:'encomendas',valor:cfg}));S.encCfg=cfg;RC.ed=null;toast('📱 WhatsApp da '+f+' salvo');renderRC()}));
@@ -2342,7 +2442,7 @@ function ligaParc(box){
   $$('[data-plink]',box).forEach(b=>b.onclick=()=>copy(linkParc(P(b.dataset.plink).codigo)));
   $$('[data-ppix]',box).forEach(b=>b.onclick=()=>copy(P(b.dataset.ppix).pix));
   $$('[data-pacesso]',box).forEach(b=>b.onclick=()=>{const p=P(b.dataset.pacesso),t=msgAcesso(p,PARC_PIN[p.id]),f=String(p.telefone||'').replace(/\D/g,'');
-    if(f.length>=10)window.open(`https://wa.me/${f.length<=11?'55'+f:f}?text=${encodeURIComponent(t)}`,'_blank');else{copy(t);toast('Mensagem copiada: cole no WhatsApp do parceiro')}});
+    if(f.length>=10)window.open(`https://api.whatsapp.com/send?phone=${f.length<=11?'55'+f:f}&text=${encodeURIComponent(t)}`,'_blank');else{copy(t);toast('Mensagem copiada: cole no WhatsApp do parceiro')}});
   $$('[data-ppaga]',box).forEach(b=>b.onclick=()=>{const id=+b.dataset.ppaga;PARC_ABRE[id]=PARC_ABRE[id]==='pagar'?'':'pagar';renderParceiros();const i=$('#ppVal');if(i){i.focus();i.select()}});
   $$('[data-pfecha]',box).forEach(b=>b.onclick=()=>{PARC_ABRE[+b.closest('.pc').dataset.pid]='';renderParceiros()});
   $$('[data-ppok]',box).forEach(b=>b.onclick=()=>busy(b,async()=>{const id=+b.dataset.ppok,v=dec($('#ppVal').value);if(!(v>0)){toast('Escreva o valor pago');return}
@@ -2378,7 +2478,7 @@ function renderOpinioes(){const box=$('#opBoxP');if(!box)return;const L=S.opi||[
         <div class="op-l1"><b>${o.nome?esc(cap(o.nome)):'Cliente anônimo'}</b><span class="note">${d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${o.pedido?' · pedido nº '+esc(o.pedido):''}</span>${o.lida?'':'<span class="op-nova">nova</span>'}</div>
         ${(o.temas||[]).length?`<div class="op-tt">${o.temas.map(t=>`<span class="${o.nota>=4?'b':'r'}">${esc(t)}</span>`).join('')}</div>`:''}
         ${o.texto?`<p class="op-tx">“${esc(o.texto)}”</p>`:''}${o.produto_falta?`<p class="op-pf">🔎 Faltou: <b>${esc(o.produto_falta)}</b></p>`:''}
-        <div class="row-f" style="gap:6px;margin-top:6px">${fone.length>=10?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${fone.length<=11?'55'+fone:fone}?text=${encodeURIComponent(msg)}">💬 Responder</a>`:''}${o.lida?'':`<button class="btn sm" type="button" data-oplida="${o.id}">✓ Marcar como lida</button>`}<button class="ic-bt" type="button" data-opapaga="${o.id}" title="Apagar">🗑️</button></div></div></div>`}).join('')||'<div class="empty">Nada neste filtro.</div>'}</div>`;
+        <div class="row-f" style="gap:6px;margin-top:6px">${fone.length>=10?`<a class="btn sm" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=${fone.length<=11?'55'+fone:fone}&text=${encodeURIComponent(msg)}">💬 Responder</a>`:''}${o.lida?'':`<button class="btn sm" type="button" data-oplida="${o.id}">✓ Marcar como lida</button>`}<button class="ic-bt" type="button" data-opapaga="${o.id}" title="Apagar">🗑️</button></div></div></div>`}).join('')||'<div class="empty">Nada neste filtro.</div>'}</div>`;
   $$('[data-opf]',box).forEach(b=>b.onclick=()=>{OPF=b.dataset.opf;renderOpinioes()});
   $$('[data-oplida]',box).forEach(b=>b.onclick=()=>busy(b,async()=>{const o=L.find(x=>String(x.id)===b.dataset.oplida);must(await sb.from('opinioes').update({lida:true}).eq('id',o.id));o.lida=true;renderOpinioes()}));
   $$('[data-opapaga]',box).forEach(b=>b.onclick=()=>{const o=L.find(x=>String(x.id)===b.dataset.opapaga);confirmBox(b.closest('.op-c').querySelector('.row-f'),'Apagar esta opinião?','Apagar',()=>busy(null,async()=>{must(await sb.from('opinioes').delete().eq('id',o.id));S.opi=S.opi.filter(x=>x!==o);renderOpinioes();toast('Opinião apagada')}))})}
@@ -2422,7 +2522,7 @@ function renderClientes(){
       ${ab?`<div class="cc2-mais">
         <div class="cc2-info"><span>🧾 <b>${c.compras}</b> compra${c.compras===1?'':'s'} no total</span><span>💰 <b>${brl0(c.tot)}</b> no total</span><span>📅 última: <b>${c.ult?dataBR(c.ult):'—'}</b></span>${fone?`<span>📱 <b>${esc(fone)}</b></span>`:''}</div>
         <label class="cc2-niv">Nível<select class="inp" data-niv="${esc(c.nome)}" aria-label="Nível de ${esc(cap(c.nome))}"><option value="">Automático (${NOME_NIVEL[nivelAuto(c)]})</option>${NIVEIS.map(x=>`<option value="${x}"${man===x?' selected':''}>${ICONE[x]} ${NOME_NIVEL[x]}</option>`).join('')}</select></label>
-        <div class="row-f" style="gap:6px">${c.deve>0?`<button class="btn sm cob-bt" type="button" data-cobrar="${esc(c.nome)}">💸 Cobrar ${brl(c.deve)}</button>`:''}<button class="btn sm pri" type="button" data-cup="${esc(c.nome)}">🎟️ Mandar cupom</button>${fone.length>=10?`<a class="btn sm" href="https://wa.me/${fone.length<=11?'55'+fone:fone}" target="_blank" rel="noopener">💬 WhatsApp</a>`:''}<button class="btn sm" type="button" data-novoped="${esc(c.nome)}">🛒 Novo pedido</button><button class="btn sm" type="button" data-renome="${esc(c.nome)}">✏️ Mudar nome</button></div><div class="ren" hidden></div>${histCliente(c.nome)}</div>`:''}
+        <div class="row-f" style="gap:6px">${c.deve>0?`<button class="btn sm cob-bt" type="button" data-cobrar="${esc(c.nome)}">💸 Cobrar ${brl(c.deve)}</button>`:''}<button class="btn sm pri" type="button" data-cup="${esc(c.nome)}">🎟️ Mandar cupom</button>${fone.length>=10?`<a class="btn sm" href="https://api.whatsapp.com/send?phone=${fone.length<=11?'55'+fone:fone}" target="_blank" rel="noopener">💬 WhatsApp</a>`:''}<button class="btn sm" type="button" data-novoped="${esc(c.nome)}">🛒 Novo pedido</button><button class="btn sm" type="button" data-renome="${esc(c.nome)}">✏️ Mudar nome</button></div><div class="ren" hidden></div>${histCliente(c.nome)}</div>`:''}
     </article>`}).join(''):'<div class="panel"><div class="empty">Nenhum cliente nesse grupo.</div></div>')+(mostra.length<vis.length?`<div class="cli-mais"><button class="btn" type="button" id="cliMais">Ver todos os ${vis.length}</button></div>`:'');
   if($('#cliMais'))$('#cliMais').onclick=()=>{cliTodos=true;renderClientes()};
   $$('[data-abre]').forEach(b=>b.onclick=()=>{cliAberto=cliAberto===b.dataset.abre?null:b.dataset.abre;cliHistTodos=false;renderClientes()});
@@ -2539,7 +2639,7 @@ function abrirCupom(cli,mod){const m=MODELOS[mod]||MODELOS.volta,box=$('#cupomBo
     must(ins);S.cupons.unshift({...row,criado_em:new Date().toISOString()});
     const fone=$('#kFone').value.replace(/\D/g,'');if(cl&&fone){must(await sb.from('clientes').upsert({nome:cl,telefone:fone,nivel:S.clientes[cl]?.nivel??null}));S.clientes[cl]={...(S.clientes[cl]||{nome:cl,obs:''}),telefone:fone,nivel:S.clientes[cl]?.nivel??null}}
     const msg=$('#kMsg').value,num=fone?(fone.length<=11?'55'+fone:fone):'';
-    $('#kFeito').innerHTML=`<div class="alert info">Cupom <b>${esc(cod)}</b> criado. O link abre o catálogo com o desconto já aplicado. Agora mande para o cliente:</div><div class="row-f" style="margin-top:10px"><button class="btn" type="button" id="kCopia">Copiar mensagem</button><button class="btn" type="button" id="kLink">Copiar só o link</button><a class="btn pri" href="https://wa.me/${num}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Abrir no WhatsApp</a></div>`;
+    $('#kFeito').innerHTML=`<div class="alert info">Cupom <b>${esc(cod)}</b> criado. O link abre o catálogo com o desconto já aplicado. Agora mande para o cliente:</div><div class="row-f" style="margin-top:10px"><button class="btn" type="button" id="kCopia">Copiar mensagem</button><button class="btn" type="button" id="kLink">Copiar só o link</button><a class="btn pri" href="https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Abrir no WhatsApp</a></div>`;
     $('#kCopia').onclick=()=>copy(msg);$('#kLink').onclick=()=>copy(linkCupom(cod));$('#kCria').disabled=true;renderClientes();toast('Cupom criado')});
   box.scrollIntoView({behavior:'smooth',block:'start'})}
 function renderTabPreco(){const pr=P(),box=$('#tabPreco');if(box.dataset.editando==='1')return;
@@ -2579,6 +2679,53 @@ function normItem(it){const e=it.produto_id!=null?S.est.find(x=>x.id===+it.produ
   const custo=r2(it.custo_unit);
   return{produto_id:e?e.id:null,produto:String(e?e.p:(it.produto||'')).toUpperCase(),modelo:String(e?e.m:(it.modelo||'')).toUpperCase(),cor:String(e?e.t:(it.cor||'')).toUpperCase(),
     categoria:e?e.cat:cat,qtd:Math.max(1,parseInt(it.qtd)||1),custo_unit:custo,venda:e&&e.v?e.v:sugVenda(cat,custo),confianca:it.confianca||'',observacao:it.observacao||''}}
+/* películas e capas: dizer os modelos antes de entrar no estoque */
+const ehCapa=it=>/^capa/i.test(it.categoria||'');
+const ehPelCapa=it=>/^(pel[ií]cula|capa)/i.test(it.categoria||'');
+const GENERICO=/^(GEN[EÉ]RIC|UNIVERSA|VARIAD|SORTID|DIVERS|MIX|V[AÁ]RIOS|TODOS|MODELOS)/i;
+function precisaModelo(it){const m=String((it.produto_id?(S.est.find(e=>e.id===+it.produto_id)||{}).m:it.modelo)||'').trim();return ehPelCapa(it)&&(!m||GENERICO.test(m))}
+function modelosDe(it){const n={};const mesmo=e=>e.cat===it.categoria;const add=(e,p)=>{const m=String(e.m||'').trim();if(!m||GENERICO.test(m))return;n[m]=(n[m]||0)+p};
+  S.est.forEach(e=>{if(mesmo(e))add(e,3);else if(ehPelCapa(e)&&ehCapa(e)===ehCapa(it))add(e,1)});
+  return Object.entries(n).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR',{numeric:true})).map(x=>x[0])}
+function achaEstMod(it,m,cor){const k=x=>chave(semAc(String(x||'')));
+  return S.est.find(e=>k(e.p)===k(it.produto)&&k(e.m)===k(m)&&k(e.t)===k(cor))||(()=>{const c=S.est.filter(e=>e.cat===it.categoria&&k(e.m)===k(m)&&k(e.t)===k(cor));return c.length===1?c[0]:null})()}
+function pedeModelos(it,nItens,falta){return new Promise(res=>{
+  const base=it.produto_id?{...it,...(()=>{const e=S.est.find(x=>x.id===+it.produto_id)||{};return{produto:e.p||it.produto,cor:e.t||it.cor,categoria:e.cat||it.categoria}})()}:it;
+  const tot=it.qtd,nomeT=ehCapa(base)?'capas':'películas',L=[];let filtro='';const todos=modelosDe(base);
+  const ov=document.createElement('div');ov.className='cob-ov';ov.id='modOv';
+  ov.innerHTML=`<div class="cob-box mod-box" role="dialog" aria-modal="true" aria-labelledby="modTit">
+    <div class="cob-h"><div><b id="modTit">📱 Quais ${nomeT} são essas?</b><span><b>${esc(cap(base.produto))}</b>${nz(base.cor)?' · '+esc(cap(base.cor)):''} · ${tot} peça${tot===1?'':'s'} · ${brl(it.custo_unit)} cada${falta>1?` · ${falta} itens para dividir`:''}</span></div><button class="ic-bt" type="button" data-mx aria-label="Fechar">✕</button></div>
+    <div class="mod-cont" id="modCont" aria-live="polite"></div>
+    <div class="field" style="margin:0"><label for="modQ">Toque no modelo (cada toque = +1) ou digite um novo</label>
+      <div class="mod-add"><input class="inp" id="modQ" placeholder="ex.: A15, IP 13, REDMI 13C" autocomplete="off" autocapitalize="characters"><button class="btn" type="button" id="modPoe">+ Pôr</button></div></div>
+    <div class="mod-chips" id="modChips"></div>
+    <div class="mod-lista" id="modLista"></div>
+    <div class="cob-bts"><button class="btn" type="button" data-mgen>Deixar sem modelo</button><button class="btn pri" type="button" data-mok disabled>Confirmar</button></div></div>`;
+  document.body.appendChild(ov);const q=$('#modQ',ov);
+  const soma=()=>L.reduce((a,x)=>a+x.q,0);
+  const poe=(m,n=1)=>{m=String(m||'').trim().toUpperCase().replace(/\s+/g,' ');if(!m)return;const x=L.find(y=>chave(y.m)===chave(m));if(x)x.q+=n;else L.push({m,q:n});desenha()};
+  const fim=v=>{ov.remove();document.removeEventListener('keydown',esc1);res(v)};const esc1=e=>{if(e.key==='Escape')fim('cancela')};document.addEventListener('keydown',esc1);
+  function desenha(){const s2=soma(),f=tot-s2;
+    $('#modCont',ov).innerHTML=`<div class="mod-bar"><i style="width:${Math.min(100,s2/tot*100)}%" class="${f<0?'mais':f===0?'ok':''}"></i></div><b class="${f<0?'neg':f===0?'pos':''}">${f>0?`Faltam ${f} de ${tot}`:f===0?`✓ As ${tot} ${nomeT} divididas`:`${-f} a mais que as ${tot} da compra`}</b>`;
+    const fq=chave(semAc(filtro));const vis=todos.filter(m=>!fq||chave(semAc(m)).includes(fq)).slice(0,fq?40:24);
+    $('#modChips',ov).innerHTML=vis.length?vis.map(m=>{const x=L.find(y=>chave(y.m)===chave(m));return `<button type="button" class="mod-chip${x?' on':''}" data-mc="${esc(m)}">${esc(m)}${x?` <b>${x.q}</b>`:''}</button>`}).join(''):(filtro?`<span class="note">Modelo novo: toque em “+ Pôr” para usar <b>${esc(filtro.toUpperCase())}</b>.</span>`:'<span class="note">Ainda não tem modelos cadastrados nessa categoria. Digite acima.</span>');
+    $('#modLista',ov).innerHTML=L.map((x,i)=>{const e=achaEstMod(base,x.m,base.cor);return `<div class="mod-ln"><span><b>${esc(x.m)}</b><small>${e?`já tem ${e.qt} no estoque`:'➕ produto novo'}</small></span>
+      <div class="qty"><button type="button" data-ml="${i}" data-d="-1" aria-label="Menos">−</button><input class="num" data-mi="${i}" value="${x.q}" inputmode="numeric" aria-label="Quantidade de ${esc(x.m)}"><button type="button" data-ml="${i}" data-d="1" aria-label="Mais">+</button></div>
+      <button class="ic-bt" type="button" data-mr="${i}" aria-label="Tirar ${esc(x.m)}">✕</button></div>`}).join('');
+    const ok=$('[data-mok]',ov);ok.disabled=!L.length||f<0;ok.textContent=!L.length?'Confirmar':f>0?`Confirmar (${f} sem modelo)`:'Confirmar';
+    $$('[data-mc]',ov).forEach(b=>b.onclick=()=>poe(b.dataset.mc));
+    $$('[data-ml]',ov).forEach(b=>b.onclick=()=>{const x=L[+b.dataset.ml];x.q=Math.max(0,x.q+ +b.dataset.d);if(!x.q)L.splice(+b.dataset.ml,1);desenha()});
+    $$('[data-mi]',ov).forEach(inp=>{inp.onfocus=()=>inp.select();inp.onchange=()=>{const x=L[+inp.dataset.mi];x.q=Math.max(0,parseInt(inp.value)||0);if(!x.q)L.splice(+inp.dataset.mi,1);desenha()}});
+    $$('[data-mr]',ov).forEach(b=>b.onclick=()=>{L.splice(+b.dataset.mr,1);desenha()})}
+  q.oninput=()=>{filtro=q.value.trim();desenha()};
+  const poeQ=()=>{if(!q.value.trim())return;poe(q.value);q.value='';filtro='';desenha();q.focus()};
+  $('#modPoe',ov).onclick=poeQ;q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();poeQ()}};
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-mx]'))fim('cancela')};
+  $('[data-mgen]',ov).onclick=()=>fim(null);
+  $('[data-mok]',ov).onclick=()=>{const f=tot-soma();
+    const out=L.filter(x=>x.q>0).map(x=>{const e=achaEstMod(base,x.m,base.cor);return e?{...it,produto_id:e.id,produto:e.p,modelo:e.m,cor:e.t,categoria:e.cat,qtd:x.q,venda:e.v||it.venda,okGen:true}:{...it,produto_id:null,produto:base.produto,modelo:x.m,cor:base.cor||'',categoria:base.categoria,qtd:x.q,okGen:true}});
+    if(f>0)out.push({...it,qtd:f,okGen:true});fim(out)};
+  desenha();setTimeout(()=>q.focus(),60)})}
 function passo(t){$('#lendo').hidden=!t;$('#lendoTxt').textContent=t||''}
 $('#lerFoto').onclick=()=>{$('#lerErro').hidden=true;busy($('#lerFoto'),async()=>{
   try{
@@ -2624,6 +2771,7 @@ function renderRev(){
       <div class="lt num" data-lt>${brl(it.qtd*it.custo_unit)}</div>
     </div>
     ${it.observacao?`<p class="note">💬 ${esc(it.observacao)}</p>`:''}
+    ${precisaModelo(it)?`<div class="rv-gen"><span>📱 ${it.qtd>1?`Essas ${it.qtd} ${ehCapa(it)?'capas':'películas'} estão sem modelo.`:`Sem modelo.`} Diga quais são para entrarem certas no estoque.</span><button class="btn sm pri" type="button" data-rvmod="${i}">Dizer os modelos</button></div>`:''}
   </div>`).join('')||'<div class="empty">Nenhum item. Toque em “+ Adicionar item”.</div>';
   $$('#revItens [data-ri]').forEach(card=>{const i=+card.dataset.ri,it=rev.itens[i];card.querySelector('select[data-f=produto_id]').value=it.produto_id??''});
   revTotais();
@@ -2642,13 +2790,19 @@ $('#revItens').addEventListener('change',e=>{const card=e.target.closest('[data-
   revTotais()});
 $('#revItens').addEventListener('click',e=>{const card=e.target.closest('[data-ri]');if(!card)return;const i=+card.dataset.ri;
   if(e.target.dataset.rmi!=null){rev.itens.splice(i,1);renderRev()}
+  if(e.target.dataset.rvmod!=null){pedeModelos(rev.itens[i],rev.itens.length).then(r=>{if(r&&r!=='cancela'){rev.itens.splice(i,1,...r);renderRev();toast(`Dividido em ${r.length} modelo${r.length===1?'':'s'}`)}})}
   if(e.target.dataset.qd){const it=rev.itens[i];it.qtd=Math.max(1,it.qtd+ +e.target.dataset.qd);card.querySelector('[data-f=qtd]').value=it.qtd;revTotais()}});
 $('#revAdd').onclick=()=>{rev.itens.push(normItem({}));renderRev()};
 $('#revCancela').onclick=()=>{rev=null;$('#revisao').hidden=true;toast('Leitura descartada')};
+const revOk={perguntando:false};
 $('#revOk').onclick=()=>{$('#revMsg').textContent='';
   const ruim=rev.itens.findIndex(it=>!it.produto_id&&!it.produto.trim());
   if(!rev.itens.length){$('#revMsg').textContent='Adicione pelo menos um item.';return}
   if(ruim>=0){$('#revMsg').textContent=`O item ${ruim+1} está sem nome de produto.`;return}
+  if(!revOk.perguntando){const gi=rev.itens.findIndex(it=>precisaModelo(it)&&!it.okGen);
+    if(gi>=0){revOk.perguntando=true;const tot=rev.itens.filter(it=>precisaModelo(it)&&!it.okGen).length;
+      pedeModelos(rev.itens[gi],rev.itens.length,tot).then(r=>{revOk.perguntando=false;if(r==='cancela')return;
+        if(r)rev.itens.splice(gi,1,...r);else rev.itens[gi].okGen=true;renderRev();$('#revOk').click()});return}}
   busy($('#revOk'),async()=>{
     const pecas=rev.itens.reduce((a,x)=>a+x.qtd,0);
     must(await sb.rpc('receber_compra',{p_compra:{data:$('#rData').value||hoje(),fornecedor:$('#rForn').value.trim(),obs:$('#rObs').value.trim(),fotos:rev.fotos,lido_por_ia:rev.ia},
@@ -3284,7 +3438,7 @@ function calcDRE(y,m){const noM=d=>{if(!d)return false;const t=String(d).slice(0
   const liq=V.reduce((a,v)=>a+v.val,0),bruta=V.reduce((a,v)=>a+Math.max(v.val,v.ch||0),0),desc=bruta-liq,cmv=V.reduce((a,v)=>a+custoVenda(v),0);
   const D=(S.desp||[]).filter(d=>noM(d.data)),cats={};D.forEach(d=>{cats[d.categoria]=(cats[d.categoria]||0)+d.valor});const pro=cats['Retirada (pró-labore)']||0;delete cats['Retirada (pró-labore)'];
   const despOp=Object.values(cats).reduce((a,v)=>a+v,0),com=(S.parcPag||[]).filter(x=>noM(x.d)).reduce((a,x)=>a+x.v,0);
-  const ac=(S.acertos||[]).filter(a=>noM(a.em)),perda=ac.reduce((a,x)=>a+(+x.perdaC||0),0),sobra=ac.reduce((a,x)=>a+(+x.sobraC||0),0);
+  const ac=(S.acertos||[]).filter(a=>noM(a.em)),perdaAv=(S.perdas||[]).filter(r=>noM(r.em)).reduce((a,r)=>a+r.q*r.c,0),perda=ac.reduce((a,x)=>a+(+x.perdaC||0),0)+perdaAv,sobra=ac.reduce((a,x)=>a+(+x.sobraC||0),0);
   const bruto=liq-cmv,oper=bruto-despOp-com-perda+sobra,res=oper-pro;
   return{n:new Set(V.map(v=>v.ped||v.who+(v.d||v.em))).size,bruta,desc,liq,cmv,bruto,cats,despOp,com,perda,sobra,oper,pro,res}}
 function renderDRE(y,m){const box=$('#finDre');if(!box)return;const A=calcDRE(y,m),pm=m?[y,m-1]:[y-1,11],B=calcDRE(pm[0],pm[1]);
@@ -3305,7 +3459,7 @@ function renderDRE(y,m){const box=$('#finDre');if(!box)return;const A=calcDRE(y,
       ${linha('<b>= Lucro bruto</b>',A.bruto,B.bruto,{cls:'sub'})}
       ${cats.map(c=>linha('(−) '+esc(c),A.cats[c]||0,B.cats[c]||0,{menos:true})).join('')}
       ${A.com||B.com?linha('(−) Comissões pagas a parceiros',A.com,B.com,{menos:true}):''}
-      ${A.perda||B.perda?linha('(−) Perdas no estoque <small>contagem</small>',A.perda,B.perda,{menos:true}):''}
+      ${A.perda||B.perda?linha('(−) Perdas no estoque <small>contagem + quebras</small>',A.perda,B.perda,{menos:true}):''}
       ${A.sobra||B.sobra?linha('(+) Sobras achadas na contagem',A.sobra,B.sobra):''}
       ${linha('<b>= Resultado operacional</b> <small>o que a loja gerou</small>',A.oper,B.oper,{cls:'sub'})}
       ${A.pro||B.pro?linha('(−) Retiradas do dono <small>pró-labore</small>',A.pro,B.pro,{menos:true}):''}
@@ -3468,7 +3622,7 @@ function encHTML(e){const its=itensDe(e),st=estagio(e),pend=pendentes(e).reduce(
   if(st==='rota')pri=`<button class="btn pri grande ok" type="button" data-eentregue="${e.id}">✅ Foi entregue</button><button class="btn" type="button" data-eetapa="SAIU" data-eid="${e.id}">💬 Avisar de novo</button>`;
   if(st==='CANCELADA')pri=`<button class="btn" type="button" data-ereabre="${e.id}">↩️ Reabrir</button>`;
   const lixo=`<button class="ic-bt lixo" type="button" data-eapaga="${e.id}" title="Excluir de vez">🗑️</button>`;
-  if(st!=='CANCELADA'){sec+=fone.length>=10?`<a class="ic-bt" href="https://wa.me/${fone.length<=11?'55'+fone:fone}" target="_blank" rel="noopener" title="Conversar no WhatsApp">💬</a>`:'';
+  if(st!=='CANCELADA'){sec+=fone.length>=10?`<a class="ic-bt" href="https://api.whatsapp.com/send?phone=${fone.length<=11?'55'+fone:fone}" target="_blank" rel="noopener" title="Conversar no WhatsApp">💬</a>`:'';
     if(st!=='comprar'&&!e.venda_pedido)sec+=`<button class="ic-bt" type="button" data-epedido="${e.id}" title="Lançar no Pedido (baixa o estoque e registra a venda)">🧾</button>`;
     if(st!=='ENTREGUE')sec+=`<button class="ic-bt perigo" type="button" data-ecan="${e.id}" title="Cancelar">✕</button>`}
   sec+=lixo;
@@ -3591,11 +3745,11 @@ $('#encLista').addEventListener('click',ev=>{const b=ev.target.closest('button')
   if(b.dataset.eetapa){const e=achaEnc(b.dataset.eid),et=b.dataset.eetapa;busy(b,async()=>{if(e.etapa!==et)await mudaEnc(e,{etapa:et,etapa_em:new Date().toISOString()});
     const nome=cap(e.cliente).split(' ')[0],oi=`Oi${nome&&!/^Cliente/.test(nome)?' '+nome:''}!`,link=VITRINE_URL+'#pedido-'+e.codigo;
     const t=et==='SAIU'?`${oi} Seu pedido nº ${e.codigo} saiu para entrega 🚚\n\n${itensDe(e).map(i=>`${i.qtd}x ${i.nome}`).join('\n')}\n\n*Total: ${brlR(totEnc(e))}*${e.pagamento?`\nPagamento: ${e.pagamento}`:''}\n\nAcompanhe aqui: ${link}`:`${oi} Já estamos separando o seu pedido nº ${e.codigo} 📦\nAcompanhe aqui: ${link}`;
-    const f=String(e.telefone||'').replace(/\D/g,'');if(f.length>=10)window.open(`https://wa.me/${f.length<=11?'55'+f:f}?text=${encodeURIComponent(t)}`,'_blank');else copy(t);
+    const f=String(e.telefone||'').replace(/\D/g,'');if(f.length>=10)window.open(`https://api.whatsapp.com/send?phone=${f.length<=11?'55'+f:f}&text=${encodeURIComponent(t)}`,'_blank');else copy(t);
     toast(et==='SAIU'?'🚚 Saiu para entrega: o cliente já vê no link':'📦 Separando: o cliente já vê no link')})}
   if(b.dataset.eavisa){const e=achaEnc(b.dataset.eavisa);const nome=cap(e.cliente).split(' ')[0];
     const t=`Oi${nome&&!/^Cliente/.test(nome)?' '+nome:''}! Sua encomenda nº ${e.codigo} chegou na DKM ✅\n\n${itensDe(e).map(i=>`${i.qtd}x ${i.nome}`).join('\n')}\n\n*Total: ${brlR(totEnc(e))}*\n\nQuando fica bom para você buscar?`;
-    const f=String(e.telefone||'').replace(/\D/g,'');if(f.length>=10)window.open(`https://wa.me/${f.length<=11?'55'+f:f}?text=${encodeURIComponent(t)}`,'_blank');else copy(t)}
+    const f=String(e.telefone||'').replace(/\D/g,'');if(f.length>=10)window.open(`https://api.whatsapp.com/send?phone=${f.length<=11?'55'+f:f}&text=${encodeURIComponent(t)}`,'_blank');else copy(t)}
   if(b.dataset.epedido){const e=achaEnc(b.dataset.epedido);cart=[];
     itensDe(e).forEach(i=>{const c=i.catalogo_id&&CAT.itens.find(x=>x.id===i.catalogo_id);const est=i.pronta&&c&&c.produto_id&&S.est.find(x=>x.id===c.produto_id);
       if(est)cart.push({id:est.id,p:est.p,m:est.m,cat:est.cat,q:i.qtd,cheio:i.preco,c:est.c,v:i.preco,manual:true});
