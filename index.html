@@ -1285,6 +1285,31 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
 
 #v-catalogo .seg:has([data-cv]){overflow-x:auto;max-width:100%;scrollbar-width:none}#v-catalogo [data-cv]{white-space:nowrap;flex:none}.cv-n{font-size:11px;font-weight:700;opacity:.7;margin-left:3px}.cv-n:empty{display:none}
 [data-cv="vis"][aria-pressed="true"]{background:var(--good)!important;color:#05210f!important}
+
+/* meu estoque na vitrine: um por um */
+.ev-box{display:grid;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ev-tit{margin:0;font-size:15px}
+.ev-f{overflow-x:auto;max-width:100%;scrollbar-width:none;justify-self:start}.ev-f button{white-space:nowrap;flex:none}.ev-f small{font-size:11px;font-weight:700;opacity:.7;margin-left:3px}
+.ev-tem{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.ev-lista{display:grid;gap:6px}
+.ev-it{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);transition:opacity .35s,transform .35s}
+.ev-it.on{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.ev-it.sai{opacity:0;transform:translateX(20px)}
+.ev-it .ln-f{width:36px;height:36px;border-radius:8px}
+.ev-n{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;min-width:0}.ev-n b{font-size:13.5px}.ev-n small{color:var(--muted);font-size:12px}.ev-n .ev-s{flex-basis:100%}.ev-n .warn{color:var(--warn);font-size:12px}
+.ev-pr{display:flex;gap:6px;align-items:center}.ev-pr .inp{width:84px;padding:6px 8px;text-align:right}
+@media (max-width:560px){.ev-lg{display:none}.ev-it{padding:8px}.ev-it .vit-tg .vt-l{display:none}.ev-it .vit-tg{padding:4px}.ev-pr .inp{width:70px}}
+
+/* régua: margem por categoria */
+.rg-cat h3 .sub{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:6px}.rg-cat{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.rg-cat h3{margin:0 0 4px;font-size:15px}
+.rg-cab,.rg-l{display:grid;grid-template-columns:minmax(0,1.6fr) 84px 84px 58px minmax(0,1.4fr) auto;gap:8px;align-items:center}
+.rg-cab{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;font-weight:700;padding:0 8px 4px}
+.rg-lin{display:grid;gap:4px}
+.rg-l{padding:6px 8px;border-radius:10px;border:1px solid transparent}.rg-l:hover{background:var(--surface-2)}
+.rg-l.on{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.rg-n{display:grid;font-size:13.5px;min-width:0}.rg-n small{font-weight:500;color:var(--muted);font-size:11.5px}
+.rg-l .inp{padding:6px 8px;text-align:right;width:100%}.rg-in{display:grid;gap:2px}.rg-in small{display:none;font-size:11px;color:var(--muted);font-weight:700}.rg-ex{font-size:12px}
+@media (max-width:640px){.rg-in small{display:block}.rg-cab{display:none}.rg-l{grid-template-columns:1fr 1fr;padding:8px;border-color:var(--line)}.rg-n{grid-column:1/-1}.rg-hoje::before{content:"hoje ";font-size:11px;color:var(--muted)}.rg-ex{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1666,6 +1691,14 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
           <p class="note">Coloca no catálogo os produtos que você já tem, com o preço de venda do estoque. Eles aparecem como <b>Pronta entrega</b> enquanto tiverem quantidade.</p>
           <div class="row-f" style="margin-top:10px"><button class="btn pri" type="button" id="catEstoque">Colocar meu estoque na vitrine</button><button class="btn" type="button" id="catFotos">Achar fotos para o estoque</button></div>
           <p class="note" id="catEstoqueMsg" style="margin-top:8px"></p>
+          <div class="ev-box">
+            <h3 class="ev-tit">Um por um</h3>
+            <input class="inp" id="evQ" placeholder="Buscar no estoque (ex.: película a15)" autocomplete="off">
+            <div class="seg ev-f" role="group" aria-label="Mostrar"><button type="button" data-evf="fora" aria-pressed="true">⚪ Fora da vitrine <small data-evn="fora"></small></button><button type="button" data-evf="dentro" aria-pressed="false">🟢 Na vitrine <small data-evn="dentro"></small></button><button type="button" data-evf="todos" aria-pressed="false">Todos <small data-evn="todos"></small></button></div>
+            <label class="ev-tem"><input type="checkbox" id="evTem" checked> Só o que tem peça</label>
+            <div class="ev-lista" id="evLista"></div>
+            <button class="btn sm" type="button" id="evMais" hidden>Ver mais</button>
+          </div>
           <div id="fotosEst"></div>
         </div>
         <div class="panel" data-p="config"><h2>Configuração da vitrine</h2>
@@ -3397,7 +3430,9 @@ function renderSide(){$('#sbRec').textContent=brl(S.ven.filter(v=>v.st!=='PAGO')
 const VITRINE_URL='https://dkm-technology.github.io/DKM/catalogo.html';
 const CAT_PADRAO={whatsapp:'5562991153874',titulo:'DKM',subtitulo:'Tecnologia, inovação, sem limites',aviso_encomenda:'Itens sob encomenda chegam em até 3 dias úteis.',minimo:9.9,final90:true,regua:[[5,3.5],[10,2.6],[20,2.2],[50,1.9],[100,1.7],[200,1.5],[null,1.35]]};
 let CAT={itens:[],cfg:{...CAT_PADRAO},ok:false},catVis='todos',catLim=60,zipDados=null,fotoAlvo=null;
-function precoSug(c,cfg=CAT.cfg){c=+c;if(!(c>0))return 0;const R=(cfg.regua&&cfg.regua.length)?cfg.regua:CAT_PADRAO.regua;const f=R.find(x=>x[0]==null||c<=+x[0])||R[R.length-1];let v=c*(+f[1]||1);const min=+cfg.minimo||0;if(v<min)v=min;
+function regraCat(cat,cfg=CAT.cfg){const r=cat&&cfg.regCat&&cfg.regCat[cat];return r&&+r.m>0&&+r.m<95?r:null}
+function precoSug(c,cfg=CAT.cfg,cat){c=+c;if(!(c>0))return 0;const rc=regraCat(cat,cfg);let v,min=+cfg.minimo||0;
+  if(rc){v=c/(1-(+rc.m)/100);if(+rc.min>0)min=+rc.min}else{const R=(cfg.regua&&cfg.regua.length)?cfg.regua:CAT_PADRAO.regua;const f=R.find(x=>x[0]==null||c<=+x[0])||R[R.length-1];v=c*(+f[1]||1)}if(v<min)v=min;
   if(cfg.final90!==false)v=v<100?Math.ceil(v-0.9)+0.9:Math.ceil((v-9.9)/10)*10+9.9;else v=Math.ceil(v*2)/2;return r2(v)}
 const fotoCat=f=>!f?'':(window.DKM_FOTOS_DEMO&&window.DKM_FOTOS_DEMO[f])?window.DKM_FOTOS_DEMO[f]:/^https?:/.test(f)?f:`${cfg.url}/storage/v1/object/public/catalogo/${f.split('/').map(encodeURIComponent).join('/')}`;
 const hashNome=s=>{let h=5381;for(const ch of String(s))h=((h<<5)+h+ch.charCodeAt(0))>>>0;return h.toString(36)};
@@ -3532,14 +3567,14 @@ function renderCatalogo(){
   $('#catSub').textContent=L.length?`${lst.length} produto${lst.length===1?'':'s'}${catVis==='vis'?' aparecendo na vitrine':catVis==='oc'?' fora da vitrine':''}`:'';
   {const base=L.filter(x=>(!cc||x.categoria===cc)&&(!ff||origemTxt(x)===ff)&&casaBusca(x,q)),nv=base.filter(x=>x.ativo&&x.preco>0).length;const pn=(k,n)=>{const e=$(`[data-cvn="${k}"]`);if(e)e.textContent=n.toLocaleString('pt-BR')};pn('todos',base.length);pn('vis',nv);pn('oc',base.length-nv)}
   $('#catLote').hidden=!(cc||ff);$('#catLoteTxt').textContent=[cc&&`categoria ${cc}`,ff&&ff].filter(Boolean).join(' · ').replace(/^./,m=>m.toUpperCase())+':';
-  $('#catLista').innerHTML=L.length?(lst.slice(0,catLim).map(x=>{const m=x.preco>0&&x.custo>0?Math.round((1-x.custo/x.preco)*100):null,sug=precoSug(x.custo);
+  $('#catLista').innerHTML=L.length?(lst.slice(0,catLim).map(x=>{const m=x.preco>0&&x.custo>0?Math.round((1-x.custo/x.preco)*100):null,sug=precoSug(x.custo,CAT.cfg,x.categoria);
     return `<div class="ci${x.ativo?'':' oculto'}" data-id="${x.id}"><button class="th" type="button" data-foto="${x.id}" title="Trocar a foto">${x.foto?`<img src="${esc(fotoCat(x.foto))}" alt="" loading="lazy">`:'+ foto'}</button>
       <div class="nm"><b title="${esc(x.nome)}">${esc(x.nome)}</b><span>${!x.ativo&&ehMao(x)?'<i class="mao-tag" title="Você escondeu este na mão">✋ escondido por você</i> ':''}<button type="button" class="cod" data-cod="${codDKM(x)}" title="Copiar o código">cód. ${codDKM(x)}</button>${x.ref?` <small class="ref" title="código do fornecedor">ref ${esc(x.ref)}</small>`:''} · ${esc(x.categoria)} · custo ${brl(x.custo)}${x.origem==='ESTOQUE'?' · do meu estoque':x.fornecedor?' · '+esc(x.fornecedor):''}</span></div>
       <div class="pr"><input class="inp num" data-preco="${x.id}" value="${x.preco.toFixed(2).replace('.',',')}" inputmode="decimal" aria-label="Preço de venda">${m!=null?`<span class="pill ${m>=40?'p-good':m>=20?'p-warn':'p-bad'}" title="margem">${m}%</span>`:''}${x.preco_manual&&sug?`<button class="btn sm" type="button" data-sug="${x.id}" title="Voltar ao sugerido: ${brl(sug)}">↺</button>`:''}</div>
       <div class="ac"><button class="estrela" type="button" data-dest="${x.id}" aria-pressed="${!!x.destaque}" title="Destaque na vitrine">⭐</button><button class="vit-tg" type="button" data-ativo="${x.id}" aria-pressed="${!!x.ativo}" title="${x.ativo?(x.preco>0?'Está na vitrine. Toque para esconder':'Ligado, mas sem preço: não aparece até ter preço'):'Fora da vitrine. Toque para mostrar'}"${x.ativo&&!(x.preco>0)?' data-sempreco':''}><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${x.ativo?(x.preco>0?'Na vitrine':'Sem preço'):'Fora'}</span></button></div></div>`}).join('')||(fora?`<div class="empty">Nenhum produto com esse filtro, mas achei <b>${fora}</b> em outros filtros (outra categoria, fornecedor ou ocultos).<br><button class="btn sm pri" type="button" id="catLimpa" style="margin-top:10px">Procurar em tudo</button></div>`:'<div class="empty">Nenhum produto encontrado. Dá para buscar pelo nome, pelo código (ex.: 123) ou pelo código do fornecedor.</div>')):'<div class="empty">O catálogo está vazio. Escreva o fornecedor e arraste o zip dele ali em cima, ou coloque o seu estoque.</div>';
   {const b=$('#catLimpa');if(b)b.onclick=()=>{$('#catCat').value='';$('#catForn').value='';catVis='todos';$$('[data-cv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cv==='todos'));catLim=60;renderCatalogo()}}
   $('#catMais').hidden=lst.length<=catLim;$('#catMais').textContent=`Ver mais (${lst.length-catLim})`;
-  renderRegua();renderVitCtl();renderCores();
+  renderRegua();renderVitCtl();renderCores();try{renderEstVit()}catch(e){}
   const c=CAT.cfg;if(document.activeElement?.closest?.('#v-catalogo .field')==null){$('#cfZap').value=c.whatsapp||'';$('#cfTit').value=c.titulo||'';$('#cfSub').value=c.subtitulo||'';$('#cfAviso').value=c.aviso_encomenda||''}
 }
 const salvaItem=async(x,campos)=>{Object.assign(x,campos);must(await sb.from('catalogo_itens').update({...campos,atualizado_em:new Date().toISOString()}).eq('id',x.id))};
@@ -3548,7 +3583,7 @@ $('#catLista').addEventListener('click',e=>{const b=e.target.closest('button');i
   if(b.dataset.cod){copy(b.dataset.cod);return}
   if(b.dataset.ativo)busy(b,async()=>{const x=acha(b.dataset.ativo);await poeMao(x,!x.ativo);renderCatalogo();toast(x.ativo?'👁️ Voltou para a vitrine':'✋ Escondido por você (fica escondido mesmo se ligar a categoria ou o fornecedor)')});
   if(b.dataset.dest)busy(b,async()=>{const x=acha(b.dataset.dest);await salvaItem(x,{destaque:!x.destaque});renderCatalogo()});
-  if(b.dataset.sug)busy(b,async()=>{const x=acha(b.dataset.sug);await salvaItem(x,{preco:precoSug(x.custo),preco_manual:false});renderCatalogo();toast('Preço sugerido de volta')});
+  if(b.dataset.sug)busy(b,async()=>{const x=acha(b.dataset.sug);await salvaItem(x,{preco:precoSug(x.custo,CAT.cfg,x.categoria),preco_manual:false});renderCatalogo();toast('Preço sugerido de volta')});
   if(b.dataset.foto){fotoAlvo=acha(b.dataset.foto);$('#fFotoItem').click()}});
 $('#catLista').addEventListener('change',e=>{const i=e.target.closest('[data-preco]');if(!i)return;busy(null,async()=>{const x=acha(i.dataset.preco);const v=r2(dec(i.value));if(!(v>0)){toast('Preço inválido');renderCatalogo();return}await salvaItem(x,{preco:v,preco_manual:true});
   if(x.produto_id){const r=await sb.from('produtos').update({venda:v}).eq('id',x.produto_id);if(!r.error){const e=S.est.find(y=>y.id===x.produto_id);if(e)e.v=v;try{renderEstoque()}catch(er){}}}
@@ -3568,20 +3603,41 @@ $$('[data-lote]').forEach(b=>b.onclick=()=>{const cc=$('#catCat').value,ff=$('#c
   confirmBox($('#catConfirm'),esc(txt),'Confirmar',()=>busy(b,async()=>{
     let mantidos=0;L.forEach(x=>{if(a==='mostrar'){if(ehMao(x)&&!x.ativo){mantidos++;return}x.ativo=true}if(a==='ocultar')x.ativo=false;
       if(a==='subir'||a==='descer'){let v=x.preco*(1+(a==='subir'?pct:-pct)/100);v=CAT.cfg.final90!==false?(v<100?Math.ceil(v-0.9)+0.9:Math.ceil((v-9.9)/10)*10+9.9):Math.ceil(v*2)/2;x.preco=r2(Math.max(v,0.9));x.preco_manual=true}
-      if(a==='sugerido'){x.preco=precoSug(x.custo);x.preco_manual=false}});
+      if(a==='sugerido'){x.preco=precoSug(x.custo,CAT.cfg,x.categoria);x.preco_manual=false}});
     await salvaLote(L);renderCatalogo();toast('Pronto: '+L.length+' produtos atualizados'+(mantidos?` · ${mantidos} que você escondeu na mão continuam escondidos`:''))}))});
 /* régua */
 function renderRegua(){const c=CAT.cfg,R=(c.regua&&c.regua.length)?c.regua:CAT_PADRAO.regua,box=$('#reguaBox');if(box.contains(document.activeElement))return;
   box.innerHTML=`<table class="regua"><tbody>${R.map((f,i)=>`<tr><td class="note">${i===R.length-1?'acima disso':'custo até R$'}</td><td>${i===R.length-1?'':`<input class="inp num" data-rf="${i}" value="${String(f[0]).replace('.',',')}" inputmode="decimal">`}</td><td class="note">× </td><td><input class="inp num" data-rm="${i}" value="${String(f[1]).replace('.',',')}" inputmode="decimal"></td><td class="note" data-rex="${i}"></td></tr>`).join('')}</tbody></table>
    <div class="row-f" style="margin-top:10px"><div class="field" style="width:130px"><label for="rgMin">Preço mínimo R$</label><input id="rgMin" class="inp num" value="${String(c.minimo??9.9).replace('.',',')}" inputmode="decimal"></div>
    <label class="chk" style="align-self:center"><input type="checkbox" id="rg90" ${c.final90!==false?'checked':''}> terminar em ,90</label></div>
+   <div class="rg-cat"><h3>🏷️ Margem por categoria <span class="sub">deixe vazio para usar a régua de cima</span></h3>
+     <p class="note" style="margin:0 0 8px">Margem é quanto do preço de venda é lucro. <b>60%</b>: custo R$ 4,00 → vende por R$ 9,90 (R$ 10,00 ÷ 0,40, arredondado). A regra da categoria vale no lugar da régua.</p>
+     <div class="rg-cab"><span>Categoria</span><span>Margem %</span><span>Mín. R$</span><span>Hoje</span><span>Exemplo</span><span></span></div>
+     <div class="rg-lin" id="rgCats"></div><button class="link-bt" type="button" id="rgMaisCat" hidden></button></div>
    <div class="row-f" style="margin-top:12px"><button class="btn" type="button" id="rgSalva">Salvar régua</button><button class="btn pri" type="button" id="rgAplica">Aplicar nos preços automáticos</button></div>
    <p class="note" style="margin-top:8px">Produtos em que você mudou o preço na mão (preço manual) não são alterados.</p>`;
-  const ler=()=>{const n=R.map((f,i)=>[i===R.length-1?null:dec(box.querySelector(`[data-rf="${i}"]`).value),dec(box.querySelector(`[data-rm="${i}"]`).value)]);return{...CAT.cfg,regua:n,minimo:dec($('#rgMin').value),final90:$('#rg90').checked}};
-  const ex=()=>{const c2=ler();c2.regua.forEach((f,i)=>{const lim=f[0]??(c2.regua[i-1]?.[0]*2||300);const custo=i===0?Math.min(3,lim):(+c2.regua[i-1][0]+(i===c2.regua.length-1?lim/2:(f[0]-c2.regua[i-1][0])/2));const el=box.querySelector(`[data-rex="${i}"]`);if(el)el.textContent=`ex.: custo ${brl(custo)} → ${brl(precoSug(custo,c2))}`})};
+  const CS={};CAT.itens.forEach(x=>{if(!(x.custo>0))return;const k=x.categoria||'Outros';const o=CS[k]=CS[k]||{n:0,c:0,vis:0,cs:0,ps:0};o.n++;o.c+=x.custo;if(x.ativo&&x.preco>0){o.vis++;o.cs+=x.custo;o.ps+=x.preco}});
+  const rc0=c.regCat||{},cats=Object.keys(CS).sort((a,b)=>(!!rc0[b]-!!rc0[a])||(CS[b].vis-CS[a].vis)||(CS[b].n-CS[a].n)||a.localeCompare(b));let todasCat=false;
+  const linCat=(k,i)=>{const o=CS[k],r=rc0[k]||{},hoje=o.ps?Math.round((1-o.cs/o.ps)*100):null;
+    return `<div class="rg-l${+r.m>0?' on':''}" data-rgk="${esc(k)}"><b class="rg-n">${esc(k)}<small>${o.n} produto${o.n===1?'':'s'}${o.vis?` · ${o.vis} na vitrine`:''}</small></b>
+      <label class="rg-in"><small>Margem %</small><input class="inp num" data-rcm value="${+r.m>0?String(r.m).replace('.',','):''}" placeholder="régua" inputmode="decimal" aria-label="Margem de ${esc(k)} em %"></label>
+      <label class="rg-in"><small>Mín. R$</small><input class="inp num" data-rcmin value="${+r.min>0?String(r.min).replace('.',','):''}" placeholder="—" inputmode="decimal" aria-label="Preço mínimo de ${esc(k)}"></label>
+      <span class="rg-hoje">${hoje!=null?`<span class="pill ${hoje>=40?'p-good':hoje>=20?'p-warn':'p-bad'}">${hoje}%</span>`:'–'}</span><span class="note rg-ex" data-rcex></span>
+      <button class="btn sm" type="button" data-rcap title="Recalcular os preços automáticos só desta categoria">Aplicar</button></div>`};
+  const desenhaCats=()=>{const L=todasCat?cats:cats.slice(0,10);$('#rgCats').innerHTML=L.map(linCat).join('')||'<p class="note">Importe produtos para aparecerem as categorias.</p>';
+    const mb=$('#rgMaisCat');mb.hidden=cats.length<=10;mb.textContent=todasCat?'Mostrar menos':`Ver todas as categorias (${cats.length})`};
+  desenhaCats();$('#rgMaisCat').onclick=()=>{todasCat=!todasCat;desenhaCats();ex()};
+  const lerCats=()=>{const o={...(CAT.cfg.regCat||{})};$$('#rgCats [data-rgk]').forEach(l=>{const k=l.dataset.rgk,m=dec(q1('[data-rcm]',l).value),mi=dec(q1('[data-rcmin]',l).value);if(m>0&&m<95)o[k]={m,...(mi>0?{min:mi}:{})};else delete o[k]});return o};
+  const ler=()=>{const n=R.map((f,i)=>[i===R.length-1?null:dec(box.querySelector(`[data-rf="${i}"]`).value),dec(box.querySelector(`[data-rm="${i}"]`).value)]);return{...CAT.cfg,regua:n,minimo:dec($('#rgMin').value),final90:$('#rg90').checked,regCat:lerCats()}};
+  const ex=()=>{const c2=ler();c2.regua.forEach((f,i)=>{const lim=f[0]??(c2.regua[i-1]?.[0]*2||300);const custo=i===0?Math.min(3,lim):(+c2.regua[i-1][0]+(i===c2.regua.length-1?lim/2:(f[0]-c2.regua[i-1][0])/2));const el=box.querySelector(`[data-rex="${i}"]`);if(el)el.textContent=`ex.: custo ${brl(custo)} → ${brl(precoSug(custo,c2))}`});
+    $$('#rgCats [data-rgk]').forEach(l=>{const k=l.dataset.rgk,o=CS[k],cm=o?r2(o.c/o.n):5,rc=regraCat(k,c2),el=q1('[data-rcex]',l);l.classList.toggle('on',!!rc);
+      if(el)el.textContent=`custo ${brl(cm)} → ${brl(precoSug(cm,c2,k))}${rc?'':' (régua)'}`})};
   ex();box.oninput=ex;box.onchange=ex;
   $('#rgSalva').onclick=()=>busy($('#rgSalva'),async()=>{CAT.cfg=ler();must(await sb.from('config').upsert({chave:'catalogo',valor:CAT.cfg}));toast('Régua salva')});
-  $('#rgAplica').onclick=()=>{const L=CAT.itens.filter(x=>!x.preco_manual&&x.custo>0);confirmBox($('#catConfirm'),`Recalcular o preço de ${L.length} produtos pela régua?`,'Recalcular',()=>busy($('#rgAplica'),async()=>{CAT.cfg=ler();must(await sb.from('config').upsert({chave:'catalogo',valor:CAT.cfg}));L.forEach(x=>x.preco=precoSug(x.custo));await salvaLote(L);renderCatalogo();toast(L.length+' preços recalculados')}));$('#catConfirm').scrollIntoView({block:'center'})};
+  $$('#rgCats').forEach(cx=>cx.onclick=e=>{const b=e.target.closest('[data-rcap]');if(!b)return;const k=b.closest('[data-rgk]').dataset.rgk,L=CAT.itens.filter(x=>x.categoria===k&&!x.preco_manual&&x.custo>0);
+    if(!L.length){toast('Nenhum preço automático nesta categoria (os de preço manual não mudam).');return}
+    busy(b,async()=>{CAT.cfg=ler();must(await sb.from('config').upsert({chave:'catalogo',valor:CAT.cfg}));L.forEach(x=>x.preco=precoSug(x.custo,CAT.cfg,x.categoria));await salvaLote(L);renderCatalogo();toast(`${L.length} preço${L.length===1?'':'s'} de ${k} recalculado${L.length===1?'':'s'}`)})});
+  $('#rgAplica').onclick=()=>{const L=CAT.itens.filter(x=>!x.preco_manual&&x.custo>0);confirmBox($('#catConfirm'),`Recalcular o preço de ${L.length} produtos pela régua?`,'Recalcular',()=>busy($('#rgAplica'),async()=>{CAT.cfg=ler();must(await sb.from('config').upsert({chave:'catalogo',valor:CAT.cfg}));L.forEach(x=>x.preco=precoSug(x.custo,CAT.cfg,x.categoria));await salvaLote(L);renderCatalogo();toast(L.length+' preços recalculados')}));$('#catConfirm').scrollIntoView({block:'center'})};
 }
 $('#cfSalva').onclick=()=>busy($('#cfSalva'),async()=>{const z=$('#cfZap').value.replace(/\D/g,'');if(z.length<10){toast('Confira o número do WhatsApp com DDD');return}
   CAT.cfg={...CAT.cfg,whatsapp:z.length<=11?'55'+z:z,titulo:$('#cfTit').value.trim()||'DKM',subtitulo:$('#cfSub').value.trim(),aviso_encomenda:$('#cfAviso').value.trim()};
@@ -3591,6 +3647,32 @@ $('#catEstoque').onclick=()=>busy($('#catEstoque'),async()=>{if(!CAT.ok){toast('
   const rows=S.est.filter(e=>e.v>0).map(e=>{const ref='EST:'+e.id,ja=CAT.itens.find(x=>x.ref===ref);return{ref,origem:'ESTOQUE',fornecedor:'',produto_id:e.id,nome:[cap(e.p),nz(e.m),nz(e.t)?cap(e.t):''].filter(Boolean).join(' '),categoria:e.cat,custo:e.c,preco:ja?ja.preco:e.v,preco_manual:true,foto:ja?ja.foto:'',ativo:ja?ja.ativo:true,destaque:ja?ja.destaque:false,atualizado_em:new Date().toISOString()}});
   for(let i=0;i<rows.length;i+=300)must(await sb.from('catalogo_itens').upsert(rows.slice(i,i+300),{onConflict:'ref'}));
   $('#catEstoqueMsg').textContent=`${rows.length} produtos do estoque estão na vitrine. Agora veja as fotos sugeridas abaixo.`;await carregarCatalogo();sugereFotos()});
+/* meu estoque na vitrine: um por um */
+const EV={f:'fora',lim:40};
+const catDoEst=e=>CAT.itens.find(x=>x.ref==='EST:'+e.id)||CAT.itens.find(x=>x.produto_id===e.id&&x.origem==='ESTOQUE');
+const naVit=e=>{const x=catDoEst(e);return !!(x&&x.ativo&&x.preco>0)};
+function renderEstVit(){const box=$('#evLista');if(!box)return;const q=chave(semAc($('#evQ').value||'')).split(/\s+/).filter(Boolean),tem=$('#evTem').checked;
+  const base=S.est.filter(e=>(!tem||e.qt>0)&&q.every(w=>chave(semAc(e.p+' '+(e.b||'')+' '+e.m+' '+e.t+' '+e.cat)).includes(w)));
+  const nd=base.filter(naVit).length,pn=(k,n)=>{const x=$(`[data-evn="${k}"]`);if(x)x.textContent=n};pn('dentro',nd);pn('fora',base.length-nd);pn('todos',base.length);
+  $$('[data-evf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.evf===EV.f));
+  const L=base.filter(e=>EV.f==='todos'||(EV.f==='dentro')===naVit(e)).sort((a,b)=>a.cat.localeCompare(b.cat)||a.p.localeCompare(b.p)||String(a.m).localeCompare(String(b.m),'pt-BR',{numeric:true}));
+  box.innerHTML=L.slice(0,EV.lim).map(e=>{const x=catDoEst(e),ft=fotoEst(e.id),dentro=naVit(e),sp=!(+e.v>0)&&!(x&&x.preco>0);
+    return `<div class="ev-it${dentro?' on':''}" data-evid="${e.id}"><span class="ln-f">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:''}</span>
+      <span class="ev-n">${mdl(e,1)} <b>${esc(nomeP(e))}</b>${nz(e.t)?` <small>${esc(cap(e.t))}</small>`:''}<small class="ev-s">${e.qt} peça${e.qt===1?'':'s'} · ${sp?'<b class="warn">sem preço</b>':brl(x&&x.preco>0?x.preco:e.v)}${e.l?' · 📍'+esc(e.l):''}</small></span>
+      ${sp?`<span class="ev-pr"><input class="inp num" data-evp inputmode="decimal" placeholder="Preço" aria-label="Preço de venda de ${esc(nomeP(e))}"><button class="btn sm pri" type="button" data-evok>Pôr</button></span>`
+        :x?`<button class="vit-tg" type="button" data-evtg aria-pressed="${dentro}"><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${dentro?'Na vitrine':'Fora'}</span></button>`
+        :`<button class="btn sm pri" type="button" data-evadd title="Pôr na vitrine">➕ Pôr<span class="ev-lg"> na vitrine</span></button>`}</div>`}).join('')||`<div class="empty">${EV.f==='fora'?'Tudo que você tem já está na vitrine. 🎉':'Nada com esse filtro.'}</div>`;
+  $('#evMais').hidden=L.length<=EV.lim;$('#evMais').textContent=`Ver mais (${L.length-EV.lim})`;
+  $$('#evLista .ev-it').forEach(r=>{const e=S.est.find(y=>y.id===+r.dataset.evid);if(!e)return;
+    const fim=(msg)=>{toast(msg);setTimeout(()=>{renderEstVit();try{renderCatalogo()}catch(er){}},EV.f==='todos'?0:450);r.classList.add('sai')};
+    const add=r.querySelector('[data-evadd]');if(add)add.onclick=()=>busy(add,async()=>{const x=catDoEst(e);if(x){await poeMao(x,true)}else{await syncCatalogo(e);const y=catDoEst(e);if(y&&!y.ativo)await poeMao(y,true)}fim(`🟢 ${cap(e.p)} ${nz(e.m)} na vitrine`)});
+    const tg=r.querySelector('[data-evtg]');if(tg)tg.onclick=()=>busy(tg,async()=>{const x=catDoEst(e);if(!x)return;if(!(x.preco>0)&&+e.v>0)await salvaItem(x,{preco:+e.v});await poeMao(x,!x.ativo);fim(x.ativo?`🟢 ${cap(e.p)} ${nz(e.m)} na vitrine`:`⚪ ${cap(e.p)} ${nz(e.m)} saiu da vitrine`)});
+    const ok=r.querySelector('[data-evok]');if(ok){const ip=r.querySelector('[data-evp]');ip.onkeydown=ev=>{if(ev.key==='Enter')ok.click()};
+      ok.onclick=()=>busy(ok,async()=>{const v=dec(ip.value);if(!(v>0)){ip.focus();toast('Coloque o preço de venda');return}
+        must(await sb.from('produtos').update({venda:v,atualizado_em:new Date().toISOString()}).eq('id',e.id));e.v=v;const x=catDoEst(e);if(x){await salvaItem(x,{preco:v,preco_manual:true});if(!x.ativo)await poeMao(x,true)}else await syncCatalogo(e);
+        fim(`🟢 ${cap(e.p)} ${nz(e.m)} na vitrine por ${brl(v)}`)})}})}
+$('#evQ').oninput=()=>{EV.lim=40;renderEstVit()};$('#evTem').onchange=()=>{EV.lim=40;renderEstVit()};
+$$('[data-evf]').forEach(b=>b.onclick=()=>{EV.f=b.dataset.evf;EV.lim=40;renderEstVit()});$('#evMais').onclick=()=>{EV.lim+=60;renderEstVit()};
 /* fotos do fornecedor para o meu estoque: compara o nome e sugere; você aprova antes de salvar */
 const normT=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const TIPOS_F=[['pelicula',/pelicula|protetor de camera/],['capafone',/\b(case|capa|capinha) (de |para )?(fone|air ?pods?)/],['capa',/\bcapa|\bcase\b|capinha/],['carregador',/carregador/],['fone',/\bfone|airpod|headset/],['cabo',/\bcabo\b/],['caixa',/caixa de som/],['pulseira',/pulseira/],['suporte',/suporte/],['adaptador',/adaptador/]];
@@ -3654,7 +3736,7 @@ async function importarZip(sel,oculto,pula){const {zip,itens,forn}=zipDados;cons
   const grava=async(forca)=>{if(lote.length>=100||(forca&&lote.length)){const b=lote;lote=[];must(await sb.from('catalogo_itens').upsert(b,{onConflict:'ref'}))}};
   let i=0;const trab=async()=>{while(i<L.length&&!zipParar){const x=L[i++];let ref='FORN:'+fk+':'+x.nome,ja=CAT.itens.find(y=>y.ref===ref);if(!ja&&fk==='DELON'){ja=CAT.itens.find(y=>y.ref==='DELON:'+x.nome);if(ja)ref=ja.ref}let foto=ja?ja.foto:'';
     if(x.foto&&!(pula&&foto)){try{const zf=zip.file(x.foto);if(zf){const b=await reduzFoto(await zf.async('blob'));const path=`forn/${hashNome(fk+'|'+x.nome)}.jpg`;const {error}=await sb.storage.from('catalogo').upload(path,b,{contentType:'image/jpeg',upsert:true,cacheControl:'31536000'});if(error)throw error;foto=path}}catch(e){erros++}}
-    lote.push({ref,origem:'FORNECEDOR',fornecedor:forn,nome:x.nome,categoria:x.categoria,custo:x.custo,preco:ja&&ja.preco_manual?ja.preco:precoSug(x.custo),preco_manual:ja?!!ja.preco_manual:false,foto,ativo:ja?ja.ativo:!oculto,destaque:ja?!!ja.destaque:false,atualizado_em:new Date().toISOString()});
+    lote.push({ref,origem:'FORNECEDOR',fornecedor:forn,nome:x.nome,categoria:x.categoria,custo:x.custo,preco:ja&&ja.preco_manual?ja.preco:precoSug(x.custo,CAT.cfg,x.categoria),preco_manual:ja?!!ja.preco_manual:false,foto,ativo:ja?ja.ativo:!oculto,destaque:ja?!!ja.destaque:false,atualizado_em:new Date().toISOString()});
     feitos++;if(feitos%5===0)mostra();await grava(false)}};
   try{await Promise.all([trab(),trab(),trab(),trab()]);await grava(true);mostra();
     pg.innerHTML+=`<div class="alert info" style="margin-top:10px">${zipParar?'Parado':'Pronto'}: ${feitos} produtos no catálogo${erros?`, ${erros} sem foto`:''}. ${zipParar?'Pode importar de novo depois que ele continua de onde parou.':''}</div>`;
