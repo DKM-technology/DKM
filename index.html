@@ -205,7 +205,7 @@ textarea.inp{resize:vertical;min-height:92px;line-height:1.4}
 .ci .nm span{font-size:12px;color:var(--muted)}
 .ci .pr{display:flex;align-items:center;gap:6px}.ci .pr .inp{width:92px;text-align:right;padding:6px 8px}
 .ci .ac{display:flex;gap:4px;align-items:center}
-.ci.oculto{opacity:.55}
+.ci.oculto>.th,.ci.oculto>.nm,.ci.oculto>.pr{opacity:.55}
 .tg{position:relative;width:40px;height:22px;border-radius:99px;background:var(--line);border:0;cursor:pointer;flex:none}
 .tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
 .tg[aria-pressed="true"]{background:var(--good)}.tg[aria-pressed="true"]::after{left:21px}
@@ -1272,6 +1272,19 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
 
 .cr .dt{display:grid;gap:2px;justify-items:start}.cr-cod{font-family:var(--f-mono);font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.02em}
 .rc-feitas{display:grid;gap:4px;padding:8px}
+
+/* catálogo: chave com texto "Na vitrine / Fora" */
+.vit-tg{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:4px 10px 4px 4px;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);min-width:118px;transition:background .15s,border-color .15s,color .15s}
+.vit-tg .vt-sw{position:relative;width:34px;height:20px;border-radius:99px;background:var(--line);flex:none;transition:background .15s}
+.vit-tg .vt-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.vit-tg[aria-pressed="true"]{border-color:color-mix(in srgb,var(--good) 60%,var(--line));background:color-mix(in srgb,var(--good) 14%,var(--surface));color:var(--good)}
+.vit-tg[aria-pressed="true"] .vt-sw{background:var(--good)}.vit-tg[aria-pressed="true"] .vt-sw::after{left:16px}
+.vit-tg:hover{border-color:var(--accent)}.vit-tg:disabled{opacity:.6}
+.ci.oculto .vit-tg{opacity:1}.vit-tg[data-sempreco]{border-color:color-mix(in srgb,var(--warn) 60%,var(--line));background:color-mix(in srgb,var(--warn) 14%,var(--surface));color:var(--warn)}.vit-tg[data-sempreco] .vt-sw{background:var(--warn)}
+@media (max-width:560px){.vit-tg{min-width:0;padding-right:8px}}
+
+#v-catalogo .seg:has([data-cv]){overflow-x:auto;max-width:100%;scrollbar-width:none}#v-catalogo [data-cv]{white-space:nowrap;flex:none}.cv-n{font-size:11px;font-weight:700;opacity:.7;margin-left:3px}.cv-n:empty{display:none}
+[data-cv="vis"][aria-pressed="true"]{background:var(--good)!important;color:#05210f!important}
 </style>
 </head>
 <body>
@@ -1634,7 +1647,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
           <div class="field" style="flex:1 1 220px"><label for="catQ">Buscar (nome ou código)</label><input id="catQ" class="inp" placeholder="nome, código (ex.: 123) ou código do fornecedor" autocomplete="off"></div>
           <div class="field" style="width:220px"><label for="catCat">Categoria</label><select id="catCat" class="inp"></select></div>
           <div class="field" style="width:180px"><label for="catForn">De onde vem</label><select id="catForn" class="inp"></select></div>
-          <div class="seg" role="group" aria-label="Mostrar"><button type="button" data-cv="todos" aria-pressed="true">Todos</button><button type="button" data-cv="vis" aria-pressed="false">Na vitrine</button><button type="button" data-cv="oc" aria-pressed="false">Ocultos</button><button type="button" data-cv="man" aria-pressed="false">Preço manual</button><button type="button" data-cv="mao" aria-pressed="false">✋ Escondidos por mim</button><button type="button" data-cv="semfoto" aria-pressed="false">📷 Sem foto</button></div>
+          <div class="seg" role="group" aria-label="Mostrar"><button type="button" data-cv="todos" aria-pressed="true">Todos <small class="cv-n" data-cvn="todos"></small></button><button type="button" data-cv="vis" aria-pressed="false" class="cv-vis">🟢 Na vitrine <small class="cv-n" data-cvn="vis"></small></button><button type="button" data-cv="oc" aria-pressed="false">⚪ Fora da vitrine <small class="cv-n" data-cvn="oc"></small></button><button type="button" data-cv="man" aria-pressed="false">Preço manual</button><button type="button" data-cv="mao" aria-pressed="false">✋ Escondidos por mim</button><button type="button" data-cv="semfoto" aria-pressed="false">📷 Sem foto</button></div>
         </div>
         <div class="row-f" id="catLote" style="margin-bottom:10px" hidden>
           <span class="note" id="catLoteTxt"></span>
@@ -3507,22 +3520,23 @@ function renderCatalogo(){
     {ic:'📷',lbl:'Com foto',val:comFoto,foot:`${L.length-comFoto} com arte automática`,k:'estoque'},
     {ic:'🏭',lbl:'Fornecedores',val:fornK.length,foot:esc(fornK.slice(0,3).join(' · '))||'nenhum ainda',k:'importar'},
     {ic:'📈',lbl:'Margem média',val:ps?Math.round((1-cs/ps)*100):0,fmt:'pct',foot:'toque para ajustar a régua',k:'regua'}].map(t=>tileHTML(t)).join('');
-  animaNums($('#catKpi'));$$('#catKpi [data-tk]').forEach(b=>b.onclick=()=>abaCat(b.dataset.tk));
+  animaNums($('#catKpi'));$$('#catKpi [data-tk]').forEach(b=>b.onclick=()=>{if(b.dataset.tk==='produtos'&&/vitrine/i.test(b.textContent)){catVis='vis';catLim=60;$$('[data-cv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cv==='vis'));abaCat(b.dataset.tk);renderCatalogo();return}abaCat(b.dataset.tk)});
   const cats=[...new Set(L.map(x=>x.categoria))].sort((a,b)=>a.localeCompare(b,'pt-BR'));const atual=$('#catCat').value;
   $('#catCat').innerHTML='<option value="">Todas as categorias</option>'+cats.map(c=>`<option${c===atual?' selected':''}>${esc(c)}</option>`).join('');
   const forns=[...new Set(L.map(origemTxt))].sort((a,b)=>a.localeCompare(b,'pt-BR'));const fa=$('#catForn').value;
   $('#catForn').innerHTML='<option value="">Todos</option>'+forns.map(c=>`<option${c===fa?' selected':''}>${esc(c)}</option>`).join('');
   $('#zFornLista').innerHTML=fornecedores().map(f=>`<option value="${esc(f)}">`).join('');
   const q=$('#catQ').value,cc=$('#catCat').value,ff=$('#catForn').value;
-  const lst=L.filter(x=>(!cc||x.categoria===cc)&&(!ff||origemTxt(x)===ff)&&casaBusca(x,q)&&(catVis==='todos'||(catVis==='vis'&&x.ativo)||(catVis==='oc'&&!x.ativo)||(catVis==='man'&&x.preco_manual)||(catVis==='semfoto'&&!x.foto)||(catVis==='mao'&&!x.ativo&&ehMao(x))));
+  const lst=L.filter(x=>(!cc||x.categoria===cc)&&(!ff||origemTxt(x)===ff)&&casaBusca(x,q)&&(catVis==='todos'||(catVis==='vis'&&x.ativo&&x.preco>0)||(catVis==='oc'&&!(x.ativo&&x.preco>0))||(catVis==='man'&&x.preco_manual)||(catVis==='semfoto'&&!x.foto)||(catVis==='mao'&&!x.ativo&&ehMao(x))));
   const fora=!lst.length&&q.trim()&&(cc||ff||catVis!=='todos')?L.filter(x=>casaBusca(x,q)).length:0;
-  $('#catSub').textContent=L.length?`${lst.length} produto${lst.length===1?'':'s'}`:'';
+  $('#catSub').textContent=L.length?`${lst.length} produto${lst.length===1?'':'s'}${catVis==='vis'?' aparecendo na vitrine':catVis==='oc'?' fora da vitrine':''}`:'';
+  {const base=L.filter(x=>(!cc||x.categoria===cc)&&(!ff||origemTxt(x)===ff)&&casaBusca(x,q)),nv=base.filter(x=>x.ativo&&x.preco>0).length;const pn=(k,n)=>{const e=$(`[data-cvn="${k}"]`);if(e)e.textContent=n.toLocaleString('pt-BR')};pn('todos',base.length);pn('vis',nv);pn('oc',base.length-nv)}
   $('#catLote').hidden=!(cc||ff);$('#catLoteTxt').textContent=[cc&&`categoria ${cc}`,ff&&ff].filter(Boolean).join(' · ').replace(/^./,m=>m.toUpperCase())+':';
   $('#catLista').innerHTML=L.length?(lst.slice(0,catLim).map(x=>{const m=x.preco>0&&x.custo>0?Math.round((1-x.custo/x.preco)*100):null,sug=precoSug(x.custo);
     return `<div class="ci${x.ativo?'':' oculto'}" data-id="${x.id}"><button class="th" type="button" data-foto="${x.id}" title="Trocar a foto">${x.foto?`<img src="${esc(fotoCat(x.foto))}" alt="" loading="lazy">`:'+ foto'}</button>
       <div class="nm"><b title="${esc(x.nome)}">${esc(x.nome)}</b><span>${!x.ativo&&ehMao(x)?'<i class="mao-tag" title="Você escondeu este na mão">✋ escondido por você</i> ':''}<button type="button" class="cod" data-cod="${codDKM(x)}" title="Copiar o código">cód. ${codDKM(x)}</button>${x.ref?` <small class="ref" title="código do fornecedor">ref ${esc(x.ref)}</small>`:''} · ${esc(x.categoria)} · custo ${brl(x.custo)}${x.origem==='ESTOQUE'?' · do meu estoque':x.fornecedor?' · '+esc(x.fornecedor):''}</span></div>
       <div class="pr"><input class="inp num" data-preco="${x.id}" value="${x.preco.toFixed(2).replace('.',',')}" inputmode="decimal" aria-label="Preço de venda">${m!=null?`<span class="pill ${m>=40?'p-good':m>=20?'p-warn':'p-bad'}" title="margem">${m}%</span>`:''}${x.preco_manual&&sug?`<button class="btn sm" type="button" data-sug="${x.id}" title="Voltar ao sugerido: ${brl(sug)}">↺</button>`:''}</div>
-      <div class="ac"><button class="estrela" type="button" data-dest="${x.id}" aria-pressed="${!!x.destaque}" title="Destaque na vitrine">⭐</button><button class="tg" type="button" data-ativo="${x.id}" aria-pressed="${!!x.ativo}" title="Aparece na vitrine"></button></div></div>`}).join('')||(fora?`<div class="empty">Nenhum produto com esse filtro, mas achei <b>${fora}</b> em outros filtros (outra categoria, fornecedor ou ocultos).<br><button class="btn sm pri" type="button" id="catLimpa" style="margin-top:10px">Procurar em tudo</button></div>`:'<div class="empty">Nenhum produto encontrado. Dá para buscar pelo nome, pelo código (ex.: 123) ou pelo código do fornecedor.</div>')):'<div class="empty">O catálogo está vazio. Escreva o fornecedor e arraste o zip dele ali em cima, ou coloque o seu estoque.</div>';
+      <div class="ac"><button class="estrela" type="button" data-dest="${x.id}" aria-pressed="${!!x.destaque}" title="Destaque na vitrine">⭐</button><button class="vit-tg" type="button" data-ativo="${x.id}" aria-pressed="${!!x.ativo}" title="${x.ativo?(x.preco>0?'Está na vitrine. Toque para esconder':'Ligado, mas sem preço: não aparece até ter preço'):'Fora da vitrine. Toque para mostrar'}"${x.ativo&&!(x.preco>0)?' data-sempreco':''}><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${x.ativo?(x.preco>0?'Na vitrine':'Sem preço'):'Fora'}</span></button></div></div>`}).join('')||(fora?`<div class="empty">Nenhum produto com esse filtro, mas achei <b>${fora}</b> em outros filtros (outra categoria, fornecedor ou ocultos).<br><button class="btn sm pri" type="button" id="catLimpa" style="margin-top:10px">Procurar em tudo</button></div>`:'<div class="empty">Nenhum produto encontrado. Dá para buscar pelo nome, pelo código (ex.: 123) ou pelo código do fornecedor.</div>')):'<div class="empty">O catálogo está vazio. Escreva o fornecedor e arraste o zip dele ali em cima, ou coloque o seu estoque.</div>';
   {const b=$('#catLimpa');if(b)b.onclick=()=>{$('#catCat').value='';$('#catForn').value='';catVis='todos';$$('[data-cv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cv==='todos'));catLim=60;renderCatalogo()}}
   $('#catMais').hidden=lst.length<=catLim;$('#catMais').textContent=`Ver mais (${lst.length-catLim})`;
   renderRegua();renderVitCtl();renderCores();
