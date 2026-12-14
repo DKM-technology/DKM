@@ -1269,6 +1269,9 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
 .ve-tot.com-desc #veEra{color:var(--muted);font-size:13.5px;margin-right:6px}.ve-tot s{opacity:.8}
 .vr-it s{font-size:12px;color:var(--muted);opacity:.85}
 .vr-era{flex-basis:100%;text-align:right;font-size:12px;color:var(--muted)}.vr-era em{font-style:normal;font-weight:800;color:var(--good)}
+
+.cr .dt{display:grid;gap:2px;justify-items:start}.cr-cod{font-family:var(--f-mono);font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+.rc-feitas{display:grid;gap:4px;padding:8px}
 </style>
 </head>
 <body>
@@ -1453,7 +1456,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
     </section>
     <section id="v-rc" class="view" hidden>
       <div class="head"><div><h1>RC · Requisição de compra</h1><p>Sai sozinha dos pedidos dos clientes, separada por fornecedor. Marque ✓ quando comprar e mande o pedido no WhatsApp do fornecedor.</p></div>
-        <div class="seg" role="group" aria-label="Mostrar"><button type="button" data-rcver="falta">Para comprar</button><button type="button" data-rcver="tudo">Tudo</button></div></div>
+        <div class="seg" role="group" aria-label="Mostrar"><button type="button" data-rcver="falta">Para comprar</button><button type="button" data-rcver="feitas">✅ Compras feitas</button><button type="button" data-rcver="tudo">Tudo</button></div></div>
       <div class="panel rc-resumo" id="rcResumo"></div>
       <div class="rc-lista" id="rcLista"></div>
     </section>
@@ -2528,7 +2531,20 @@ function rcAlt(i){const t=new Set(rcTok(i.nome));if(t.size<2)return null;let bes
 function itensRC(){const L=[];(ENC.lista||[]).filter(e=>e.status==='ABERTA'||e.status==='COMPRADA').forEach(e=>itensDe(e).forEach(i=>{if(!i.pronta)L.push({...i,enc:e})}));return L}
 const zapForn=f=>((S.encCfg&&S.encCfg.zap)||{})[f]||'';
 function msgRC(f,its){const t=its.reduce((a,i)=>a+i.qtd*(+i.custo||0),0);return `Olá! Aqui é da DKM 👋 Quero fazer um pedido:\n\n${its.map(i=>`• ${i.qtd}x ${String(i.nome).toUpperCase()}`).join('\n')}\n\n${t?`Total aproximado: ${brlR(t)}\n`:''}Pode separar pra mim? Obrigado!`}
-function renderRC(){const box=$('#rcLista');if(!box)return;if(!ENC.ok){box.innerHTML='<div class="panel"><div class="empty">Carregando os pedidos…</div></div>';return}
+const codRC=c=>'RC-'+String(c.id).padStart(4,'0');
+function linhaCompra(c,i){const st=statsCompra(c),pc=st.pecas,pct=st.pct;
+  return `<button type="button" class="compra cr${st.tudo?' feita':''}" data-cid="${c.id}" style="--i:${i}"><span class="dt">${dataBR(c.data)}<small class="cr-cod">${codRC(c)}</small></span>
+    <span class="cr-n"><b>${esc(c.fornecedor||'Compra')}</b><span class="note">${pc} peça${pc===1?'':'s'}${c.lido_por_ia?' · lida pelo Claude':''}</span>
+      <span class="cr-bar" title="${st.saiu} de ${st.conta} peças já saíram"><i style="width:${pct}%"></i></span>
+      <span class="cr-st">${st.tudo?'✅ Tudo vendido':st.conta?`${pct}% vendido · ${st.sobra} no estoque`:'sem ligação com o estoque'}${st.pagou&&!st.tudo?' · 💚 já se pagou':''}</span></span>
+    <b class="num cr-v">${brl(c.total)}</b></button>`}
+function renderRC(){const box=$('#rcLista');if(!box)return;
+  if(RC.ver==='feitas'){$$('[data-rcver]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rcver===RC.ver));const C=S.compras||[];
+    const tot=C.reduce((a,c)=>a+(+c.total||0),0),sts=C.map(statsCompra),fe=sts.filter(x=>x.tudo).length,pg=sts.filter(x=>x.pagou).length;
+    $('#rcResumo').innerHTML=C.length?`<b class="num">${C.length}</b> compra${C.length===1?'':'s'} lançada${C.length===1?'':'s'} · <b class="num">${brl(tot)}</b> · ${fe?`<b>${fe}</b> já vendida${fe===1?'':'s'} inteira${fe===1?'':'s'} · `:''}${pg} já se pag${pg===1?'ou':'aram'} · toque numa compra para ver a estatística`:'Nenhuma compra lançada ainda. Lance em <a href="#compras">Compras</a> tirando foto da nota.';
+    box.innerHTML=C.length?`<div class="panel rc-feitas">${C.map(linhaCompra).join('')}</div>`:'';
+    $$('#rcLista [data-cid]').forEach(b=>b.onclick=()=>abreStatsCompra(C.find(x=>x.id==b.dataset.cid)));return}
+  if(!ENC.ok){box.innerHTML='<div class="panel"><div class="empty">Carregando os pedidos…</div></div>';return}
   const T=itensRC(),falta=T.filter(i=>!i.comprado);badge('rc',falta.length||'');
   const G={};T.forEach(i=>{const f=i.fornecedor||'Sem fornecedor';(G[f]=G[f]||[]).push(i)});
   const F=Object.entries(G).map(([f,L])=>({f,L,falta:L.filter(i=>!i.comprado)})).filter(g=>RC.ver==='tudo'||g.falta.length).sort((a,b)=>b.falta.length-a.falta.length);
@@ -3027,12 +3043,7 @@ function renderCompras(){
   $('#histSub').textContent=S.compras.length?'toque para ver os itens':'';
   {const tm=cm.reduce((a,c)=>a+(+c.total||0),0),pm=cm.reduce((a,c)=>a+(c.compra_itens||[]).reduce((b,x)=>b+x.qtd,0),0),fs=new Set(S.compras.map(c=>c.fornecedor).filter(Boolean));
    $('#rcTiles').innerHTML=[{ic:'📷',lbl:'Nova compra',val:0,foot:'tirar foto da nota',cls:'destaque',ir:'#passoFoto'},{ic:'🧾',lbl:`Compras em ${MES[new Date().getMonth()]}`,val:cm.length,foot:'lançadas este mês'},{ic:'💰',lbl:'Gasto no mês',val:tm,fmt:'brl'},{ic:'📦',lbl:'Peças que entraram',val:pm,foot:fs.size?`de ${fs.size} fornecedor${fs.size===1?'':'es'}`:''}].map(tileHTML).join('').replace('data-num="0" data-fmt="int">0</b>','data-num="0">📸</b>');animaNums($('#rcTiles'));ligaTiles($('#rcTiles'))}
-  $('#hist').innerHTML=S.compras.length?S.compras.map((c,i)=>{const st=statsCompra(c),pc=st.pecas,pct=st.pct;
-    return `<button type="button" class="compra cr${st.tudo?' feita':''}" data-cid="${c.id}" style="--i:${i}"><span class="dt">${dataBR(c.data)}</span>
-      <span class="cr-n"><b>${esc(c.fornecedor||'Compra')}</b><span class="note">${pc} peça${pc===1?'':'s'}${c.lido_por_ia?' · lida pelo Claude':''}</span>
-        <span class="cr-bar" title="${st.saiu} de ${st.conta} peças já saíram"><i style="width:${pct}%"></i></span>
-        <span class="cr-st">${st.tudo?'✅ Tudo vendido':st.conta?`${pct}% vendido · ${st.sobra} no estoque`:'sem ligação com o estoque'}${st.pagou&&!st.tudo?' · 💚 já se pagou':''}</span></span>
-      <b class="num cr-v">${brl(c.total)}</b></button>`}).join(''):'<div class="empty">Nenhuma compra lançada ainda. Tire a foto da sua próxima RC.</div>';
+  $('#hist').innerHTML=S.compras.length?S.compras.map(linhaCompra).join(''):'<div class="empty">Nenhuma compra lançada ainda. Tire a foto da sua próxima RC.</div>';
   $$('#hist [data-cid]').forEach(b=>b.onclick=()=>abreStatsCompra(S.compras.find(x=>x.id==b.dataset.cid)));
 }
 /* estatística de cada compra: o que entrou primeiro sai primeiro */
@@ -3058,7 +3069,7 @@ function abreStatsCompra(c){if(!c)return;const old=$('#cmpOv');if(old)old.remove
   const R=2*Math.PI*42;
   const ov=document.createElement('div');ov.id='cmpOv';ov.className='cmp-ov';
   ov.innerHTML=`<aside class="cmp-dr" role="dialog" aria-modal="true" aria-labelledby="cmpTit">
-    <div class="cmp-h"><div><b id="cmpTit">${esc(c.fornecedor||'Compra')}</b><span>${dataBR(c.data)} · há ${st.dias} dia${st.dias===1?'':'s'} · ${st.pecas} peça${st.pecas===1?'':'s'}</span></div><button class="ic-bt" type="button" data-cmpx aria-label="Fechar">✕</button></div>
+    <div class="cmp-h"><div><b id="cmpTit">${esc(c.fornecedor||'Compra')}</b><span><b class="cr-cod">${codRC(c)}</b> · ${dataBR(c.data)} · há ${st.dias} dia${st.dias===1?'':'s'} · ${st.pecas} peça${st.pecas===1?'':'s'}</span></div><button class="ic-bt" type="button" data-cmpx aria-label="Fechar">✕</button></div>
     <div class="cmp-top${st.tudo?' feita':''}">
       <svg viewBox="0 0 100 100" class="cmp-anel" aria-hidden="true"><circle cx="50" cy="50" r="42" class="fundo"/><circle cx="50" cy="50" r="42" class="arco" style="stroke-dasharray:${R};stroke-dashoffset:${R*(1-st.pct/100)}"/></svg>
       <div class="cmp-anel-t"><b class="num">${st.pct}%</b><span>vendido</span></div>
