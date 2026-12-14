@@ -1310,6 +1310,14 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
 .rg-n{display:grid;font-size:13.5px;min-width:0}.rg-n small{font-weight:500;color:var(--muted);font-size:11.5px}
 .rg-l .inp{padding:6px 8px;text-align:right;width:100%}.rg-in{display:grid;gap:2px}.rg-in small{display:none;font-size:11px;color:var(--muted);font-weight:700}.rg-ex{font-size:12px}
 @media (max-width:640px){.rg-in small{display:block}.rg-cab{display:none}.rg-l{grid-template-columns:1fr 1fr;padding:8px;border-color:var(--line)}.rg-n{grid-column:1/-1}.rg-hoje::before{content:"hoje ";font-size:11px;color:var(--muted)}.rg-ex{grid-column:1/-1}}
+
+/* manutenção da vitrine */
+.manut-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;padding:10px 14px;border-radius:14px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--warn) 22%,var(--surface)) 0 14px,color-mix(in srgb,var(--warn) 14%,var(--surface)) 14px 28px);border:1px solid var(--warn);font-size:13.5px}
+.manut-bar[hidden]{display:none}
+.manut-box{display:grid;gap:10px;margin-top:16px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
+.manut-box.on{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--surface))}
+.manut-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.manut-top>div{display:grid;gap:2px}.manut-top b{font-size:15px}
+.manut-tg{flex:none;white-space:nowrap}.manut-tg[aria-pressed="true"]{border-color:var(--warn)!important;background:color-mix(in srgb,var(--warn) 18%,var(--surface))!important;color:var(--warn)!important}.manut-tg[aria-pressed="true"] .vt-sw{background:var(--warn)!important}
 </style>
 </head>
 <body>
@@ -1372,6 +1380,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
 
   <main>
     <div id="erroGeral" class="alert bad" hidden></div>
+    <div id="manutBar" class="manut-bar" hidden role="status"></div>
     <div id="demoBar" class="alert info" hidden><b>Demonstração.</b> São os dados da sua planilha, mas nada fica salvo: ao fechar o app tudo volta como era. A leitura de foto mostra um exemplo fixo. Para usar de verdade, configure o Supabase e toque em <b>Gestão → Sair</b>.</div>
 
     <!-- CONTROLE -->
@@ -1707,6 +1716,13 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
             <div class="row-f"><div class="field" style="flex:1 1 140px"><label for="cfTit">Nome na vitrine</label><input id="cfTit" class="inp"></div><div class="field" style="flex:2 1 220px"><label for="cfSub">Frase</label><input id="cfSub" class="inp"></div></div>
             <div class="field"><label for="cfAviso">Aviso de encomenda</label><input id="cfAviso" class="inp"></div>
             <div class="row-f"><button class="btn pri" type="button" id="cfSalva">Salvar</button></div>
+          </div>
+          <div class="manut-box" id="manutBox">
+            <div class="manut-top"><div><b>🛠️ Vitrine em manutenção</b><span class="note">Ligada, os clientes veem uma tela de "voltamos já" e não conseguem fazer pedido. Você continua vendo a vitrine normal.</span></div>
+              <button class="vit-tg manut-tg" type="button" id="mtTg" aria-pressed="false"><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">Desligada</span></button></div>
+            <div class="row-f"><div class="field" style="flex:2 1 240px"><label for="mtMsg">Mensagem para o cliente</label><input id="mtMsg" class="inp" placeholder="Estamos atualizando os produtos e preços. Voltamos já!"></div>
+              <div class="field" style="flex:1 1 120px"><label for="mtVolta">Volta às <span class="note">(opcional)</span></label><input id="mtVolta" class="inp" type="time"></div></div>
+            <p class="note" id="mtMsgSql" hidden>Para a vitrine obedecer a chave, rode uma vez o <b>22-manutencao.sql</b> no Supabase.</p>
           </div>
         </div>
       </div>
@@ -3439,11 +3455,21 @@ const hashNome=s=>{let h=5381;for(const ch of String(s))h=((h<<5)+h+ch.charCodeA
 const origemTxt=x=>x.origem==='ESTOQUE'?'Meu estoque':x.fornecedor?x.fornecedor:x.origem==='MANUAL'?'Cadastro manual':'Sem fornecedor';
 const fornecedores=()=>[...new Set(CAT.itens.map(x=>x.fornecedor).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
 const fornNome=s=>String(s||'').trim().replace(/\s+/g,' ').toUpperCase().slice(0,40);
+/* ---------- manutenção da vitrine ---------- */
+function renderManut(){const m=(CAT.cfg&&CAT.cfg.manutencao)||{},on=!!m.on,bar=$('#manutBar'),tg=$('#mtTg');
+  if(bar){bar.hidden=!on;if(on){const d=m.desde?new Date(m.desde):null;bar.innerHTML=`<span>🛠️ <b>A vitrine está em manutenção.</b> Os clientes veem a tela de "voltamos já" e não conseguem fazer pedido${m.volta?` · volta às ${esc(m.volta)}`:''}${d?` · ligada ${quandoTxt(d)}`:''}.</span><button class="btn sm" type="button" id="manutOff">Desligar</button>`;$('#manutOff').onclick=()=>busy($('#manutOff'),()=>salvaManut(false))}}
+  if(tg&&document.activeElement?.closest?.('#manutBox')==null){tg.setAttribute('aria-pressed',on);q1('.vt-l',tg).textContent=on?'Ligada':'Desligada';$('#manutBox').classList.toggle('on',on);$('#mtMsg').value=m.msg||'';$('#mtVolta').value=m.volta||''}}
+async function salvaManut(on){const m={...((CAT.cfg&&CAT.cfg.manutencao)||{}),on,msg:$('#mtMsg').value.trim(),volta:$('#mtVolta').value||'',...(on?{desde:new Date().toISOString()}:{})};
+  CAT.cfg={...CAT.cfg,manutencao:m};must(await sb.from('config').upsert({chave:'catalogo',valor:CAT.cfg}));renderManut();
+  toast(on?'🛠️ Vitrine em manutenção: os clientes veem a tela de "voltamos já"':'✅ Vitrine de volta: os clientes já podem comprar');
+  if(on){try{const r=await sb.rpc('vitrine_status');$('#mtMsgSql').hidden=!r.error}catch(e){$('#mtMsgSql').hidden=false}}}
+$('#mtTg').onclick=()=>busy($('#mtTg'),()=>salvaManut(!((CAT.cfg.manutencao||{}).on)));
+{let t;const sv=()=>{clearTimeout(t);t=setTimeout(()=>{if((CAT.cfg.manutencao||{}).on)salvaManut(true).catch(()=>{})},900)};$('#mtMsg').addEventListener('input',sv);$('#mtVolta').addEventListener('change',sv)}
 async function carregarCatalogo(){
   try{const [it,cf]=await Promise.all([todas(()=>sb.from('catalogo_itens').select('*').order('categoria').order('nome').order('id')),sb.from('config').select('*').eq('chave','catalogo')]);
     if(it.error)throw it.error;CAT.itens=it.data.map(x=>({...x,custo:+x.custo,preco:+x.preco}));CAT.cfg={...CAT_PADRAO,...((cf.data&&cf.data[0]&&cf.data[0].valor)||{})};CAT.ok=true;$('#catErro').hidden=true}
   catch(e){CAT.ok=false;const m=msgErro(e);$('#catErro').textContent=/não foi criado|does not exist|Could not find/i.test(m+String(e&&e.message))?'O catálogo ainda não foi criado no banco. Rode o arquivo 02_catalogo.sql no SQL Editor do Supabase e toque em atualizar (↻).':m;$('#catErro').hidden=false}
-  renderCatalogo();if(ENC.ok)renderEncomendas();try{if(!EST.ed&&!document.querySelector('.es-form'))renderEstoque()}catch(e){}}
+  renderCatalogo();try{renderManut()}catch(e){}if(ENC.ok)renderEncomendas();try{if(!EST.ed&&!document.querySelector('.es-form'))renderEstoque()}catch(e){}}
 let ABA_CAT=lsGet('-abacat')||'produtos';
 function abaCat(a){ABA_CAT=a;lsSet('-abacat',a);$$('#catAbas [data-aba]').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===a));
   $$('#v-catalogo [data-p]').forEach(el=>{const vis=el.dataset.p.split(' ').includes(a);el.hidden=!vis;if(vis&&el.classList.contains('panel')){el.classList.remove('entra-aba');void el.offsetWidth;el.classList.add('entra-aba')}});

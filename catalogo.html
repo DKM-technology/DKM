@@ -1128,6 +1128,25 @@ html.menos-mov .ns-i.novo{animation:none}
 @media (max-width:430px){.linha1:has(#btPedidos:not([hidden])) .opi-tx{display:none}.linha1:has(#btPedidos:not([hidden])) .carrinho.opi-bt{width:40px;padding:0;justify-content:center}
   .linha1:has(#btPedidos:not([hidden])){gap:8px 5px}.linha1:has(#btPedidos:not([hidden])) .status{max-width:none;padding:3px 7px}}
 @media (max-width:359px){.linha1:has(#btPedidos:not([hidden])) #btTema{display:none}.linha1:has(#btPedidos:not([hidden])){gap:8px 4px}}
+
+/* manutenção */
+.mnt{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--accent) 35%,#0b0b14) 0%,#0b0b14 60%);color:#fff;text-align:center;overflow:auto}
+.mnt[hidden]{display:none}html.em-manut,html.em-manut body{overflow:hidden}
+.mnt-c{max-width:440px;display:grid;gap:12px;justify-items:center;animation:mntIn .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes mntIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mnt-ic{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:46px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(109,94,252,.35)}
+.mnt-ic span{display:inline-block;animation:mntGira 2.4s ease-in-out infinite;transform-origin:60% 60%}
+@keyframes mntGira{0%,100%{transform:rotate(0)}20%{transform:rotate(-18deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(0)}}
+.mnt-marca{margin:6px 0 0;font-weight:800;letter-spacing:.3em;font-size:12px;opacity:.7}
+.mnt h1{margin:0;font-size:clamp(24px,6vw,32px);line-height:1.15}
+.mnt-msg{margin:0;font-size:16px;line-height:1.5;opacity:.85}
+.mnt-volta{margin:0;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700;font-size:14px}
+.mnt-zap{margin-top:6px;display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;background:#25d366;color:#06290f;font-weight:800;text-decoration:none;min-height:48px}
+.mnt-zap:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mnt-nota{margin:0;font-size:12.5px;opacity:.6}
+.mnt-dono{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9998;max-width:calc(100% - 24px);padding:8px 14px;border-radius:12px;background:#f2b45a;color:#2a1a00;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.mnt-dono[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.mnt-c,.mnt-ic span{animation:none}}
 </style>
 </head>
 <body>
@@ -1496,7 +1515,7 @@ $('#opEnvia').onclick=async()=>{if(!OP.nota){$('#opMsg').textContent='Escolha um
     if(r.status===404)semBanco=true;else{const j=await r.json();ok=!!(j&&j.ok);if(!ok)$('#opMsg').textContent=(j&&j.msg)||'Não deu para enviar agora. Tente de novo.'}}catch(e){$('#opMsg').textContent='Sem internet. Tente de novo.'}
   if(semBanco){const num=String(CFG.whatsapp||'5562991153874').replace(/\D/g,'');const nomeN=['','Péssimo','Ruim','Ok','Bom','Amei'][OP.nota];
     const t=`💬 *Minha opinião sobre a DKM*\nNota: ${['','😡','😕','😐','🙂','😍'][OP.nota]} ${nomeN}${d.p_temas.length?'\n'+d.p_temas.join(' · '):''}${d.p_texto?'\n\n'+d.p_texto:''}${d.p_produto?'\n\n🔎 Faltou: '+d.p_produto:''}${OP.pedido?'\n(pedido nº '+OP.pedido+')':''}`;
-    window.open(`https://wa.me/${num}?text=${encodeURIComponent(t)}`,'_blank');ok=true}
+    window.open(`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(t)}`,'_blank');ok=true}
   bt.disabled=false;bt.textContent='Enviar minha opinião 💜';if(!ok)return;
   try{localStorage.setItem('dkm-opiniao-em',String(Date.now()))}catch(e){}
   const nm=d.p_nome.split(' ')[0];$('#opFimT').textContent=nm?`Valeu demais, ${nm}!`:'Valeu demais!';
@@ -1699,7 +1718,7 @@ function renderVarLista(){const F=FAM[VAR.k],t=normMod(VAR.txt);
     if(!aberto&&F.gen.length){nb.innerHTML=`<button type="button" class="pv-abre" data-genab>Não achou o seu aparelho? <b>Ver opções sob encomenda ›</b></button>`;return}
     nb.innerHTML=`${semNada?`<p>Não temos o <b>${esc(VAR.txt.trim())}</b> pronto aqui.</p>`:`<p class="pv-dica">Não achou o seu aparelho?</p>`}
       ${F.gen.length?`<span class="pv-l2">${semNada?'Fazemos sob encomenda para ele:':'Fazemos sob encomenda:'}</span><div class="pv-gen">${F.gen.map(x=>`<button type="button" data-vg="${x.id}" aria-pressed="${VAR.gen&&String(VAR.sel)===String(x.id)}"><b>${esc(bonito(x.nome.replace(/\s+ff[a-z0-9]+$/i,'')))}</b><span>${brl(x.preco)}</span></button>`).join('')}</div>${semNada?'':'<small>Escreva o seu aparelho acima para ele ir junto no pedido.</small>'}`
-        :`${semNada?`<button type="button" class="pv-enc" data-venc aria-pressed="${!!VAR.enc}"><i>🛒</i><span><b>Pedir para o meu ${esc(VAR.txt.trim().toUpperCase())}</b><small>Sob encomenda · ${brl(repEnc(F).preco)} · a DKM busca e confirma com você</small></span><em>${VAR.enc?'✓':'›'}</em></button>`:''}<a class="pv-zap" target="_blank" rel="noopener" href="https://wa.me/${num}?text=${encodeURIComponent(`Olá! Vocês têm ${F.nome} para ${VAR.txt.trim()||'o meu aparelho'}?`)}">💬 ${semNada?'Prefiro perguntar antes no WhatsApp':'Perguntar se temos para o seu'}</a>`}`}else{nb.hidden=true;nb.innerHTML=''}}
+        :`${semNada?`<button type="button" class="pv-enc" data-venc aria-pressed="${!!VAR.enc}"><i>🛒</i><span><b>Pedir para o meu ${esc(VAR.txt.trim().toUpperCase())}</b><small>Sob encomenda · ${brl(repEnc(F).preco)} · a DKM busca e confirma com você</small></span><em>${VAR.enc?'✓':'›'}</em></button>`:''}<a class="pv-zap" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(`Olá! Vocês têm ${F.nome} para ${VAR.txt.trim()||'o meu aparelho'}?`)}">💬 ${semNada?'Prefiro perguntar antes no WhatsApp':'Perguntar se temos para o seu'}</a>`}`}else{nb.hidden=true;nb.innerHTML=''}}
 /* item que representa o grupo num pedido sob encomenda: o preço mais comum do grupo, de preferência de fornecedor */
 function repEnc(F){const L=F.itens||[];if(!L.length)return null;const c={};L.forEach(x=>c[x.preco]=(c[x.preco]||0)+1);
   const pr=+Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0][0];const M=L.filter(x=>x.preco===pr);return M.find(x=>!x.pronta)||M[0]}
@@ -1842,7 +1861,7 @@ $('#topoBt').onclick=()=>scrollTo({top:0,behavior:reduz()?'auto':'smooth'});
 async function carregaMais(){try{const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/vitrine_mais_pedidos`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});
   if(!r.ok)return;const l=await r.json();MAIS={};(l||[]).forEach(o=>MAIS[o.id]=+o.q);if(Object.keys(MAIS).length){renderPrateleiras();filtra()}}catch(e){}}
 function montaTudo(){montaFamilias();montaCats();montaBanner();renderPrateleiras();filtra();renderSacola();
-  const num=String(CFG.whatsapp||'5562991153874').replace(/\D/g,'');$('#zapFlutua').href=`https://wa.me/${num}?text=${encodeURIComponent('Olá! Vim pelo catálogo da DKM e quero tirar uma dúvida.')}`}
+  const num=String(CFG.whatsapp||'5562991153874').replace(/\D/g,'');$('#zapFlutua').href=`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent('Olá! Vim pelo catálogo da DKM e quero tirar uma dúvida.')}`}
 
 function itensSacola(){return Object.entries(SAC).map(([k,q])=>({k,x:ITENS.find(i=>String(i.id)===idK(k)),q})).filter(o=>o.x)}
 function renderSacola(){
@@ -1860,7 +1879,7 @@ function renderSacola(){
   const fone=$('#fone').value.trim(),end=$('#combinar').checked?'':$('#endereco').value.trim(),pg=PAGA+(PAGA==='Dinheiro'&&$('#troco').value.trim()?` (troco para R$ ${$('#troco').value.trim()})`:'');
   const msg=`Olá! Quero fazer este pedido (nº ${cod}) no catálogo ${CFG.titulo||'DKM'}:\n\n${linhas.join('\n')}\n\n${desc?`Produtos: ${brl(tot)}\nCupom ${CUP.r.codigo}: − ${brl(desc)}\n*Total com desconto: ${brl(fim)}*`:`*Total: ${brl(tot)}*`}${its.some(o=>!prontaS(o.x,o.k))?'\n(* sob encomenda)':''}${nome?`\n\nNome: ${nome}`:''}${fone?`\nWhatsApp: ${fone}`:''}\nEntrega: ${end||'combinar pelo WhatsApp'}${pg?`\nPagamento: ${pg}`:''}${obs?`\nObs.: ${obs}`:''}\n\nAcompanhe o pedido: ${LINK_LOJA}#pedido-${cod}`;
   const num=String(CFG.whatsapp||'5562991153874').replace(/\D/g,'');
-  $('#zap').href=`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  $('#zap').href=`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(msg)}`;
   $('#scResumo').textContent=`${n} ite${n===1?'m':'ns'} · ${brl(fim)}`;
   $('#resumo').innerHTML=n?`<div><span>${n} ite${n===1?'m':'ns'}</span><b class="num">${brl(tot)}</b></div>${desc?`<div class="d"><span>Cupom ${esc(CUP.r.codigo)}</span><b class="num">− ${brl(desc)}</b></div>`:''}<div><span>Entrega</span><b>a combinar</b></div><div class="t"><span>Total</span><b class="num">${brl(fim)}</b></div>`:'';
   if(!n&&PASSO!==4)fechaSacola();
@@ -1950,7 +1969,7 @@ $('#acLista').addEventListener('click',async e=>{const b=e.target.closest('butto
   if(b.dataset.acsim){b.disabled=true;b.textContent='Cancelando…';let fone='';try{fone=localStorage.getItem('dkm-fone')||''}catch(x){}
     let r;try{const x=await fetch(`${SUPABASE_URL}/rest/v1/rpc/cancelar_pedido`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_codigo:cod,p_telefone:fone})});r=x.ok?await x.json():{ok:false,msg:'Para cancelar, fale com a gente no WhatsApp.'}}catch(x){r={ok:false,msg:'Sem internet agora. Tente de novo.'}}
     if(r.ok){msg.innerHTML='✅ Pedido cancelado.';setTimeout(()=>renderAcomp(false),900)}else{msg.innerHTML=`<span class="nao">🚫 ${esc(r.msg||'Não foi possível cancelar.').replace(/fale com a gente no WhatsApp/i,'</span>'+linkZap(cod,'fale com a gente no WhatsApp')+'<span class="nao">')}</span> ${/WhatsApp/i.test(r.msg||'')?'':linkZap(cod,'Falar no WhatsApp')}`}}});
-const zapPedido=(cod,t)=>`https://wa.me/${String(CFG.whatsapp||'5562991153874').replace(/\D/g,'')}?text=${encodeURIComponent(t||`Olá! Quero falar sobre o meu pedido nº ${cod}.`)}`;
+const zapPedido=(cod,t)=>`https://api.whatsapp.com/send?phone=${String(CFG.whatsapp||'5562991153874').replace(/\D/g,'')}&text=${encodeURIComponent(t||`Olá! Quero falar sobre o meu pedido nº ${cod}.`)}`;
 const linkZap=(cod,txt)=>`<a class="ac-zap" href="${zapPedido(cod)}" target="_blank" rel="noopener">${txt||'fale com a gente no WhatsApp'}</a>`;
 function abrePedidoDoLink(){const m=/^#pedido-([A-Za-z0-9]{4,8})$/.exec(location.hash);if(m)abreAcomp(m[1].toUpperCase())}
 addEventListener('hashchange',abrePedidoDoLink);
@@ -1974,7 +1993,7 @@ function montaProd(){const x=PROD,u=imgDe(x),mais=MAIS[x.id]||0,ja=SAC[kProd()]|
   montaCupomProd();
   $('#pQ').textContent=PQ;$('#pAdd').innerHTML=ja?'Atualizar sacola':'Adicionar à sacola';$('#pAdd').classList.remove('feito');
   const num=String(CFG.whatsapp||'5562991153874').replace(/\D/g,'');
-  $('#pZap').href=`https://wa.me/${num}?text=${encodeURIComponent(`Olá! Tenho uma dúvida sobre este produto do catálogo DKM: ${x.nome} (${brl(x.preco)})`)}`;
+  $('#pZap').href=`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(`Olá! Tenho uma dúvida sobre este produto do catálogo DKM: ${x.nome} (${brl(x.preco)})`)}`;
   const g=grupoDe(x);const rel=ITENS.filter(y=>y.id!==x.id&&y.categoria===x.categoria);const rel2=g>=0?ITENS.filter(y=>y.id!==x.id&&y.categoria!==x.categoria&&grupoDe(y)===g):[];
   const R=agrupa(ordena([...rel,...rel2]).filter(y=>!VAR||FAM_DE[y.id]!==VAR.k)).slice(0,12);$('#pRelBox').hidden=!R.length;$('#pRel').innerHTML=R.map(cartao).join('');
   renderVar();renderNaSac()}
@@ -2181,13 +2200,33 @@ async function modoDono(){
     const {data:{session}}=await sb.auth.getSession();if(!session)return;
     for(let de=0;;de+=1000){const {data,error}=await sb.from('catalogo_itens').select('id,custo,fornecedor,origem').range(de,de+999);if(error)return;
       data.forEach(x=>CUSTO[x.id]={custo:+x.custo,forn:x.origem==='ESTOQUE'?'Meu estoque':x.fornecedor||''});if(data.length<1000)break}
-    DONO=true;mostraDono();{const dn=$('#cnDono');if(dn)dn.hidden=false}if(ITENS.length){render();renderPrateleiras()}
+    DONO=true;mostraDono();{const dn=$('#cnDono');if(dn)dn.hidden=false}try{checaManut()}catch(e){}if(ITENS.length){render();renderPrateleiras()}
   }catch(e){}
 }
 botaoPedidos();vaiPasso(1);PASSO_MAX=1;
 montaLetreiro();statusLoja();setInterval(statusLoja,60000);ligaBanner();ligaFiltro();ligaProd();ligaBordas();
 renderCupom();if(CUP.cod)validaCupom(true);setTimeout(boasVindasParc,900);
 carregar().then(modoDono);
+
+/* ===== manutenção: a chave fica no Painel (Catálogo → Configuração) ===== */
+const temTok=()=>{try{return !!localStorage.getItem('sb-'+new URL(SUPABASE_URL).hostname.split('.')[0]+'-auth-token')}catch(e){return false}};
+let MANUT=null;
+async function checaManut(){let m=null;try{const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/vitrine_status`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});if(!r.ok)return;m=await r.json()}catch(e){return}
+  MANUT=m&&m.on?m:null;const on=!!MANUT,dono=DONO||temTok();
+  $('#mnt').hidden=!on||dono;$('#mntDono').hidden=!on||!dono;document.documentElement.classList.toggle('em-manut',on&&!dono);
+  if(on){$('#mntMsg').textContent=MANUT.msg||'Estamos atualizando os produtos e preços. Voltamos já!';const v=$('#mntVolta');v.hidden=!MANUT.volta;if(MANUT.volta)v.textContent=`Previsão de volta: ${MANUT.volta}`;
+    const num=String(CFG.whatsapp||'5562991153874').replace(/\D/g,'');$('#mntZap').href=`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent('Olá! Vi que a vitrine da DKM está em manutenção. Quero fazer um pedido:')}`}}
+checaManut();setInterval(()=>{if(document.visibilityState==='visible')checaManut()},20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checaManut()});
 </script>
+<div class="mnt" id="mnt" hidden role="dialog" aria-modal="true" aria-labelledby="mntTit"><div class="mnt-c">
+  <div class="mnt-ic" aria-hidden="true"><span>🛠️</span></div>
+  <p class="mnt-marca">DKM</p>
+  <h1 id="mntTit">Estamos arrumando a vitrine</h1>
+  <p class="mnt-msg" id="mntMsg">Estamos atualizando os produtos e preços. Voltamos já!</p>
+  <p class="mnt-volta" id="mntVolta" hidden></p>
+  <a class="mnt-zap" id="mntZap" href="#" target="_blank" rel="noopener">💬 Falar com a gente no WhatsApp</a>
+  <p class="mnt-nota">Esta página volta sozinha quando terminarmos.</p></div></div>
+<div class="mnt-dono" id="mntDono" hidden role="status"><span>🛠️ <b>Vitrine em manutenção.</b> Os clientes estão vendo a tela de "voltamos já". Só você vê a vitrine normal.</span></div>
 </body>
 </html>
