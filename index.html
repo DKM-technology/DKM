@@ -1264,6 +1264,11 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
 #chart .hit:focus-visible{fill:color-mix(in srgb,var(--accent) 12%,transparent)}
 .ven-mes{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--ink);font-weight:700;cursor:pointer;border-radius:999px;padding:6px 12px}
 .ven-mes span{margin-left:4px;opacity:.7}
+
+.ve-desc{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.ve-desc label{font-weight:700;font-size:13.5px}.ve-desc .inp{width:110px;text-align:right}.ve-desc .note{flex-basis:100%;text-align:right;margin:0;font-size:11.5px}
+.ve-tot.com-desc #veEra{color:var(--muted);font-size:13.5px;margin-right:6px}.ve-tot s{opacity:.8}
+.vr-it s{font-size:12px;color:var(--muted);opacity:.85}
+.vr-era{flex-basis:100%;text-align:right;font-size:12px;color:var(--muted)}.vr-era em{font-style:normal;font-weight:800;color:var(--good)}
 </style>
 </head>
 <body>
@@ -1374,6 +1379,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
             <div class="row" style="align-items:baseline"><span>Total</span><span class="big num" id="tTot"></span></div>
             <div class="row" style="align-items:center;flex-wrap:wrap"><span>Pagamento</span>
               <div class="seg" role="group" aria-label="Pagamento"><button type="button" data-pg="PAGO" aria-pressed="true">Pago agora</button><button type="button" data-pg="A RECEBER" aria-pressed="false">Fica a receber</button></div></div>
+            <div class="row ped-forma" id="pedForma" style="align-items:center;flex-wrap:wrap"><span>Forma</span><div class="seg" role="group" aria-label="Forma de pagamento"><button type="button" data-pfm="Pix" aria-pressed="true">⚡ Pix</button><button type="button" data-pfm="Dinheiro" aria-pressed="false">💵 Dinheiro</button><button type="button" data-pfm="Cartão de crédito" aria-pressed="false">💳 Crédito</button><button type="button" data-pfm="Cartão de débito" aria-pressed="false">💳 Débito</button></div></div>
             <button class="btn pri big" id="fechar" type="button" style="margin-top:6px">Fechar pedido</button>
             <p class="note" id="fecharMsg"></p>
           </div>
@@ -2010,7 +2016,9 @@ function renderPedidoStatic(){
   $('#clientes').innerHTML=[...new Set(S.ven.map(v=>cap(v.who)))].sort().map(n=>`<option value="${esc(n)}">`).join('');
 }
 $('#q').oninput=renderBusca;$('#desc').oninput=renderCart;
-$$('[data-pg]').forEach(b=>b.onclick=()=>{pag=b.dataset.pg;$$('[data-pg]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+let pedForma='Pix';
+$$('[data-pg]').forEach(b=>b.onclick=()=>{pag=b.dataset.pg;$$('[data-pg]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pedForma').hidden=pag!=='PAGO'});
+$$('[data-pfm]').forEach(b=>b.onclick=()=>{pedForma=b.dataset.pfm;$$('[data-pfm]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 $$('[data-pt]').forEach(b=>b.onclick=()=>{$$('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#pt-venda').hidden=b.dataset.pt!=='venda';$('#pt-compra').hidden=b.dataset.pt!=='compra'});
 $('#avAdd').onclick=()=>{const p=$('#avProd').value.trim();const v=dec($('#avVal').value);if(!p){toast('Escreva o nome do produto avulso');return}cart.push({id:null,p:p.toUpperCase(),m:'',cat:categoria(p),q:1,v,cheio:v,manual:true});$('#avProd').value='';$('#avVal').value='';renderCart()};
 $('#fechar').onclick=()=>{const cli=$('#cli').value.trim();if(!cli){$('#fecharMsg').textContent='Falta o nome do cliente.';$('#cli').focus();return}
@@ -2019,10 +2027,11 @@ $('#fechar').onclick=()=>{const cli=$('#cli').value.trim();if(!cli){$('#fecharMs
     const itens=cart.map(c=>({produto_id:c.id,produto:c.p,modelo:c.m,categoria:c.cat,qtd:c.q,valor:r2(c.q*c.v*f),preco_cheio:r2(c.q*(c.cheio??c.v))}));
     if(itens.length){const dif=r2(t.tot-itens.reduce((a,x)=>a+x.valor,0));itens[itens.length-1].valor=r2(itens[itens.length-1].valor+dif)}
     const pc=cupomAtivo?cupomAtivo.codigo:null,jaConta=!!(pc&&CUP_ENC&&String(pc).toUpperCase()===CUP_ENC);
-    must(await fecharRPC({p_cliente:cli,p_status:pag,p_itens:itens,p_cupom:pc,p_sem_contar:jaConta},{p_cliente:cli,p_status:pag,p_itens:itens,p_cupom:pc}));CUP_ENC=null;
+    const pedId=must(await fecharRPC({p_cliente:cli,p_status:pag,p_itens:itens,p_cupom:pc,p_sem_contar:jaConta},{p_cliente:cli,p_status:pag,p_itens:itens,p_cupom:pc}));CUP_ENC=null;
+    if(pag==='PAGO'&&pedId&&S.finOk){try{await sb.from('vendas').update({forma:pedForma,recebido_em:hoje()}).eq('pedido',pedId)}catch(e){}}
     const lin=cart.map(c=>`${c.q}x ${cap(c.p)}${nz(c.m)?' '+c.m:''}  ${brlR(c.q*(c.cheio??c.v))}`).join('\n');
     const desc=[t.nivel>0.004?`Desconto ${n!=='VAREJO'?'cliente '+NOME_NIVEL[n]:''}: -${brlR(t.nivel)}`:'',t.d?`Desconto ${t.d}%: -${brlR(t.sub-t.sub*(1-t.d/100))}`:'',t.cup?`Cupom ${cupomAtivo.codigo}: -${brlR(t.cup)}`:''].filter(Boolean).join('\n');
-    $('#recibo').textContent=`*DKM · Pedido de ${cap(cli)}*\n${new Date().toLocaleDateString('pt-BR')}\n\n${lin}\n${desc?'\n'+desc:''}\n*Total: ${brlR(t.tot)}*${t.eco>0.004?`\nVocê economizou ${brlR(t.eco)} 🎉`:''}\n${pag==='PAGO'?'Pago ✔':'Fica a receber'}`;
+    $('#recibo').textContent=`*DKM · Pedido de ${cap(cli)}*\n${new Date().toLocaleDateString('pt-BR')}\n\n${lin}\n${desc?'\n'+desc:''}\n${t.eco>0.004?`Era ~${brlR(t.tot+t.eco)}~ e ficou *${brlR(t.tot)}* 🎉\n`:''}*Total: ${brlR(t.tot)}*${t.eco>0.004?`\nVocê economizou ${brlR(t.eco)}`:''}\n${pag==='PAGO'?'Pago ✔ ('+pedForma+')':'Fica a receber'}`;
     ULT_PED={cli:chave(cli),pag};$('#cobRecibo').hidden=pag==='PAGO';$('#ultimoBox').hidden=false;cart=[];cupomAtivo=null;$('#cupom').value='';$('#cupomInfo').innerHTML='';$('#cli').value='';$('#desc').value='0';renderCliInfo();toast('Pedido fechado e estoque baixado');await carregar()})};
 $('#copiaRecibo').onclick=()=>copy($('#recibo').textContent);
 let ULT_PED=null;
@@ -2033,9 +2042,14 @@ $('#cobRecibo').onclick=()=>{if(ULT_PED)abreCobranca(ULT_PED.cli)};
 const foneZap=f=>{f=String(f||'').replace(/\D/g,'');return f.length>=10?(f.length<=11?'55'+f:f):''};
 function cobUlt(p){const u=S.cobCfg&&S.cobCfg.ult&&S.cobCfg.ult[chave(p)];if(!u)return'';const d=Math.floor((Date.now()-new Date(u))/864e5);return ` <small class="cob-ult" title="Última cobrança">💬 cobrado ${d<=0?'hoje':d===1?'ontem':'há '+d+' dias'}</small>`}
 function devendo(k){return S.ven.filter(v=>v.st!=='PAGO'&&chave(v.who)===k).sort((a,b)=>String(a.d||a.em||'').localeCompare(String(b.d||b.em||'')))}
+const precoZap=v=>v.ch!=null&&v.ch>v.val+0.004?`~${brlR(v.ch)}~ ➜ *${brlR(v.val)}*`:brlR(v.val);
+const totZap=it=>{const sc=it.reduce((a,v)=>a+((v.ch!=null&&v.ch>0)?v.ch:v.val),0),sv=it.reduce((a,v)=>a+v.val,0);return sc>sv+0.004?`Era ~${brlR(sc)}~ e ficou *${brlR(sv)}* (desconto de ${brlR(sc-sv)}) 🎉`:''};
+function reciboVenda(g){const d=g.dia?dataBR(g.dia):new Date().toLocaleDateString('pt-BR');const lin=g.it.map(v=>`• ${(+v.q||1)>1?v.q+'x ':''}${cap(v.p)}${nz(v.m)?' '+nz(v.m):''}: ${precoZap(v)}`).join('\n');
+  const tz=totZap(g.it),pago=g.deve<=0.004;
+  return `*DKM · Compra de ${cap(g.who).split(' ')[0]}*\n${d}\n\n${lin}\n\n${tz?tz+'\n':''}*Total: ${brlR(g.tot)}*\n${pago?'Pago ✔'+(g.forma?' ('+g.forma+')':''):g.deve<g.tot-0.004?'Falta pagar '+brlR(g.deve):'Fica a receber'}\n\nObrigado pela preferência! 💜`}
 function msgCobranca(k,tom,pix){const it=devendo(k),tot=it.reduce((a,v)=>a+v.val,0),nome=cap(k).split(' ')[0];
   const dias=Math.max(0,...it.map(v=>{const d=vDate(v);return d?Math.floor((Date.now()-d)/864e5):0}));
-  const lista=it.map(v=>{const d=vDate(v);return `• ${v.q>1?v.q+'x ':''}${cap(v.p)}${nz(v.m)?' '+nz(v.m):''}${d?' ('+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+')':''}: ${brlR(v.val)}`}).join('\n');
+  const lista=it.map(v=>{const d=vDate(v);return `• ${v.q>1?v.q+'x ':''}${cap(v.p)}${nz(v.m)?' '+nz(v.m):''}${d?' ('+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+')':''}: ${precoZap(v)}`}).join('\n')+(totZap(it)?'\n\n'+totZap(it):'');
   const px=pix?`\n\nChave Pix: *${pix}*`:'';
   const ate=new Date(Date.now()+3*864e5).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
   if(tom==='direto')return `Oi ${nome}! Tudo certo? Ficou em aberto *${brlR(tot)}* aqui na DKM:\n${lista}\n\nConsegue acertar até ${ate}?${px}\n\nQualquer coisa me chama aqui. 👍`;
@@ -2425,6 +2439,7 @@ function renderVendas(){const box=$('#venLista');if(!box)return;const dl=$('#ven
   if($('#venMais'))$('#venMais').onclick=()=>{VEN.lim+=30;renderVendas()};
   const abreEd=k=>{VEN.ed=k;VEN.novo=[];renderVendas();const e=$('.vn-ed');if(e){e.scrollIntoView({block:'nearest',behavior:'smooth'});const f=e.querySelector('[data-vi] input, input');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus({preventScroll:true}),250)}};
   $$('[data-ved]',box).forEach(b=>b.onclick=ev=>{ev.stopPropagation();abreEd(b.dataset.ved)});
+  $$('[data-vzap]',box).forEach(b=>b.onclick=ev=>{ev.stopPropagation();const g=gruposVenda().find(x=>x.k===b.dataset.vzap);if(g)abreZap(chave(g.who),reciboVenda(g),'Mandar a venda')});
   $$('[data-vcard]',box).forEach(c=>{c.onclick=ev=>{if(ev.target.closest('button,a,input,select,textarea,.vn-conf'))return;if(String(getSelection()||'').trim())return;abreEd(c.dataset.vcard)};
     c.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target===c){ev.preventDefault();abreEd(c.dataset.vcard)}}});
   $$('[data-vapaga]',box).forEach(b=>b.onclick=()=>{const g=gruposVenda().find(x=>x.k===b.dataset.vapaga);if(!g)return;const temEst=g.it.some(v=>v.pid);
@@ -2439,27 +2454,34 @@ function cartaoVenda(g,i){const pago=g.deve<=0.004,parc=!pago&&g.deve<g.tot-0.00
   return `<article class="vn vr${pago?'':' deve'}" style="--i:${Math.min(i,15)}" data-vcard="${esc(g.k)}" tabindex="0" title="Toque para editar">
     <span class="av">${esc(iniciais(g.who))}</span>
     <div class="vr-main"><div class="vr-l1"><b class="vr-cli">${esc(cap(g.who))}</b>${hr?`<span class="vr-hr">${hr}</span>`:''}${fm}</div>
-      <div class="vr-its">${g.it.map(v=>`<span class="vr-it${v.st==='PAGO'?'':' dv'}">${(+v.q||1)>1?`<b class="vr-q">${v.q}×</b>`:''}${nz(v.m)?`<span class="mdl sm">${esc(v.m)}</span>`:''}<span class="vr-p">${esc(cap(v.p))}</span><i class="num">${brl(v.val)}</i></span>`).join('')}</div></div>
-    <div class="vr-v"><b class="num">${brl(g.tot)}</b>${pago?'<span class="pill p-good">✓ pago</span>':`<span class="pill p-warn">⏳ ${parc?'falta '+brl(g.deve):'a receber'}</span>`}
-      <div class="vr-acts"><button class="ic-bt" type="button" data-ved="${esc(g.k)}" title="Editar" aria-label="Editar venda de ${esc(cap(g.who))}">✏️</button><button class="ic-bt" type="button" data-vapaga="${esc(g.k)}" title="Apagar esta venda" aria-label="Apagar venda de ${esc(cap(g.who))}">🗑️</button></div></div>
+      <div class="vr-its">${g.it.map(v=>`<span class="vr-it${v.st==='PAGO'?'':' dv'}">${(+v.q||1)>1?`<b class="vr-q">${v.q}×</b>`:''}${nz(v.m)?`<span class="mdl sm">${esc(v.m)}</span>`:''}<span class="vr-p">${esc(cap(v.p))}</span>${v.ch!=null&&v.ch>v.val+0.004?`<s class="num">${brl(v.ch)}</s>`:''}<i class="num">${brl(v.val)}</i></span>`).join('')}</div></div>
+    <div class="vr-v">${(()=>{const sc=g.it.reduce((a,v)=>a+((v.ch!=null&&v.ch>0)?v.ch:v.val),0);return sc>g.tot+0.004?`<span class="vr-era"><s class="num">${brl(sc)}</s> <em>−${Math.round((1-g.tot/sc)*100)}%</em></span>`:''})()}<b class="num">${brl(g.tot)}</b>${pago?'<span class="pill p-good">✓ pago</span>':`<span class="pill p-warn">⏳ ${parc?'falta '+brl(g.deve):'a receber'}</span>`}
+      <div class="vr-acts"><button class="ic-bt" type="button" data-vzap="${esc(g.k)}" title="Mandar esta venda no WhatsApp" aria-label="Mandar venda de ${esc(cap(g.who))} no WhatsApp">💬</button><button class="ic-bt" type="button" data-ved="${esc(g.k)}" title="Editar" aria-label="Editar venda de ${esc(cap(g.who))}">✏️</button><button class="ic-bt" type="button" data-vapaga="${esc(g.k)}" title="Apagar esta venda" aria-label="Apagar venda de ${esc(cap(g.who))}">🗑️</button></div></div>
     <div class="vn-conf"></div></article>`}
-function editorVenda(g){const linha=(v,n)=>`<div class="ve-l" data-vid="${v?v.id:''}" data-novo="${n??''}"><input class="inp" data-f="p" list="venProds" value="${v?esc(cap(v.p)+(nz(v.m)?' '+v.m:'')):''}" placeholder="Produto e modelo" aria-label="Produto"><input class="inp num" data-f="q" inputmode="numeric" value="${v?v.q:1}" aria-label="Quantidade"><input class="inp num" data-f="u" inputmode="decimal" value="${v?String(r2(v.val/(v.q||1))).replace('.',','):''}" placeholder="0,00" aria-label="Valor de cada"><b class="num ve-t">${brl(v?v.val:0)}</b><span class="ve-pg">${v?`<button type="button" class="ve-st ${v.st==='PAGO'?'ok':''}" data-f="st" data-st="${v.st}" title="Toque para trocar">${v.st==='PAGO'?'pago':'a receber'}</button>`:''}</span><button class="ic-bt" type="button" data-vtira title="Tirar este item">✕</button></div>`;
+function editorVenda(g){const linha=(v,n)=>`<div class="ve-l" data-vid="${v?v.id:''}" data-novo="${n??''}"><input class="inp" data-f="p" list="venProds" value="${v?esc(cap(v.p)+(nz(v.m)?' '+v.m:'')):''}" placeholder="Produto e modelo" aria-label="Produto"><input class="inp num" data-f="q" inputmode="numeric" value="${v?v.q:1}" aria-label="Quantidade"><input class="inp num" data-f="u" inputmode="decimal" value="${v?String(r2(((v.ch!=null&&v.ch>0)?v.ch:v.val)/(v.q||1))).replace('.',','):''}" placeholder="0,00" aria-label="Valor de cada, sem desconto"><b class="num ve-t">${brl(v?v.val:0)}</b><span class="ve-pg">${v?`<button type="button" class="ve-st ${v.st==='PAGO'?'ok':''}" data-f="st" data-st="${v.st}" title="Toque para trocar">${v.st==='PAGO'?'pago':'a receber'}</button>`:''}</span><button class="ic-bt" type="button" data-vtira title="Tirar este item">✕</button></div>`;
   const todos=g.it.every(v=>v.st==='PAGO')?'PAGO':g.it.every(v=>v.st!=='PAGO')?'A RECEBER':'MISTO';
   return `<article class="vn vn-ed" data-k="${esc(g.k)}"><div class="ve-h"><b>✏️ Editar venda</b><button class="ic-bt" type="button" data-vx aria-label="Fechar">✕</button></div>
     <div class="ve-g"><div class="field"><label>Cliente</label><input class="inp" id="veCli" list="clientes" value="${esc(cap(g.who))}"></div>
       <div class="field"><label>Data</label><input class="inp" id="veData" type="date" value="${esc(g.dia||hoje())}"></div>
       <div class="field"><label>Pagamento</label><div class="seg" role="group" id="veSt"><button type="button" data-vs="PAGO" aria-pressed="${todos==='PAGO'}">✅ Pago</button><button type="button" data-vs="A RECEBER" aria-pressed="${todos==='A RECEBER'}">⏳ A receber</button></div></div>
-      <div class="field"><label>Forma</label><select class="inp" id="veForma"><option value="">—</option>${FORMAS.map(f=>`<option${f===g.forma?' selected':''}>${f}</option>`).join('')}</select></div></div>
+      <div class="field"><label>Forma</label><select class="inp" id="veForma"><option value="">—</option>${FORMAS.map(f=>`<option${f===(g.forma||'Pix')?' selected':''}>${f}</option>`).join('')}</select></div></div>
     <div class="ve-cab"><span>Produto</span><span>Qtd</span><span>Cada (R$)</span><span>Total</span><span></span><span></span></div>
     <div class="ve-ls">${g.it.map(v=>linha(v)).join('')}${VEN.novo.map((x,n)=>linha(null,n)).join('')}</div>
     <button class="link-bt" type="button" id="veAdd">+ adicionar item</button>
     <label class="ve-est"><input type="checkbox" id="veEst" checked> Ajustar o estoque quando mudar a quantidade ou tirar um item do estoque</label>
-    <div class="ve-tot">Total: <b class="num" id="veTot"></b></div>
+    ${(()=>{const sc=g.it.reduce((a,v)=>a+((v.ch!=null&&v.ch>0)?v.ch:v.val),0),sv=g.it.reduce((a,v)=>a+v.val,0),d0=r2(sc-sv);
+      return `<div class="ve-desc"><label for="veDesc">🏷️ Desconto</label><input class="inp num" id="veDesc" inputmode="decimal" placeholder="0" value="${d0>0.004?String(d0).replace('.',','):''}"><div class="seg" role="group" aria-label="Desconto em" id="veDTipo"><button type="button" data-dt="rs" aria-pressed="true">R$</button><button type="button" data-dt="pc" aria-pressed="false">%</button></div><span class="note">vai riscado na mensagem do WhatsApp</span></div>`})()}
+    <div class="ve-tot" id="veTotBox"><span id="veEra"></span><span id="veTotL">Total:</span> <b class="num" id="veTot"></b></div>
     <p class="note" id="veMsg" style="margin:0;color:var(--bad,#e5484d)"></p>
     <div class="row-f" style="gap:8px"><button class="btn pri" type="button" id="veSalva">Salvar alterações</button><button class="btn" type="button" data-vx>Cancelar</button></div></article>`}
 function achaEst(txt){const k=chave(semAc(txt));return S.est.find(e=>chave(semAc(cap(e.p)+(nz(e.m)?' '+e.m:'')))===k)}
 function ligaEditorVenda(){const ed=$('.vn-ed');if(!ed)return;const g=gruposVenda().find(x=>x.k===ed.dataset.k);if(!g){VEN.ed=null;return}
-  const soma=()=>{let t=0;$$('.ve-l',ed).forEach(l=>{if(l.classList.contains('fora'))return;const q=Math.max(0,parseInt(q1('[data-f="q"]',l).value)||0),u=dec(q1('[data-f="u"]',l).value)||0;q1('.ve-t',l).textContent=brl(q*u);t+=q*u});$('#veTot').textContent=brl(t)};
+  let dTipo='rs';const descDe=sub=>{const x=dec($('#veDesc').value)||0;return Math.max(0,Math.min(sub,dTipo==='pc'?r2(sub*Math.min(100,x)/100):x))};
+  const soma=()=>{let t=0;$$('.ve-l',ed).forEach(l=>{if(l.classList.contains('fora'))return;const q=Math.max(0,parseInt(q1('[data-f="q"]',l).value)||0),u=dec(q1('[data-f="u"]',l).value)||0;q1('.ve-t',l).textContent=brl(q*u);t+=q*u});
+    const d=descDe(t),f=t-d;$('#veTot').textContent=brl(f);$('#veEra').innerHTML=d>0.004?`Era <s class="num">${brl(t)}</s> <span class="pill p-good">−${brl(d)} (${String(Math.round(d/t*1000)/10).replace('.',',')}%)</span> `:'';$('#veTotL').textContent=d>0.004?'Ficou:':'Total:';$('#veTotBox').classList.toggle('com-desc',d>0.004)};
+  $('#veDesc').oninput=soma;
+  $$('[data-dt]',ed).forEach(b=>b.onclick=()=>{if(b.dataset.dt===dTipo)return;let t=0;$$('.ve-l',ed).forEach(l=>{if(!l.classList.contains('fora'))t+=(Math.max(0,parseInt(q1('[data-f="q"]',l).value)||0))*(dec(q1('[data-f="u"]',l).value)||0)});
+    const d=descDe(t);dTipo=b.dataset.dt;$('#veDesc').value=d>0.004?String(dTipo==='pc'?Math.round(d/t*10000)/100:r2(d)).replace('.',','):'';$$('[data-dt]',ed).forEach(x=>x.setAttribute('aria-pressed',x===b));soma()});
   $$('.ve-l input',ed).forEach(i=>i.oninput=soma);
   $$('.ve-l [data-f="p"]',ed).forEach(i=>i.onchange=()=>{const e=achaEst(i.value),u=q1('[data-f="u"]',i.closest('.ve-l'));if(e&&!dec(u.value)){u.value=String(e.v).replace('.',',');soma()}});
   $$('[data-vtira]',ed).forEach(b=>b.onclick=()=>{const l=b.closest('.ve-l');l.classList.toggle('fora');b.textContent=l.classList.contains('fora')?'↩':'✕';b.title=l.classList.contains('fora')?'Voltar este item':'Tirar este item';soma()});
@@ -2476,16 +2498,19 @@ function ligaEditorVenda(){const ed=$('.vn-ed');if(!ed)return;const g=gruposVend
     const vale=L.filter(x=>!x.fora&&(x.id||x.txt));if(!vale.length){m.textContent='A venda ficou sem itens. Para tirar tudo, use 🗑️ Apagar.';return}
     if(vale.some(x=>!x.txt)){m.textContent='Tem item sem nome do produto.';return}if(vale.some(x=>x.q<1)){m.textContent='Quantidade precisa ser 1 ou mais.';return}
     const ped=g.ped||null;
+    // desconto: divide proporcional entre os itens; preço cheio fica guardado para sair riscado
+    const ativos=vale.filter(x=>!x.fora),subT=ativos.reduce((a,x)=>a+x.q*x.u,0),dT=descDe(subT),fT=subT?(subT-dT)/subT:1,VAL=new Map();
+    ativos.forEach(x=>VAL.set(x,r2(x.q*x.u*fT)));if(ativos.length){const dif=r2(subT-dT-ativos.reduce((a,x)=>a+VAL.get(x),0)),u=ativos[ativos.length-1];VAL.set(u,r2(VAL.get(u)+dif))}
     for(const x of L){const v=x.id&&g.it.find(y=>y.id===x.id);
       if(v&&x.fora){if(est&&v.pid)await devolveEst(v.pid,v.q);must(await sb.from('vendas').delete().eq('id',v.id));continue}
       if(!v&&(x.fora||!x.txt))continue;
-      const val=r2(x.q*x.u),pago=x.st==='PAGO';
-      const up={cliente:cli,produto:x.p,modelo:x.m,qtd:x.q,valor:val,status:pago?'PAGO':'A RECEBER',data:pago?dia:(v&&v.d?dia:null),...(forma||v?{forma}:{}),...(S.finOk?{recebido_em:pago?((v&&v.rec)||dia):null}:{})};
+      const cheio=r2(x.q*x.u),val=VAL.has(x)?VAL.get(x):cheio,pago=x.st==='PAGO';
+      const up={cliente:cli,produto:x.p,modelo:x.m,qtd:x.q,valor:val,preco_cheio:cheio,status:pago?'PAGO':'A RECEBER',data:pago?dia:(v&&v.d?dia:null),...(forma||v?{forma}:{}),...(S.finOk?{recebido_em:pago?((v&&v.rec)||dia):null}:{})};
       if(v){const mudouProd=chave(semAc(v.p+' '+v.m))!==chave(semAc(x.p+' '+x.m));
         if(mudouProd){up.categoria=categoria(x.p);up.produto_id=x.e?x.e.id:null;if(est&&v.pid)await devolveEst(v.pid,v.q);if(est&&x.e)await devolveEst(x.e.id,-x.q)}
         else if(est&&v.pid&&x.q!==v.q)await devolveEst(v.pid,v.q-x.q);
-        const r=await sb.from('vendas').update(up).eq('id',v.id);if(r.error&&/forma|recebido_em/i.test(r.error.message||'')){delete up.forma;delete up.recebido_em;must(await sb.from('vendas').update(up).eq('id',v.id))}else must(r)}
-      else{const novo={...up,pedido:ped,categoria:categoria(x.p),produto_id:x.e?x.e.id:null,preco_cheio:val,custo_unit:x.e?x.e.c:null};
+        const r=await sb.from('vendas').update(up).eq('id',v.id);if(r.error&&/forma|recebido_em|preco_cheio/i.test(r.error.message||'')){delete up.forma;delete up.recebido_em;if(/preco_cheio/i.test(r.error.message))delete up.preco_cheio;must(await sb.from('vendas').update(up).eq('id',v.id))}else must(r)}
+      else{const novo={...up,pedido:ped,categoria:categoria(x.p),produto_id:x.e?x.e.id:null,preco_cheio:cheio,custo_unit:x.e?x.e.c:null};
         if(est&&x.e)await devolveEst(x.e.id,-x.q);let r=await sb.from('vendas').insert(novo);if(r.error){delete novo.forma;delete novo.recebido_em;delete novo.custo_unit;r=await sb.from('vendas').insert(novo)}must(r)}}
     VEN.ed=null;VEN.novo=[];toast(`✏️ Venda de ${cap(cli).split(' ')[0]} atualizada`);await carregar()});
   soma()}
