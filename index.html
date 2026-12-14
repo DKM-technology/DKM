@@ -1074,13 +1074,13 @@ button.es-foto{border:0;padding:0;cursor:pointer}
 .modo-pequenos .ic-n b{-webkit-line-clamp:1;font-size:13px}
 /* lista */
 .es-lns{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
-.es-ln{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:5px 10px;cursor:pointer;border-bottom:1px solid var(--line)}
+.es-ln{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto auto auto;gap:10px;align-items:center;padding:5px 10px;cursor:pointer;border-bottom:1px solid var(--line)}
 .es-ln:last-child{border-bottom:0}.es-ln:hover{background:var(--surface-2)}.es-ln.zero{background:color-mix(in srgb,#e5484d 7%,transparent)}
 .ln-f{width:30px;height:30px;border-radius:7px;overflow:hidden;background:var(--surface-2);display:inline-block;flex:none}.ln-f img{width:100%;height:100%;object-fit:cover}
 .ln-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}.ln-n em{font-style:normal;color:var(--accent);font-weight:700}.ln-n span{color:var(--muted)}
 .ln-l{font-size:12px;color:var(--accent);font-weight:700}.ln-v{font-size:13px;color:var(--muted)}
 .es-q.mini{grid-template-columns:28px 40px 28px}.es-q.mini button{height:30px;font-size:16px}.es-q.mini input{font-size:14px}
-@media (max-width:560px){.es-ln{grid-template-columns:30px minmax(0,1fr) auto}.ln-l,.ln-v{display:none}}
+@media (max-width:560px){.es-ln{grid-template-columns:30px minmax(0,1fr) auto auto}.ln-l,.ln-v{display:none}.ln-vt .vt-l{display:none}.ln-vt .vit-tg{padding:3px}}
 /* detalhes */
 .es-tblw{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .es-tbl{width:100%;border-collapse:collapse;font-size:13px}.es-tbl th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);padding:8px;cursor:pointer;white-space:nowrap;user-select:none;border-bottom:1px solid var(--line)}
@@ -1318,6 +1318,19 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
 .manut-box.on{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--surface))}
 .manut-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}.manut-top>div{display:grid;gap:2px}.manut-top b{font-size:15px}
 .manut-tg{flex:none;white-space:nowrap}.manut-tg[aria-pressed="true"]{border-color:var(--warn)!important;background:color-mix(in srgb,var(--warn) 18%,var(--surface))!important;color:var(--warn)!important}.manut-tg[aria-pressed="true"] .vt-sw{background:var(--warn)!important}
+
+/* vitrine no estoque */
+.vit-tg.sm{min-width:0;padding:2px 9px 2px 3px;font-size:11.5px;gap:5px;vertical-align:middle}
+.vit-tg.sm .vt-sw{width:24px;height:14px}.vit-tg.sm .vt-sw::after{width:10px;height:10px;top:2px;left:2px}.vit-tg.sm[aria-pressed="true"] .vt-sw::after{left:12px}
+.es-p .vit-tg.sm{margin-left:8px}
+@media (max-width:560px){.es-p .vit-tg.sm{display:flex;width:max-content;margin:7px 0 2px}}
+.es-vitf small{font-size:11px;font-weight:700;opacity:.7;margin-left:3px}.es-vitf[hidden]{display:none}
+.es-vitf [data-estvit="sim"][aria-pressed="true"]{background:var(--good)!important;color:#05210f!important}
+.ic-vit{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--good);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.modo-pequenos .ic-vit{width:16px;height:16px;font-size:9px;right:-3px;bottom:-3px}
+.ic-vt{justify-self:start}
+.es-vitrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:13.5px}
+.es-tbl td .vit-tg.sm{white-space:nowrap}.es-tbl .c{text-align:center}.es-tbl .tv .vt-l{display:none}.es-tbl .tv .vit-tg.sm{padding:3px}
 </style>
 </head>
 <body>
@@ -1528,6 +1541,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
         <div class="es-modos" role="group" aria-label="Modo de exibição" id="estModos"></div>
         <div class="seg" role="group" aria-label="Ordenar"><button type="button" data-eord="nome">A-Z</button><button type="button" data-eord="qtd">Mais peças</button><button type="button" data-eord="valor">Mais valor</button><button type="button" data-eord="local">Local</button></div>
         <label class="es-tem"><input type="checkbox" id="estTem"><span class="es-sw" aria-hidden="true"></span>Só o que tem</label>
+        <div class="seg es-vitf" role="group" aria-label="Vitrine"><button type="button" data-estvit="todos">Todos</button><button type="button" data-estvit="sim">🟢 Na vitrine <small data-estvn="sim"></small></button><button type="button" data-estvit="nao">⚪ Fora <small data-estvn="nao"></small></button></div>
         <div class="es-chips" id="estCats"></div><div class="es-chips" id="estLocs"></div><span class="note vn-res" id="estRes"></span></div>
       <div class="alert warn es-dif" id="estDif" hidden></div>
       <div class="alert info es-dif" id="estTipo" hidden></div>
@@ -2196,7 +2210,7 @@ async function renomeiaCliente(velho,novoTxt){const novo=chave(novoTxt),pat=Stri
   else if(antigo&&antigo.nome!==novo)await sb.from('clientes').update({nome:novo}).eq('nome',antigo.nome)}
 function contaN(el,para){if(MENOS_MOV()||!para){el.textContent=para;return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/700);el.textContent=Math.round(para*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* ===== ESTOQUE: tudo que tem, com quantidade, custo, venda e local — editar na hora ===== */
-let EST={q:'',cat:'Todas',loc:'',f:'todos',ord:'nome',dir:1,lim:60,ed:null,modo:(()=>{try{return localStorage.getItem('dkm-est-modo')||'blocos'}catch(e){return'blocos'}})(),tem:(()=>{try{return localStorage.getItem('dkm-est-tem')==='1'}catch(e){return false}})()},estFila={},EST_FOTO=null;
+let EST={vit:'todos',q:'',cat:'Todas',loc:'',f:'todos',ord:'nome',dir:1,lim:60,ed:null,modo:(()=>{try{return localStorage.getItem('dkm-est-modo')||'blocos'}catch(e){return'blocos'}})(),tem:(()=>{try{return localStorage.getItem('dkm-est-tem')==='1'}catch(e){return false}})()},estFila={},EST_FOTO=null;
 /* modos de exibição iguais aos do Windows */
 const MODOS_EST=[['grandes','Ícones grandes','<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>'],
   ['medios','Ícones médios','<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/>'],
@@ -2205,22 +2219,34 @@ const MODOS_EST=[['grandes','Ícones grandes','<rect x="3" y="3" width="8" heigh
   ['detalhes','Detalhes','<path d="M3 5h18M3 10h18M3 15h18M3 20h18M9 5v15M15 5v15"/>'],
   ['blocos','Blocos','<rect x="3" y="4" width="7" height="7" rx="1.5"/><path d="M13 6h8M13 9h5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><path d="M13 15h8M13 18h5"/>']];
 const mgE=e=>e.v>0?Math.round((e.v-e.c)/e.v*100):null;
+/* vitrine direto do estoque */
+function catLig(){try{return !!CAT.ok}catch(er){return false}}
+function vitItem(e){try{if(!CAT.ok)return null;return CAT.itens.find(x=>x.ref==='EST:'+e.id)||CAT.itens.find(x=>x.produto_id===e.id&&x.origem==='ESTOQUE')||null}catch(er){return null}}
+function vitOn(e){const x=vitItem(e);return !!(x&&x.ativo&&x.preco>0)}
+function vitBtn(e,sm){try{if(!CAT.ok)return''}catch(er){return''}const x=vitItem(e),on=vitOn(e),sp=!on&&!(+e.v>0)&&!(x&&x.preco>0);
+  return `<button type="button" class="vit-tg${sm?' sm':''}" data-evit aria-pressed="${on}"${sp?' data-sempreco':''} title="${on?'Está na vitrine. Toque para tirar':sp?'Sem preço de venda: coloque o preço para ir para a vitrine':'Fora da vitrine. Toque para colocar'}"><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${on?'Na vitrine':sp?'Sem preço':'Fora da vitrine'}</span></button>`}
+async function vitToggle(e,render=true){const x=vitItem(e),on=vitOn(e);
+  if(on){await poeMao(x,false);toast(`⚪ ${cap(e.p)} ${nz(e.m)} saiu da vitrine`)}
+  else{if(!(+e.v>0)&&!(x&&x.preco>0)){toast('Coloque o preço de venda primeiro');if(render){EST.ed=e.id;renderEstoque();setTimeout(()=>{const v=$('.es-form [data-ef="v"]');if(v)v.focus()},80)}return}
+    if(x){if(!(x.preco>0))await salvaItem(x,{preco:+e.v,preco_manual:true});await poeMao(x,true)}else{await syncCatalogo(e);const y=vitItem(e);if(y&&!y.ativo)await poeMao(y,true)}
+    toast(`🟢 ${cap(e.p)} ${nz(e.m)} na vitrine`)}
+  if(render)renderEstoque();try{renderCatalogo()}catch(er){}}
 function iconeEst(e,i){const ft=fotoEst(e.id),mg=mgE(e),big=EST.modo!=='pequenos';
   return `<article class="ei es-ic${e.qt<=0?' zero':e.qt===1?' acaba':''}" style="--i:${Math.min(i,30)}" data-eid="${e.id}" tabindex="0" title="${esc(cap(e.p)+' '+e.m+(nz(e.t)?' '+cap(e.t):''))}">
-    <div class="ic-foto">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>${esc(iniciais(e.p))}</span>`}<b class="ic-q num">${e.qt}</b>${e.l&&big?`<i class="ic-loc">📍${esc(e.l)}</i>`:''}</div>
+    <div class="ic-foto">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>${esc(iniciais(e.p))}</span>`}<b class="ic-q num">${e.qt}</b>${e.l&&big?`<i class="ic-loc">📍${esc(e.l)}</i>`:''}${vitOn(e)?'<i class="ic-vit" title="Na vitrine">🛍️</i>':''}</div>
     <div class="ic-n">${nz(e.m)?`<span class="ic-m">${mdl(e)}</span>`:''}<b>${esc(nomeP(e))}</b>${tagTipo(e)}${nz(e.t)?`<span>${esc(cap(e.t))}</span>`:''}${big?`<small class="num">${brl(e.v)}${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}</small>`:''}</div>
-    ${EST.modo==='grandes'?`<div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>`:''}</article>`}
+    ${EST.modo==='grandes'?`<div class="ic-vt">${vitBtn(e,1)}</div><div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>`:''}</article>`}
 function linhaEst(e,i){const ft=fotoEst(e.id);
   return `<div class="ei es-ln${e.qt<=0?' zero':e.qt===1?' acaba':''}" style="--i:${Math.min(i,30)}" data-eid="${e.id}" tabindex="0"><span class="ln-f">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:''}</span>
     <span class="ln-n">${mdl(e,1)} <b>${esc(nomeP(e))}</b>${tagTipo(e)}${e.b?` <small class="es-marca">${esc(cap(e.b))}</small>`:''}${nz(e.t)?` <span>${esc(cap(e.t))}</span>`:''}</span>
-    <span class="ln-l">${e.l?'📍'+esc(e.l):''}</span><span class="ln-v num">${brl(e.v)}</span>
+    <span class="ln-l">${e.l?'📍'+esc(e.l):''}</span><span class="ln-v num">${brl(e.v)}</span><span class="ln-vt">${vitBtn(e,1)}</span>
     <span class="es-q mini"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></span></div>`}
-const COLS_EST=[['nome','Produto'],['marca','Marca'],['modelo','Modelo'],['cor','Cor'],['cat','Categoria'],['local','Local'],['qtd','Qtd'],['custo','Custo'],['venda','Venda'],['margem','Margem'],['valor','Valor em estoque']];
+const COLS_EST=[['nome','Produto'],['vit','Vitrine'],['marca','Marca'],['modelo','Modelo'],['cor','Cor'],['cat','Categoria'],['local','Local'],['qtd','Qtd'],['custo','Custo'],['venda','Venda'],['margem','Margem'],['valor','Valor em estoque']];
 function tabelaEst(V){const sb2=k=>EST.ord===k?(EST.dir>0?' ▲':' ▼'):'';
-  return `<div class="tbl-wrap es-tblw"><table class="es-tbl"><thead><tr>${COLS_EST.map(([k,t])=>`<th data-eth="${k}" class="${['qtd','custo','venda','margem','valor'].includes(k)?'r':''}${EST.ord===k?' on':''}">${t}${sb2(k)}</th>`).join('')}</tr></thead><tbody>
-    ${V.map((e,i)=>{const mg=mgE(e),ft=fotoEst(e.id);return `<tr class="ei es-tr${e.qt<=0?' zero':e.qt===1?' acaba':''}" data-eid="${e.id}" tabindex="0"><td class="tp"><span class="tpw"><span class="ln-f">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:''}</span><b>${esc(nomeP(e))}</b>${tagTipo(e)}</span></td><td>${esc(cap(e.b||''))}</td><td>${mdl(e,1)}</td><td>${esc(cap(nz(e.t)))}</td><td>${esc(e.cat)}</td><td>${esc(e.l||'')}</td>
+  return `<div class="tbl-wrap es-tblw"><table class="es-tbl"><thead><tr>${COLS_EST.map(([k,t])=>`<th data-eth="${k}" class="${['qtd','custo','venda','margem','valor'].includes(k)?'r':k==='vit'?'c':''}${EST.ord===k?' on':''}">${t}${sb2(k)}</th>`).join('')}</tr></thead><tbody>
+    ${V.map((e,i)=>{const mg=mgE(e),ft=fotoEst(e.id);return `<tr class="ei es-tr${e.qt<=0?' zero':e.qt===1?' acaba':''}" data-eid="${e.id}" tabindex="0"><td class="tp"><span class="tpw"><span class="ln-f">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:''}</span><b>${esc(nomeP(e))}</b>${tagTipo(e)}</span></td><td class="c tv">${vitBtn(e,1)}</td><td>${esc(cap(e.b||''))}</td><td>${mdl(e,1)}</td><td>${esc(cap(nz(e.t)))}</td><td>${esc(e.cat)}</td><td>${esc(e.l||'')}</td>
       <td class="r"><input class="num tq" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"></td><td class="r num">${brl(e.c)}</td><td class="r num">${brl(e.v)}</td><td class="r ${mg!=null&&mg<30?'baixa':''}">${mg!=null?mg+'%':'–'}</td><td class="r num">${brl(estPeca(e)*e.c)}</td></tr>`}).join('')}
-    </tbody><tfoot><tr><td colspan="6"><b>${V.length} produtos</b></td><td class="r num"><b>${V.reduce((a,e)=>a+estPeca(e),0)}</b></td><td></td><td></td><td></td><td class="r num"><b>${brl(V.reduce((a,e)=>a+estPeca(e)*e.c,0))}</b></td></tr></tfoot></table></div>`}
+    </tbody><tfoot><tr><td colspan="7"><b>${V.length} produtos</b>${catLig()?` <span class="note">· ${V.filter(vitOn).length} na vitrine</span>`:''}</td><td class="r num"><b>${V.reduce((a,e)=>a+estPeca(e),0)}</b></td><td></td><td></td><td></td><td class="r num"><b>${brl(V.reduce((a,e)=>a+estPeca(e)*e.c,0))}</b></td></tr></tfoot></table></div>`}
 /* foto do produto do estoque: vai para o catálogo (a mesma foto aparece na vitrine) */
 async function fotoProduto(e,arquivo){if(!CAT.ok)throw new Error('O catálogo ainda não está ligado (02_catalogo.sql).');const b=await reduzFoto(arquivo,900);const path=`manual/est-${e.id}-${Date.now()}.jpg`;
   const {error}=await sb.storage.from('catalogo').upload(path,b,{contentType:'image/jpeg',upsert:true,cacheControl:'31536000'});if(error)throw error;
@@ -2293,19 +2319,22 @@ function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
     {ic:'⚠️',lbl:'Acabando',val:aca,foot:'só 1 peça',k:'acaba',on:EST.f==='acaba',cls:aca?'warn':''},{ic:'🚫',lbl:'Zerados',val:zer,foot:'sem peça',k:'zero',on:EST.f==='zero',cls:zer?'bad':''}].map(tileHTML).join('');
   animaNums($('#estTiles'));$$('#estTiles [data-tk]').forEach(b=>b.onclick=()=>{EST.f=EST.f===b.dataset.tk&&b.dataset.tk!=='todos'?'todos':b.dataset.tk;if(EST.f==='zero')EST.tem=false;EST.lim=60;renderEstoque()});
   const q=chave(semAc(EST.q)).split(/\s+/).filter(Boolean),F={todos:()=>true,zero:e=>e.qt<=0,acaba:e=>e.qt===1};
-  const passa=(e,sem='')=>(sem==='tem'||!EST.tem||e.qt>0)&&(sem==='f'||F[EST.f](e))&&(sem==='cat'||EST.cat==='Todas'||e.cat===EST.cat)&&(sem==='loc'||!EST.loc||(EST.loc==='*'?!e.l:e.l===EST.loc))&&(sem==='q'||q.every(w=>chave(semAc(e.p+' '+e.b+' '+e.m+' '+e.t+' '+e.cat+' '+e.l)).includes(w)));
+  const passa=(e,sem='')=>(sem==='vit'||EST.vit==='todos'||(EST.vit==='sim')===vitOn(e))&&(sem==='tem'||!EST.tem||e.qt>0)&&(sem==='f'||F[EST.f](e))&&(sem==='cat'||EST.cat==='Todas'||e.cat===EST.cat)&&(sem==='loc'||!EST.loc||(EST.loc==='*'?!e.l:e.l===EST.loc))&&(sem==='q'||q.every(w=>chave(semAc(e.p+' '+e.b+' '+e.m+' '+e.t+' '+e.cat+' '+e.l)).includes(w)));
   const conta=(sem,ok)=>L.reduce((a,e)=>a+(ok(e)&&passa(e,sem)?1:0),0);
   $('#estCats').innerHTML=`<button type="button" class="cat-mais" data-enovo aria-label="Cadastrar produto">＋ Cadastrar</button>`+['Todas',...CATS()].map(c=>`<button type="button" data-ecat="${esc(c)}" aria-pressed="${c===EST.cat}">${esc(c)}<small>${conta('cat',e=>c==='Todas'||e.cat===c)}</small></button>`).join('');
   const locs=LOCAIS();$('#estLocs').innerHTML=locs.length?[['','📍 Todos os locais'],...locs.map(l=>[l,'📍 '+l]),['*','Sem local']].map(([k,t])=>`<button type="button" data-eloc="${esc(k)}" aria-pressed="${k===EST.loc}">${esc(t)}<small>${conta('loc',e=>!k||(k==='*'?!e.l:e.l===k))}</small></button>`).join(''):'';
   $$('[data-ecat]').forEach(b=>b.onclick=()=>{EST.cat=b.dataset.ecat;EST.lim=60;renderEstoque()});
   $$('[data-enovo]').forEach(b=>b.onclick=()=>{EST.ed='novo';EST.base=null;renderEstoque();$('#estLista').scrollIntoView({block:'start',behavior:'smooth'})});$$('[data-eloc]').forEach(b=>b.onclick=()=>{EST.loc=b.dataset.eloc;EST.lim=60;renderEstoque()});
   $$('[data-eord]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.eord===EST.ord));
+  {$$('[data-estvit]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.estvit===EST.vit);b.onclick=()=>{EST.vit=b.dataset.estvit;EST.lim=60;renderEstoque()}});
+   let cv=false;try{cv=CAT.ok}catch(er){}$('.es-vitf').hidden=!cv;
+   const vs=$('[data-estvn="sim"]'),vn=$('[data-estvn="nao"]');if(vs){vs.textContent=conta('vit',vitOn);vn.textContent=conta('vit',e=>!vitOn(e))}}
   {const t=$('#estTem');t.checked=EST.tem;t.onchange=()=>{EST.tem=t.checked;if(EST.tem&&EST.f==='zero')EST.f='todos';try{localStorage.setItem('dkm-est-tem',EST.tem?'1':'0')}catch(e){}EST.lim=60;renderEstoque()}}
   $('#estModos').innerHTML=MODOS_EST.map(([k,t,ic])=>`<button type="button" data-emodo="${k}" aria-pressed="${EST.modo===k}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${t}</span></button>`).join('');
   $$('[data-emodo]').forEach(b=>b.onclick=()=>{EST.modo=b.dataset.emodo;try{localStorage.setItem('dkm-est-modo',EST.modo)}catch(e){}EST.lim=EST.modo==='detalhes'||EST.modo==='lista'||EST.modo==='pequenos'?200:60;renderEstoque()});
   const tx=(a,b)=>!a&&!b?0:!a?1:!b?-1:String(a).localeCompare(String(b),'pt-BR',{numeric:true});
   const ORD={nome:(a,b)=>a.cat.localeCompare(b.cat)||a.p.localeCompare(b.p)||a.m.localeCompare(b.m,undefined,{numeric:true}),qtd:(a,b)=>b.qt-a.qt||a.p.localeCompare(b.p),valor:(a,b)=>b.qt*b.c-a.qt*a.c,local:(a,b)=>tx(a.l,b.l)||a.p.localeCompare(b.p),
-    marca:(a,b)=>tx(a.b,b.b)||a.p.localeCompare(b.p),modelo:(a,b)=>tx(a.m,b.m),cor:(a,b)=>tx(a.t,b.t),cat:(a,b)=>tx(a.cat,b.cat)||a.p.localeCompare(b.p),custo:(a,b)=>b.c-a.c,venda:(a,b)=>b.v-a.v,margem:(a,b)=>(mgE(b)??-999)-(mgE(a)??-999)};
+    marca:(a,b)=>tx(a.b,b.b)||a.p.localeCompare(b.p),modelo:(a,b)=>tx(a.m,b.m),cor:(a,b)=>tx(a.t,b.t),cat:(a,b)=>tx(a.cat,b.cat)||a.p.localeCompare(b.p),custo:(a,b)=>b.c-a.c,venda:(a,b)=>b.v-a.v,margem:(a,b)=>(mgE(b)??-999)-(mgE(a)??-999),vit:(a,b)=>vitOn(b)-vitOn(a)||a.p.localeCompare(b.p)};
   const V=L.filter(e=>passa(e)).sort((a,b)=>EST.dir*(ORD[EST.ord]||ORD.nome)(a,b));
   {const vit=e=>CAT.ok?(CAT.itens.find(x=>x.ref==='EST:'+e.id)||CAT.itens.find(x=>x.produto_id===e.id)):null;const nomeV=e=>[cap(e.p),nz(e.m),nz(e.t)?cap(e.t):''].filter(Boolean).join(' '),difN=e=>{const c=vit(e);return c&&chave(c.nome)!==chave(nomeV(e))};
     {const P=S.est.filter(e=>ehPriv(e.cat)),sem=P.filter(e=>!tipoPel(e.p)),bx=$('#estTipo');bx.hidden=!sem.length;
@@ -2316,7 +2345,7 @@ function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
   $('#estRes').innerHTML=`<b>${V.length}</b> produto${V.length===1?'':'s'} · <b class="num">${V.reduce((a,e)=>a+estPeca(e),0)}</b> peças · <span class="num">${brl(V.reduce((a,e)=>a+estPeca(e)*e.c,0))}</span> em custo`;
   const novo=EST.ed==='novo'?formEst(null):'';
   const VV=V.slice(0,EST.lim),vazio=novo?'':(()=>{
-    const fs=[EST.q.trim()&&['q',`busca “${esc(EST.q.trim())}”`,'Limpar a busca'],EST.cat!=='Todas'&&['cat',`categoria ${esc(EST.cat)}`,'Ver todas as categorias'],EST.loc&&['loc',EST.loc==='*'?'sem local':`local ${esc(EST.loc)}`,EST.loc==='*'?'Ver todos os locais':`Tirar o local ${esc(EST.loc)}`],EST.tem&&['tem','só o que tem','Mostrar os zerados também'],EST.f!=='todos'&&['f',EST.f==='zero'?'só zerados':'só acabando','Tirar o filtro de '+(EST.f==='zero'?'zerados':'acabando')]].filter(Boolean);
+    const fs=[EST.q.trim()&&['q',`busca “${esc(EST.q.trim())}”`,'Limpar a busca'],EST.cat!=='Todas'&&['cat',`categoria ${esc(EST.cat)}`,'Ver todas as categorias'],EST.loc&&['loc',EST.loc==='*'?'sem local':`local ${esc(EST.loc)}`,EST.loc==='*'?'Ver todos os locais':`Tirar o local ${esc(EST.loc)}`],EST.tem&&['tem','só o que tem','Mostrar os zerados também'],EST.vit!=='todos'&&['vit',EST.vit==='sim'?'só na vitrine':'só fora da vitrine','Mostrar todos (vitrine)'],EST.f!=='todos'&&['f',EST.f==='zero'?'só zerados':'só acabando','Tirar o filtro de '+(EST.f==='zero'?'zerados':'acabando')]].filter(Boolean);
     if(!fs.length)return '<div class="panel"><div class="empty">Nenhum produto cadastrado ainda.</div></div>';
     const bts=fs.map(([k,,t])=>{const n=conta(k,()=>true);return `<button type="button" class="btn sm${n?' pri':''}" data-elimpa="${k}">${t}${n?` <b>· aparecem ${n}</b>`:''}</button>`}).join('');
     return `<div class="panel"><div class="empty es-vazio"><b>Nenhum produto com: ${fs.map(f=>f[1]).join(' + ')}</b><span>${EST.loc&&EST.loc!=='*'&&EST.q.trim()?`Não tem “${esc(EST.q.trim())}” guardado no ${esc(EST.loc)}. `:''}Tire um dos filtros:</span><div class="es-vbts">${bts}${fs.length>1?'<button type="button" class="btn sm" data-elimpa="tudo">Limpar tudo</button>':''}</div></div></div>`})();box.className='es-lista modo-'+EST.modo;
@@ -2327,7 +2356,7 @@ function cartaoEst(e,i){const mg=e.v>0?Math.round((e.v-e.c)/e.v*100):null,ft=fot
   return `<article class="es${e.qt<=0?' zero':e.qt===1?' acaba':''}" style="--i:${Math.min(i,20)}" data-eid="${e.id}">
     <button type="button" class="es-foto" data-esfoto title="${ft?'Trocar a foto':'Pôr foto'}">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>📷</span>`}</button>
     <div class="es-n"><b>${mdl(e)} ${esc(nomeP(e))}${tagTipo(e)}${e.b?` <small class="es-marca">${esc(cap(e.b))}</small>`:''}</b><span>${esc(e.cat)}${nz(e.t)?' · '+esc(cap(e.t)):''}${e.l?` · <i class="es-loc">📍${esc(e.l)}</i>`:''}</span>
-      <span class="es-p">custo <b class="num">${brl(e.c)}</b> · venda <b class="num">${brl(e.v)}</b>${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}</span></div>
+      <span class="es-p">custo <b class="num">${brl(e.c)}</b> · venda <b class="num">${brl(e.v)}</b>${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}${vitBtn(e,1)}</span></div>
     <div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>
     <div class="es-bts"><button class="ic-bt es-dup" type="button" data-edp title="Duplicar para outra cor" aria-label="Duplicar para outra cor">🎨<b>+</b></button><button class="ic-bt" type="button" data-eperda title="Lançar perda (quebrou, defeito…)" aria-label="Lançar perda">💔</button><button class="ic-bt" type="button" data-eed title="Editar">✏️</button></div></article>`}
 function formEst(e){const n=!e,tp=n&&EST.base;e=e||(tp?{...tp,t:'',qt:1}:{p:'',b:'',m:'',t:'',cat:EST.cat!=='Todas'?EST.cat:'',qt:1,c:0,v:0,l:EST.loc&&EST.loc!=='*'?EST.loc:''});
@@ -2343,6 +2372,7 @@ function formEst(e){const n=!e,tp=n&&EST.base;e=e||(tp?{...tp,t:'',qt:1}:{p:'',b
       <div class="field"><label>Custo (R$)</label><input class="inp num" data-ef="c" inputmode="decimal" value="${e.c?String(e.c).replace('.',','):''}"></div>
       <div class="field"><label>Venda (R$)</label><input class="inp num" data-ef="v" inputmode="decimal" value="${e.v?String(e.v).replace('.',','):''}"></div></div>
     <div class="es-tipo" data-etipo hidden><span>Essa película de privacidade é de:</span><div class="seg">${TIPOS_PEL.map(([k,t])=>`<button type="button" data-etp="${k}">${t}</button>`).join('')}</div></div>
+    ${n?'':`<div class="es-vitrow"><span>🛍️ <b>Vitrine</b> <span class="note">aparece para os clientes no catálogo</span></span>${vitBtn(e)}</div>`}
     <div class="es-mg" data-emg></div><p class="note" data-emsg style="margin:0;color:var(--bad,#e5484d)"></p>
     <div class="row-f es-acoes" style="gap:8px"><button class="btn pri" type="button" data-esalva>${n?'Cadastrar':'Salvar'}</button>${n?'<button class="btn" type="button" data-esalva="outra">Cadastrar e fazer outra cor</button>':'<button class="btn" type="button" data-edup>⧉ Duplicar (outra cor)</button>'}<button class="btn" type="button" data-efx>Cancelar</button>${n?'':'<button class="btn" type="button" data-eperda>💔 Lançar perda</button>'}${n?'':'<button class="btn danger" type="button" data-etira style="margin-left:auto">Tirar do estoque</button>'}</div><div class="es-conf"></div></article>`}
 async function salvaQtdEst(e,q){e.qt=Math.max(0,q);clearTimeout(estFila[e.id]);estFila[e.id]=setTimeout(async()=>{const r=await sb.from('produtos').update({qtd:e.qt,atualizado_em:new Date().toISOString()}).eq('id',e.id);if(r.error)toast('Não salvou: '+msgErro(r.error));else{renderSide&&renderSide();toast(`📦 ${cap(e.p)} ${nz(e.m)}: ${e.qt} peça${e.qt===1?'':'s'}`)}},600)}
@@ -2419,12 +2449,13 @@ function renderPerdas(){const box=$('#estPerdas');if(!box)return;const L=S.perda
   $$('[data-pdes]',box).forEach(b=>b.onclick=()=>{const it=b.closest('.per-it');confirmBox(it.querySelector('.per-cf'),'A peça volta para o estoque e sai do prejuízo.','Desfazer',()=>busy(b,()=>desfazPerda(b.dataset.pdes)))})}
 function ligaEst(box){renderPerdas();
   $$('[data-elimpa]',box).forEach(b=>b.onclick=()=>{const k=b.dataset.elimpa,t=k==='tudo';
-    if(t||k==='q'){EST.q='';$('#estQ').value=''}if(t||k==='cat')EST.cat='Todas';if(t||k==='loc')EST.loc='';if(t||k==='f')EST.f='todos';
+    if(t||k==='q'){EST.q='';$('#estQ').value=''}if(t||k==='cat')EST.cat='Todas';if(t||k==='loc')EST.loc='';if(t||k==='f')EST.f='todos';if(t||k==='vit')EST.vit='todos';
     if(t||k==='tem'){EST.tem=false;try{localStorage.setItem('dkm-est-tem','0')}catch(e){}}EST.lim=60;renderEstoque()});
   $$('[data-eth]',box).forEach(th=>th.onclick=()=>{const k=th.dataset.eth;if(EST.ord===k)EST.dir*=-1;else{EST.ord=k;EST.dir=1}renderEstoque()});
   box.querySelectorAll('.es,.ei').forEach(c=>{const e=S.est.find(x=>x.id===+c.dataset.eid);if(!e)return;const i=c.querySelector('[data-eqi]'),ic=c.querySelector('.ic-q');
     const poe=q=>{q=Math.max(0,q);if(i){i.value=q;i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop')}if(ic)ic.textContent=q;c.classList.toggle('zero',q<=0);c.classList.toggle('acaba',q===1);salvaQtdEst(e,q)};
     c.querySelectorAll('[data-eq]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();poe(e.qt+ +b.dataset.eq)});if(i){i.onchange=()=>poe(parseInt(i.value)||0);i.onfocus=()=>i.select();i.onclick=ev=>ev.stopPropagation()}
+    {const vb=c.querySelector('[data-evit]');if(vb)vb.onclick=ev=>{ev.stopPropagation();busy(vb,()=>vitToggle(e))}}
     const abre=()=>{EST.ed=e.id;renderEstoque();const f=$('.es-form');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})};
     if(!c.querySelector('[data-eed]')){c.onclick=ev=>{if(ev.target.closest('button,input'))return;abre()};c.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.target.closest('input'))abre()};return}
     c.querySelector('[data-eed]').onclick=()=>{EST.ed=e.id;renderEstoque()};{const pb=c.querySelector('[data-eperda]');if(pb)pb.onclick=()=>abrePerda(e)}
@@ -2459,6 +2490,7 @@ function ligaEst(box){renderPerdas();
     EST.ed=null;EST.base=null;toast(e?'✏️ Produto atualizado':`✅ ${cap(P)} ${M} cadastrado`);await carregar();
     setTimeout(()=>{const c=$(`.es[data-eid="${nid}"]`);if(c){c.classList.add('chegou');c.scrollIntoView({block:'center',behavior:'smooth'})}},150)}));
   {const pb=f.querySelector('[data-eperda]');if(pb)pb.onclick=()=>abrePerda(e)}
+  {const liga=()=>{const vb=f.querySelector('.es-vitrow [data-evit]');if(vb)vb.onclick=()=>busy(vb,async()=>{await vitToggle(e,false);vb.outerHTML=vitBtn(e);liga()})};liga()}
   {const tb=f.querySelector('[data-etipo]'),up=()=>{const pv=ehPriv(g('cat').value);tb.hidden=!pv;const t=tipoPel(g('p').value);tb.querySelectorAll('[data-etp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.etp===t));tb.classList.toggle('falta',pv&&!t)};
    g('cat').addEventListener('input',up);g('cat').addEventListener('change',up);g('p').addEventListener('input',up);f.addEventListener('click',ev=>{if(ev.target.closest('[data-sug="cat"]'))setTimeout(up,30)});
    tb.querySelectorAll('[data-etp]').forEach(b=>b.onclick=()=>{g('p').value=cap(poeTipo(g('p').value.toUpperCase(),b.dataset.etp));up()});up()}

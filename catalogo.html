@@ -1130,12 +1130,10 @@ html.menos-mov .ns-i.novo{animation:none}
 @media (max-width:359px){.linha1:has(#btPedidos:not([hidden])) #btTema{display:none}.linha1:has(#btPedidos:not([hidden])){gap:8px 4px}}
 
 /* manutenção */
-.mnt{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--accent) 35%,#0b0b14) 0%,#0b0b14 60%);color:#fff;text-align:center;overflow:auto}
+.mnt{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:34px 16px;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--accent) 35%,#0b0b14) 0%,#0b0b14 60%);color:#fff;text-align:center;overflow:auto}
 .mnt[hidden]{display:none}html.em-manut,html.em-manut body{overflow:hidden}
-.mnt-c{max-width:440px;display:grid;gap:12px;justify-items:center;animation:mntIn .5s cubic-bezier(.2,.9,.3,1) both}
+.mnt-c{width:100%;max-width:480px;display:grid;gap:12px;justify-items:center;animation:mntIn .5s cubic-bezier(.2,.9,.3,1) both}
 @keyframes mntIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.mnt-ic{width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:46px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(109,94,252,.35)}
-.mnt-ic span{display:inline-block;animation:mntGira 2.4s ease-in-out infinite;transform-origin:60% 60%}
 @keyframes mntGira{0%,100%{transform:rotate(0)}20%{transform:rotate(-18deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(0)}}
 .mnt-marca{margin:6px 0 0;font-weight:800;letter-spacing:.3em;font-size:12px;opacity:.7}
 .mnt h1{margin:0;font-size:clamp(24px,6vw,32px);line-height:1.15}
@@ -1147,6 +1145,21 @@ html.menos-mov .ns-i.novo{animation:none}
 .mnt-dono{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9998;max-width:calc(100% - 24px);padding:8px 14px;border-radius:12px;background:#f2b45a;color:#2a1a00;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .mnt-dono[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.mnt-c,.mnt-ic span{animation:none}}
+
+/* vitrine em obras: soldador montando o letreiro DKM */
+.mnt::before,.mnt::after{content:"";position:fixed;left:0;right:0;height:14px;z-index:1;background:repeating-linear-gradient(-45deg,#facc15 0 14px,#111 14px 28px);background-size:39.6px 14px;animation:mntFita 1.4s linear infinite;box-shadow:0 0 18px rgba(250,204,21,.25)}
+.mnt::before{top:0}.mnt::after{bottom:0;animation-direction:reverse}
+@keyframes mntFita{to{background-position:39.6px 0}}
+.mnt-palco{position:relative;width:100%;aspect-ratio:420/300;border-radius:22px;overflow:hidden;border:1px solid rgba(167,139,250,.22);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(109,94,252,.18)}
+.mnt-cena2,#mntFx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mnt-cena2 *{transform-box:view-box}
+.m-pend{transform-origin:330px 38px;animation:mBalanca 4.6s ease-in-out infinite alternate}
+@keyframes mBalanca{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+.m-pisca{animation:mPisca 1.2s steps(1) infinite}@keyframes mPisca{50%{opacity:.15}}
+.m-d{animation:mNeonD 7s infinite}@keyframes mNeonD{0%,88%,100%{opacity:1}89%{opacity:.25}90%{opacity:1}92%{opacity:.45}93%{opacity:1}}
+.mnt-chip{margin:6px 0 0;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.45);color:#fde68a;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.mnt-chip i{width:8px;height:8px;border-radius:50%;background:#facc15;box-shadow:0 0 10px #facc15;animation:mPisca 1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.mnt::before,.mnt::after,.m-pend,.m-pisca,.m-d,.mnt-chip i{animation:none}#mntK{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -2213,16 +2226,114 @@ const temTok=()=>{try{return !!localStorage.getItem('sb-'+new URL(SUPABASE_URL).
 let MANUT=null;
 async function checaManut(){let m=null;try{const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/vitrine_status`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});if(!r.ok)return;m=await r.json()}catch(e){return}
   MANUT=m&&m.on?m:null;const on=!!MANUT,dono=DONO||temTok();
-  $('#mnt').hidden=!on||dono;$('#mntDono').hidden=!on||!dono;document.documentElement.classList.toggle('em-manut',on&&!dono);
+  $('#mnt').hidden=!on||dono;$('#mntDono').hidden=!on||!dono;mntAnima(on&&!dono);document.documentElement.classList.toggle('em-manut',on&&!dono);
   if(on){$('#mntMsg').textContent=MANUT.msg||'Estamos atualizando os produtos e preços. Voltamos já!';const v=$('#mntVolta');v.hidden=!MANUT.volta;if(MANUT.volta)v.textContent=`Previsão de volta: ${MANUT.volta}`;
     const num=String(CFG.whatsapp||'5562991153874').replace(/\D/g,'');$('#mntZap').href=`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent('Olá! Vi que a vitrine da DKM está em manutenção. Quero fazer um pedido:')}`}}
+/* animação da obra: o soldador trabalha no K, sai faísca, o K acende e começa de novo */
+const MNT={raf:0,t0:0,ult:0,ps:[]};
+function mntTam(){const cv=$('#mntFx');if(!cv)return;const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));MNT.s=cv.width/420}
+function mntQuadro(ts){const cv=$('#mntFx'),c=cv.getContext('2d'),dt=Math.min(2.5,MNT.ult?(ts-MNT.ult)/16.67:1);MNT.ult=ts;const t=(ts-MNT.t0)%8000,solda=t<5000,s=MNT.s||1;
+  let k=0;if(t>=5000&&t<5400)k=(t<5070||(t>=5150&&t<5210)||t>=5320)?1:0;else if(t>=5400&&t<7500)k=1;else if(t>=7500)k=Math.max(0,1-(t-7500)/500);
+  $('#mntK').style.opacity=k;
+  $('#mntHot').setAttribute('opacity',solda?Math.min(1,t/4200)*.95:Math.max(0,1-(t-5000)/700)*.95);
+  const f=solda?.5+Math.random()*.5:0;
+  $('#mntLuz').setAttribute('opacity',f*.9);$('#mntChaoLuz').setAttribute('opacity',f*.55);$('#mntRim').setAttribute('opacity',f);
+  const a=$('#mntArco');a.setAttribute('opacity',solda?.75+Math.random()*.25:0);a.setAttribute('transform',`translate(208.5 239.5) scale(${solda?.75+Math.random()*.7:1}) translate(-208.5 -239.5)`);
+  $('#mntVisor').setAttribute('fill',solda?`rgba(255,${130+Math.random()*60|0},50,${.75+Math.random()*.25})`:'#1f1b33');
+  if(solda){const n=(2+Math.random()*4|0)*Math.min(2,dt);for(let i=0;i<n;i++)MNT.ps.push({x:208.5,y:239.5,vx:-3.4+Math.random()*4.9,vy:-3.8+Math.random()*4.4,l:1,d:.011+Math.random()*.022,g:.13+Math.random()*.05})}
+  if(MNT.ps.length>420)MNT.ps.splice(0,MNT.ps.length-420);
+  c.clearRect(0,0,cv.width,cv.height);c.globalCompositeOperation='lighter';c.lineCap='round';
+  MNT.ps=MNT.ps.filter(p=>{p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y>262){p.y=262;p.vy*=-.34;p.vx*=.7;if(Math.abs(p.vy)<.5)p.vy=0}p.l-=p.d*dt;if(p.l<=0||p.x<-10||p.x>430)return false;
+    c.strokeStyle=`hsla(${20+28*p.l},100%,${55+38*p.l}%,${Math.min(1,p.l*1.3)})`;c.lineWidth=(.7+p.l*1.5)*s;c.beginPath();c.moveTo((p.x-p.vx*1.7)*s,(p.y-p.vy*1.7)*s);c.lineTo(p.x*s,p.y*s);c.stroke();return true});
+  MNT.raf=requestAnimationFrame(mntQuadro)}
+function mntAnima(on){const parado=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(on&&!parado){if(!MNT.raf){MNT.t0=performance.now();MNT.ult=0;MNT.ps=[];requestAnimationFrame(()=>{mntTam();MNT.raf=requestAnimationFrame(mntQuadro)})}}
+  else{if(MNT.raf)cancelAnimationFrame(MNT.raf);MNT.raf=0;const cv=$('#mntFx');if(cv)cv.getContext('2d').clearRect(0,0,cv.width,cv.height)}}
+addEventListener('resize',()=>{if(MNT.raf)mntTam()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')mntAnima(false);else if(!$('#mnt').hidden)mntAnima(true)});
 checaManut();setInterval(()=>{if(document.visibilityState==='visible')checaManut()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checaManut()});
 </script>
 <div class="mnt" id="mnt" hidden role="dialog" aria-modal="true" aria-labelledby="mntTit"><div class="mnt-c">
-  <div class="mnt-ic" aria-hidden="true"><span>🛠️</span></div>
-  <p class="mnt-marca">DKM</p>
-  <h1 id="mntTit">Estamos arrumando a vitrine</h1>
+  <div class="mnt-palco" aria-hidden="true">
+  <svg class="mnt-cena2" viewBox="0 0 420 300">
+    <defs>
+      <pattern id="mGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(143,125,255,.09)" stroke-width="1"/></pattern>
+      <radialGradient id="mFundo" cx="45%" cy="62%" r="62%"><stop offset="0" stop-color="#241a5c" stop-opacity=".95"/><stop offset=".55" stop-color="#120e2c" stop-opacity=".6"/><stop offset="1" stop-color="#07060f" stop-opacity="0"/></radialGradient>
+      <filter id="mNeon" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="mBlur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.5"/></filter>
+      <filter id="mBlurG" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+      <radialGradient id="mLuzG"><stop offset="0" stop-color="#fff6dc" stop-opacity=".9"/><stop offset=".18" stop-color="#ffc06b" stop-opacity=".55"/><stop offset=".55" stop-color="#ff7a1a" stop-opacity=".16"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="mRimG" gradientUnits="userSpaceOnUse" x1="206" y1="0" x2="270" y2="0"><stop offset="0" stop-color="#ffb066"/><stop offset=".3" stop-color="#c0582a"/><stop offset=".62" stop-color="#2a1630" stop-opacity=".6"/><stop offset="1" stop-color="#0b0918" stop-opacity="0"/></linearGradient>
+      <linearGradient id="mChao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1536"/><stop offset="1" stop-color="#07060f"/></linearGradient>
+      <linearGradient id="mTanque" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2d74"/><stop offset=".45" stop-color="#5b49b8"/><stop offset="1" stop-color="#1c1640"/></linearGradient>
+      <g id="mCaraF" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="259" y1="233" x2="261" y2="257" stroke-width="13"/><line x1="261" y1="257" x2="284" y2="259" stroke-width="11"/>
+        <rect x="280" y="252" width="14" height="10" rx="3" stroke-width="0"/>
+        <line x1="253" y1="234" x2="235" y2="238" stroke-width="13"/><line x1="235" y1="238" x2="237" y2="257" stroke-width="11"/>
+        <rect x="226" y="253" width="20" height="10" rx="3.5" stroke-width="0"/>
+        <line x1="256" y1="232" x2="246" y2="207" stroke-width="23"/>
+        <line x1="249" y1="213" x2="236" y2="229" stroke-width="8"/><line x1="236" y1="229" x2="224" y2="238" stroke-width="7"/>
+        <line x1="243" y1="210" x2="231" y2="226" stroke-width="9"/><line x1="231" y1="226" x2="219" y2="235" stroke-width="8"/>
+        <circle cx="218" cy="235.5" r="4.6" stroke-width="0"/>
+        <ellipse cx="242" cy="192" rx="12" ry="13" stroke-width="0"/>
+        <path d="M232 184 q10-9 21 0 l-2 3 q-9-6-17 0z" stroke-width="0"/>
+      </g>
+    </defs>
+    <rect width="420" height="300" fill="#07060f"/>
+    <rect width="420" height="300" fill="url(#mFundo)"/>
+    <rect width="420" height="300" fill="url(#mGrid)"/>
+    <rect x="0" y="262" width="420" height="38" fill="url(#mChao)"/>
+    <line x1="0" y1="262" x2="420" y2="262" stroke="#3b3270" stroke-width="1.5"/>
+    <rect x="30" y="268" width="360" height="5" rx="2.5" fill="#6d5efc" filter="url(#mBlur)" opacity=".75"/>
+    <rect x="30" y="269" width="360" height="3" rx="1.5" fill="#a79bff"/>
+    <!-- grua -->
+    <g class="m-grua">
+      <path d="M232 18H420M232 32H420M232 18v14" fill="none" stroke="#4b4290" stroke-width="3"/>
+      <path d="M232 32L246 18L260 32L274 18L288 32L302 18L316 32L330 18L344 32L358 18L372 32L386 18L400 32L414 18" fill="none" stroke="#4b4290" stroke-width="1.6"/>
+      <rect x="321" y="30" width="18" height="8" rx="2" fill="#6d5efc"/>
+      <circle class="m-pisca" cx="234" cy="13" r="3.2" fill="#ff4d4d"/>
+    </g>
+    <!-- M chegando pendurado -->
+    <g class="m-pend">
+      <line x1="330" y1="38" x2="330" y2="98" stroke="#a49bd6" stroke-width="1.6"/>
+      <path d="M330 98v5a5.5 5.5 0 1 0 5.5 5.5" fill="none" stroke="#d8d2f5" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M330 104L294 127M330 104L366 127" stroke="#a49bd6" stroke-width="1.3"/>
+      <path d="M294 236V128L330 182L366 128V236" fill="none" stroke="#231e45" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M294 236V128L330 182L366 128V236" fill="none" stroke="#3d3572" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- D aceso -->
+    <g class="m-d" filter="url(#mNeon)">
+      <path d="M48 154V260H76C114 260 132 236 132 207C132 178 114 154 76 154Z" fill="none" stroke="#a78bfa" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M48 154V260H76C114 260 132 236 132 207C132 178 114 154 76 154Z" fill="none" stroke="#f5f3ff" stroke-width="2.6" stroke-linejoin="round"/>
+    </g>
+    <!-- cone -->
+    <g><path d="M140 262L147 234L154 262Z" fill="#f97316"/><path d="M142.6 252h9.4l-1.4-6h-6.6z" fill="#fff" opacity=".9"/><rect x="136" y="259" width="22" height="4" rx="1.5" fill="#c2410c"/></g>
+    <!-- K: apagado embaixo, aceso por cima quando termina a solda -->
+    <path d="M168 154V260M168 214L226 154M186 197L232 260" fill="none" stroke="#231e45" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M168 154V260M168 214L226 154M186 197L232 260" fill="none" stroke="#3d3572" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="mntK" filter="url(#mNeon)" style="opacity:0">
+      <path d="M168 154V260M168 214L226 154M186 197L232 260" fill="none" stroke="#a78bfa" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M168 154V260M168 214L226 154M186 197L232 260" fill="none" stroke="#f5f3ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle id="mntHot" cx="215" cy="237" r="6" fill="#ff9a3c" filter="url(#mBlur)" opacity="0"/>
+    <!-- botijão e mangueira -->
+    <rect x="300" y="218" width="18" height="44" rx="8" fill="url(#mTanque)"/><rect x="305" y="212" width="8" height="8" rx="2" fill="#2a2350"/>
+    <path d="M309 214C300 196 268 250 222 237" fill="none" stroke="#17132c" stroke-width="2.6"/>
+    <!-- luz da solda -->
+    <ellipse id="mntChaoLuz" cx="214" cy="263" rx="80" ry="7" fill="#ff8a3d" filter="url(#mBlurG)" opacity="0"/>
+    <circle id="mntLuz" cx="212" cy="239" r="105" fill="url(#mLuzG)" opacity="0" style="mix-blend-mode:screen"/>
+    <!-- o soldador -->
+    <use href="#mCaraF" fill="#0d0b1c" stroke="#0d0b1c"/>
+    <use id="mntRim" href="#mCaraF" fill="url(#mRimG)" stroke="url(#mRimG)" opacity="0"/>
+    <path id="mntVisor" d="M230.5 188h7v10h-7a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3z" fill="#1f1b33"/>
+    <line x1="220" y1="235" x2="210" y2="239" stroke="#2c2a3d" stroke-width="4" stroke-linecap="round"/>
+    <g id="mntArco" opacity="0"><circle cx="208.5" cy="239.5" r="10" fill="#9ad8ff" filter="url(#mBlur)" opacity=".7"/><circle cx="208.5" cy="239.5" r="3.2" fill="#fff"/></g>
+  </svg>
+  <canvas id="mntFx"></canvas>
+  </div>
+  <p class="mnt-chip"><i></i>Vitrine em obras</p>
+  <h1 id="mntTit">Estamos montando a vitrine</h1>
   <p class="mnt-msg" id="mntMsg">Estamos atualizando os produtos e preços. Voltamos já!</p>
   <p class="mnt-volta" id="mntVolta" hidden></p>
   <a class="mnt-zap" id="mntZap" href="#" target="_blank" rel="noopener">💬 Falar com a gente no WhatsApp</a>
