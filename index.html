@@ -262,6 +262,20 @@ textarea.inp{resize:vertical;min-height:92px;line-height:1.4}
 .rv-sug button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit;font-size:13.5px}
 .rv-sug button:last-child{border-bottom:0}.rv-sug button:hover,.rv-sug button:focus{background:var(--accent-soft)}
 .rv-sug small{color:var(--muted)}
+.rv-lista-b{display:grid;gap:8px;padding:0 14px 12px}.rv-lista-b textarea{width:100%;min-height:140px;resize:vertical;font:inherit;font-size:14px;line-height:1.5}
+.rv-lista-p{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.rv-lista-p .note{font-size:12.5px;flex:1 1 220px}
+.rv-fbox{display:flex;gap:4px;align-items:center;flex:none}
+.rv-th{width:46px;height:46px;border-radius:10px;border:1px dashed var(--line);background:var(--surface);display:grid;place-items:center;overflow:hidden;position:relative;cursor:pointer;font-size:18px;padding:0;color:var(--ink)}
+.rv-th img{width:100%;height:100%;object-fit:cover}.rv-th em{position:absolute;left:0;right:0;bottom:0;font-size:9px;font-style:normal;font-weight:800;background:var(--accent);color:var(--accent-ink);text-align:center;line-height:1.5}
+.rv-cola{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:14px;padding:0}
+.rv-lig.cad{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.rv-lig span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.rv-linha{margin:0;font-size:12px;overflow-wrap:anywhere}
+.rv-alts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.rv-alt{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;max-width:100%;text-align:left}
+.rv-alt:hover{border-color:var(--accent)}.rv-alt small{color:var(--muted)}
+.rp-sep{padding:8px 14px;font-size:12px;font-weight:700;color:var(--muted);background:var(--surface-2);border-bottom:1px solid var(--line)}
+.rp-r.fora .rp-i b{color:color-mix(in srgb,var(--ink) 88%,var(--muted))}
 .rv-dup{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--warn-soft);font-size:13px}
 .item-top select{flex:1 1 220px}
 .item-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -1372,6 +1386,29 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
 @media (max-width:560px){.es-p .vit-tg.sm{display:flex;width:max-content;margin:7px 0 2px}}
 .es-vitf small{font-size:11px;font-weight:700;opacity:.7;margin-left:3px}.es-vitf[hidden]{display:none}
 .es-vitf [data-estvit="sim"][aria-pressed="true"]{background:var(--good)!important;color:#05210f!important}
+.ct-cad{margin-top:12px;border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line));border-radius:14px;padding:10px;display:grid;gap:8px;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.ct-cad-h{display:grid;gap:2px}.ct-cad-h .note{font-size:12.5px}.ct-cad-l{display:grid;gap:6px}
+.ct-cad-i{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px 6px 6px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.ct-cad-i img,.ct-cad-i .ph{width:44px;height:44px;border-radius:10px;object-fit:cover;display:grid;place-items:center;background:var(--surface-2)}
+.ct-cad-i b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13.5px;overflow:hidden;overflow-wrap:anywhere}.ct-cad-i small{font-size:12px;color:var(--muted)}
+.es-meuf small{font-size:11px;font-weight:700;opacity:.7;margin-left:3px}.es-meuf[hidden]{display:none}
+.es-meuf [data-estmeu="sim"][aria-pressed="true"]{background:var(--accent)!important;color:var(--accent-ink)!important}
+.es-meuf [data-estmeu="nao"][aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 22%,var(--surface))!important;color:var(--ink)!important}
+.meu-tg .vt-i{font-size:13px;line-height:1;margin-left:4px}.vit-tg.sm.meu-tg .vt-i{font-size:11px;margin-left:3px}
+.meu-tg[aria-pressed="true"] .vt-sw{background:var(--accent)}.meu-tg[aria-pressed="false"]{border-style:dashed}
+.es-p .meu-tg.sm{margin-left:6px}
+.es.fora,.es-ic.fora{border-style:dashed;background:color-mix(in srgb,var(--accent) 5%,var(--surface))}.es-ln.fora{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.ic-vt .vit-tg .vt-l{white-space:nowrap}
+.es.fora .es-n>b{color:color-mix(in srgb,var(--ink) 85%,var(--muted))}
+.es-forn{font-style:normal;color:color-mix(in srgb,var(--accent) 75%,var(--ink))}.es-tbl .es-forn{font-size:11px;margin-left:4px;white-space:nowrap}
+.es-meu{display:flex;align-items:center;justify-content:flex-end}
+.es-tbl tr.fora td{background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.ic-q.ic-fora{background:var(--surface);color:var(--ink);border:1px dashed var(--line);font-size:12px}
+.ic-vt{display:flex;flex-wrap:wrap;gap:4px}.ln-vt{display:inline-flex;gap:4px;align-items:center}
+.es-fora-n{color:var(--muted);font-weight:600}
+.pe-box{width:min(480px,100%)}.pe-top{display:flex;gap:12px;align-items:center}.pe-top img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none;border:1px solid var(--line)}.pe-top .note{margin:0}
+.pe-row .meu-tg{min-width:150px}
+@media (max-width:560px){.es-meu{grid-area:q;justify-self:start}.es-p .meu-tg.sm{margin:4px 0 2px}.ln-vt .meu-tg[aria-pressed="true"]{display:none}}
 .ic-vit{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--good);box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .modo-pequenos .ic-vit{width:16px;height:16px;font-size:9px;right:-3px;bottom:-3px}
 .ic-vt{justify-self:start}
@@ -1637,6 +1674,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
         <div class="seg" role="group" aria-label="Ordenar"><button type="button" data-eord="nome">A-Z</button><button type="button" data-eord="qtd">Mais peças</button><button type="button" data-eord="valor">Mais valor</button><button type="button" data-eord="local">Local</button></div>
         <label class="es-tem"><input type="checkbox" id="estTem"><span class="es-sw" aria-hidden="true"></span>Só o que tem</label>
         <button type="button" class="btn sm limpa-f" id="estLimpaF" hidden>✕ Limpar filtros</button>
+        <div class="seg es-meuf" role="group" aria-label="Meu estoque"><button type="button" data-estmeu="todos">Tudo <small data-estmn="todos"></small></button><button type="button" data-estmeu="sim">📦 No meu estoque <small data-estmn="sim"></small></button><button type="button" data-estmeu="nao">🧾 Fora do estoque <small data-estmn="nao"></small></button></div>
         <div class="seg es-vitf" role="group" aria-label="Vitrine"><button type="button" data-estvit="todos">Todos</button><button type="button" data-estvit="sim">🟢 Na vitrine <small data-estvn="sim"></small></button><button type="button" data-estvit="nao">⚪ Fora <small data-estvn="nao"></small></button></div>
         <div class="es-chips" id="estCats"></div><div class="es-chips" id="estLocs"></div><span class="note vn-res" id="estRes"></span></div>
       <div class="alert warn es-dif" id="estDif" hidden></div>
@@ -1688,8 +1726,15 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
           <div class="field" style="width:170px"><label for="rData">Data da compra</label><input id="rData" class="inp" type="date"></div>
           <div class="field" style="flex:1 1 200px"><label for="rObs">Observação</label><input id="rObs" class="inp" placeholder="opcional"></div>
         </div>
+        <details class="rv-pick rv-lista" id="revLista">
+          <summary><b>📝 Lançar a lista inteira</b><span class="sub">escreva ou cole tudo de uma vez · o sistema liga cada linha ao produto certo</span></summary>
+          <div class="rv-lista-b">
+            <textarea id="rlTxt" class="inp" rows="6" spellcheck="false" placeholder="Um produto por linha (quantidade, produto e custo):&#10;10 película privacidade A15 3,50&#10;5 cabo usb-c 1m 8,00&#10;2 power bank 10000mah bte98 82,00"></textarea>
+            <div class="rv-lista-p"><span class="note">Quantidade no começo e o custo no fim (os dois são opcionais). Pode colar de planilha ou do WhatsApp.</span><button class="btn pri" type="button" id="rlOk">Lançar a lista</button></div>
+          </div>
+        </details>
         <details class="rv-pick" id="revPick">
-          <summary><b>📦 Escolher do estoque</b><span class="sub">toque no <b>+</b> do produto que chegou · quantidade e custo você ajusta embaixo</span></summary>
+          <summary><b>📦 Escolher do estoque</b><span class="sub">toque no <b>+</b> do produto que chegou · buscando, aparece também o Cadastro de produtos</span></summary>
           <div class="rv-pick-f">
             <input id="rpQ" class="inp" type="search" placeholder="🔎 Buscar no estoque (nome, modelo, cor)…" autocomplete="off">
             <select id="rpCat" class="inp" aria-label="Categoria"><option value="">Todas as categorias</option></select>
@@ -2399,7 +2444,7 @@ async function renomeiaCliente(velho,novoTxt){const novo=chave(novoTxt),pat=Stri
   else if(antigo&&antigo.nome!==novo)await sb.from('clientes').update({nome:novo}).eq('nome',antigo.nome)}
 function contaN(el,para){if(MENOS_MOV()||!para){el.textContent=para;return}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/700);el.textContent=Math.round(para*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 /* ===== ESTOQUE: tudo que tem, com quantidade, custo, venda e local — editar na hora ===== */
-let EST={vit:'todos',q:'',cat:'Todas',loc:'',f:'todos',ord:'nome',dir:1,lim:60,ed:null,modo:(()=>{try{return localStorage.getItem('dkm-est-modo')||'blocos'}catch(e){return'blocos'}})(),tem:(()=>{try{return localStorage.getItem('dkm-est-tem')==='1'}catch(e){return false}})()},estFila={},EST_FOTO=null;
+let EST={manter:new Set(),meu:'todos',vit:'todos',q:'',cat:'Todas',loc:'',f:'todos',ord:'nome',dir:1,lim:60,ed:null,modo:(()=>{try{return localStorage.getItem('dkm-est-modo')||'blocos'}catch(e){return'blocos'}})(),tem:(()=>{try{return localStorage.getItem('dkm-est-tem')==='1'}catch(e){return false}})()},estFila={},EST_FOTO=null;
 /* modos de exibição iguais aos do Windows */
 const MODOS_EST=[['grandes','Ícones grandes','<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>'],
   ['medios','Ícones médios','<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/>'],
@@ -2410,7 +2455,7 @@ const MODOS_EST=[['grandes','Ícones grandes','<rect x="3" y="3" width="8" heigh
 const mgE=e=>e.v>0?Math.round((e.v-e.c)/e.v*100):null;
 /* vitrine direto do estoque */
 function catLig(){try{return !!CAT.ok}catch(er){return false}}
-function vitItem(e){try{if(!CAT.ok)return null;return CAT.itens.find(x=>x.ref==='EST:'+e.id)||CAT.itens.find(x=>x.produto_id===e.id&&x.origem==='ESTOQUE')||null}catch(er){return null}}
+function vitItem(e){try{if(!CAT.ok)return null;return CAT.itens.find(x=>x.ref==='EST:'+e.id)||CAT.itens.find(x=>x.produto_id===e.id&&x.origem==='ESTOQUE')||CAT.itens.find(x=>x.produto_id===e.id)||null}catch(er){return null}}
 function vitOn(e){const x=vitItem(e);return !!(x&&x.ativo&&x.preco>0)}
 /* 📱 a vitrine pergunta "Para qual celular?" (e 🎨 a cor). Automático igual à vitrine, ou do jeito que você escolher no produto */
 const VP_PEL=/pel[ií]cula|protetor de c[aâ]mera/i,VP_CAPA=/\bcapa|capinha|\bcase\b/i,VP_NAOCEL=/airpods?|fone|rel[oó]gio|watch|tablet|carregador|cabo|garrafa|copo|caixa|notebook|mochila/i;
@@ -2439,18 +2484,18 @@ function iconeEst(e,i){const ft=fotoEst(e.id),mg=mgE(e),big=EST.modo!=='pequenos
   return `<article class="ei es-ic${e.qt<=0?' zero':e.qt===1?' acaba':''}" style="--i:${Math.min(i,30)}" data-eid="${e.id}" tabindex="0" title="${esc(cap(e.p)+' '+e.m+(nz(e.t)?' '+cap(e.t):''))}">
     <div class="ic-foto">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>${esc(iniciais(e.p))}</span>`}<b class="ic-q num">${e.qt}</b>${e.l&&big?`<i class="ic-loc">📍${esc(e.l)}</i>`:''}${vitOn(e)?'<i class="ic-vit" title="Na vitrine">🛍️</i>':''}</div>
     <div class="ic-n">${nz(e.m)?`<span class="ic-m">${mdl(e)}</span>`:''}<b>${esc(nomeP(e))}</b>${tagTipo(e)}${nz(e.t)?`<span>${esc(cap(e.t))}</span>`:''}${big?`<small class="num">${brl(e.v)}${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}</small>`:''}</div>
-    ${EST.modo==='grandes'?`<div class="ic-vt">${vitBtn(e,1)}</div><div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>`:''}</article>`}
+    ${EST.modo==='grandes'?`<div class="ic-vt">${vitBtn(e,1)}${meuBtn(true,1,1)}</div><div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>`:''}</article>`}
 function linhaEst(e,i){const ft=fotoEst(e.id);
   return `<div class="ei es-ln${e.qt<=0?' zero':e.qt===1?' acaba':''}" style="--i:${Math.min(i,30)}" data-eid="${e.id}" tabindex="0"><span class="ln-f">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:''}</span>
     <span class="ln-n">${mdl(e,1)} <b>${esc(nomeP(e))}</b>${tagTipo(e)}${e.b?` <small class="es-marca">${esc(cap(e.b))}</small>`:''}${nz(e.t)?` <span>${esc(cap(e.t))}</span>`:''}</span>
-    <span class="ln-l">${e.l?'📍'+esc(e.l):''}</span><span class="ln-v num">${brl(e.v)}</span><span class="ln-vt">${vitBtn(e,1)}</span>
+    <span class="ln-l">${e.l?'📍'+esc(e.l):''}</span><span class="ln-v num">${brl(e.v)}</span><span class="ln-vt">${vitBtn(e,1)}${meuBtn(true,1)}</span>
     <span class="es-q mini"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></span></div>`}
-const COLS_EST=[['nome','Produto'],['vit','Vitrine'],['marca','Marca'],['modelo','Modelo'],['cor','Cor'],['cat','Categoria'],['local','Local'],['qtd','Qtd'],['custo','Custo'],['venda','Venda'],['margem','Margem'],['valor','Valor em estoque']];
+const COLS_EST=[['nome','Produto'],['vit','Vitrine'],['meu','Estoque'],['marca','Marca'],['modelo','Modelo'],['cor','Cor'],['cat','Categoria'],['local','Local'],['qtd','Qtd'],['custo','Custo'],['venda','Venda'],['margem','Margem'],['valor','Valor em estoque']];
 function tabelaEst(V){const sb2=k=>EST.ord===k?(EST.dir>0?' ▲':' ▼'):'';
-  return `<div class="tbl-wrap es-tblw"><table class="es-tbl"><thead><tr>${COLS_EST.map(([k,t])=>`<th data-eth="${k}" class="${['qtd','custo','venda','margem','valor'].includes(k)?'r':k==='vit'?'c':''}${EST.ord===k?' on':''}">${t}${sb2(k)}</th>`).join('')}</tr></thead><tbody>
-    ${V.map((e,i)=>{const mg=mgE(e),ft=fotoEst(e.id);return `<tr class="ei es-tr${e.qt<=0?' zero':e.qt===1?' acaba':''}" data-eid="${e.id}" tabindex="0"><td class="tp"><span class="tpw"><span class="ln-f">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:''}</span><b>${esc(nomeP(e))}</b>${tagTipo(e)}</span></td><td class="c tv">${vitBtn(e,1)}</td><td>${esc(cap(e.b||''))}</td><td>${mdl(e,1)}</td><td>${esc(cap(nz(e.t)))}</td><td>${esc(e.cat)}</td><td>${esc(e.l||'')}</td>
+  return `<div class="tbl-wrap es-tblw"><table class="es-tbl"><thead><tr>${COLS_EST.map(([k,t])=>`<th data-eth="${k}" class="${['qtd','custo','venda','margem','valor'].includes(k)?'r':k==='vit'||k==='meu'?'c':''}${EST.ord===k?' on':''}">${t}${sb2(k)}</th>`).join('')}</tr></thead><tbody>
+    ${V.map((e,i)=>{if(e.virt)return trEstV(e);const mg=mgE(e),ft=fotoEst(e.id);return `<tr class="ei es-tr${e.qt<=0?' zero':e.qt===1?' acaba':''}" data-eid="${e.id}" tabindex="0"><td class="tp"><span class="tpw"><span class="ln-f">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:''}</span><b>${esc(nomeP(e))}</b>${tagTipo(e)}</span></td><td class="c tv">${vitBtn(e,1)}</td><td class="c tv">${meuBtn(true,1)}</td><td>${esc(cap(e.b||''))}</td><td>${mdl(e,1)}</td><td>${esc(cap(nz(e.t)))}</td><td>${esc(e.cat)}</td><td>${esc(e.l||'')}</td>
       <td class="r"><input class="num tq" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"></td><td class="r num">${brl(e.c)}</td><td class="r num">${brl(e.v)}</td><td class="r ${mg!=null&&mg<30?'baixa':''}">${mg!=null?mg+'%':'–'}</td><td class="r num">${brl(estPeca(e)*e.c)}</td></tr>`}).join('')}
-    </tbody><tfoot><tr><td colspan="7"><b>${V.length} produtos</b>${catLig()?` <span class="note">· ${V.filter(vitOn).length} na vitrine</span>`:''}</td><td class="r num"><b>${V.reduce((a,e)=>a+estPeca(e),0)}</b></td><td></td><td></td><td></td><td class="r num"><b>${brl(V.reduce((a,e)=>a+estPeca(e)*e.c,0))}</b></td></tr></tfoot></table></div>`}
+    </tbody><tfoot><tr><td colspan="8"><b>${V.length} produtos</b>${catLig()?` <span class="note">· ${V.filter(vitE).length} na vitrine${V.some(e=>e.virt)?` · ${V.filter(e=>e.virt).length} fora do meu estoque`:''}</span>`:''}</td><td class="r num"><b>${V.reduce((a,e)=>a+estPeca(e),0)}</b></td><td></td><td></td><td></td><td class="r num"><b>${brl(V.reduce((a,e)=>a+estPeca(e)*e.c,0))}</b></td></tr></tfoot></table></div>`}
 /* foto do produto do estoque: vai para o catálogo (a mesma foto aparece na vitrine) */
 async function fotoProduto(e,arquivo){if(!CAT.ok)throw new Error('O catálogo ainda não está ligado (02_catalogo.sql).');const b=await reduzFoto(arquivo,900);const path=`manual/est-${e.id}-${Date.now()}.jpg`;
   const {error}=await sb.storage.from('catalogo').upload(path,b,{contentType:'image/jpeg',upsert:true,cacheControl:'31536000'});if(error)throw error;
@@ -2509,8 +2554,104 @@ function cortaFoto(arquivo,de){return new Promise(res=>{const url=URL.createObje
 /* estoque e vitrine andam juntos: mudou preço, custo ou nome no estoque, muda no catálogo também */
 async function syncCatalogo(e){if(!CAT.ok||!e||!e.id)return;const ref='EST:'+e.id,ag=new Date().toISOString(),ja=CAT.itens.find(x=>x.ref===ref)||CAT.itens.find(x=>x.produto_id===e.id);
   const nome=[cap(e.p),nz(e.m),nz(e.t)?cap(e.t):''].filter(Boolean).join(' ');
-  if(ja){const up={nome,categoria:e.cat,custo:+e.c||0,...(+e.v>0?{preco:+e.v,preco_manual:true}:{}),atualizado_em:ag};const r=await sb.from('catalogo_itens').update(up).eq('id',ja.id);if(!r.error)Object.assign(ja,up);return}
+  if(ja){const forn=ja.origem!=='ESTOQUE',up={...(forn&&chave(ja.nome)===chave(nome)?{}:{nome}),...(forn?{}:{categoria:e.cat}),...(forn&&!(+e.c>0)?{}:{custo:+e.c||0}),...(+e.v>0?{preco:+e.v,preco_manual:true}:{}),atualizado_em:ag};const r=await sb.from('catalogo_itens').update(up).eq('id',ja.id);if(!r.error)Object.assign(ja,up);return}
   if(+e.v>0){const r=await sb.from('catalogo_itens').insert({ref,origem:'ESTOQUE',fornecedor:'',produto_id:e.id,nome,categoria:e.cat,custo:+e.c||0,preco:+e.v,preco_manual:true,foto:'',ativo:true,destaque:false,atualizado_em:ag}).select().single();if(!r.error&&r.data)CAT.itens.push(r.data)}}
+/* ===== 📦 NO MEU ESTOQUE: produto do fornecedor (Cadastro de produtos) que passa a estar comigo ===== */
+function estDoCat(x){return x&&x.produto_id!=null?S.est.find(e=>e.id===x.produto_id)||null:null}
+let CATV={};
+function catKey(c){return bNorm(c).split(' ').filter(Boolean).map(bSing).join(' ')}
+/* categoria do item do fornecedor no jeito do estoque (Cabo → Cabos, Carregador → Carregadores…) */
+function catV(x){const c=String(x.categoria||'').trim()||categoria(x.nome),k=catKey(c);
+  if(CATV._n!==S.est.length){CATV={_n:S.est.length};CATS().forEach(s=>{CATV[catKey(s)]=s})}return CATV[k]||(CATV[k]=c)}
+/* busca rápida nos 7 mil itens do catálogo (texto já normalizado e guardado) */
+function buscaOkX(x,W){if(!W||!W.length)return true;const k=x.nome+'|'+x.categoria+'|'+x.fornecedor;
+  if(x._bk!==k){x._bk=k;x._bt=bNorm(x.nome+' '+(x.categoria||''));x._bte=x._bt+' '+bNorm(x.fornecedor||'');x._btc=x._bte.replace(/ /g,'')}
+  return W.every(w=>B_CAPAW.has(w)?B_CAPA.test(x._bt):x._bte.includes(w)||(w.length>=4&&x._btc.includes(w)))}
+function vitE(e){return e.virt?naVitCat(e.x):vitOn(e)}
+function rkE(e){return e.virt?(e.x.ativo?1:2):0}
+function fotoV(e){return e.x.foto?fotoCat(e.x.foto):''}
+function origV(e){return e.x.origem==='ESTOQUE'?'tirado do estoque':(e.x.fornecedor||origemTxt(e.x))}
+/* o que não está no meu estoque e aparece na lista: o que está na vitrine; buscando, aparece o cadastro todo */
+function virtEst(){if(!catLig())return[];const ids=new Set(S.est.map(e=>e.id)),W=EST.q.trim().length>=2?buscaQ(EST.q):null,out=[];
+  for(const x of CAT.itens){if(x.produto_id!=null&&ids.has(x.produto_id))continue;if(!x.ativo&&!EST.manter.has(x.id)&&!(W&&buscaOkX(x,W)))continue;
+    out.push({virt:1,id:'c'+x.id,x,qt:null,p:String(x.nome||''),m:'',t:'',b:'',l:'',c:+x.custo||0,v:+x.preco||0,cat:catV(x)})}
+  return out}
+function meuBtn(on,sm,curto){return `<button type="button" class="vit-tg meu-tg${sm?' sm':''}" ${on?'data-emeu':'data-vmeu'} aria-pressed="${on}" title="${on?'Está no meu estoque. Toque para tirar (só com a quantidade zerada)':'Não está no meu estoque: vem do fornecedor. Toque para colocar e dizer quantas peças tem'}"><span class="vt-i" aria-hidden="true">📦</span><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${on?(curto?'No estoque':'No meu estoque'):'Fora do estoque'}</span></button>`}
+function vitBtnV(e,sm){const x=e.x,on=naVitCat(x),sp=!on&&!(x.preco>0);return `<button type="button" class="vit-tg${sm?' sm':''}" data-vvit aria-pressed="${on}"${sp?' data-sempreco':''} title="${on?'Está na vitrine. Toque para tirar':sp?'Sem preço de venda: coloque o preço para ir para a vitrine':'Fora da vitrine. Toque para colocar'}"><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${on?'Na vitrine':sp?'Sem preço':'Fora da vitrine'}</span></button>`}
+function cartaoEstV(e,i){const mg=mgE(e),ft=fotoV(e);
+  return `<article class="es fora" style="--i:${Math.min(i,20)}" data-vid="${e.x.id}">
+    <button type="button" class="es-foto" data-vfoto title="${ft?'Trocar a foto':'Pôr foto'} (no PC: mouse em cima + Ctrl+V cola a imagem copiada)">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>📷</span>`}</button>
+    <div class="es-n"><b>${esc(e.p)}</b><span>${esc(e.cat)} · <i class="es-forn">🧾 ${esc(origV(e))}</i></span>
+      <span class="es-p">custo <b class="num">${brl(e.c)}</b> · venda <b class="num">${brl(e.v)}</b>${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}${vitBtnV(e,1)}</span></div>
+    <div class="es-meu">${meuBtn(false)}</div>
+    <div class="es-bts"><button class="ic-bt" type="button" data-ved title="Editar" aria-label="Editar">✏️</button></div></article>`}
+function iconeEstV(e,i){const ft=fotoV(e),mg=mgE(e),big=EST.modo!=='pequenos';
+  return `<article class="ei es-ic fora" style="--i:${Math.min(i,30)}" data-vid="${e.x.id}" tabindex="0" title="${esc(e.p)} · fora do meu estoque (${esc(origV(e))})">
+    <div class="ic-foto">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>${esc(iniciais(e.p))}</span>`}<b class="ic-q ic-fora" title="Fora do meu estoque">🧾</b>${naVitCat(e.x)?'<i class="ic-vit" title="Na vitrine">🛍️</i>':''}</div>
+    <div class="ic-n"><b>${esc(e.p)}</b>${big?`<span>🧾 ${esc(origV(e))}</span><small class="num">${brl(e.v)}${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}</small>`:''}</div>
+    ${EST.modo==='grandes'?`<div class="ic-vt">${vitBtnV(e,1)}${meuBtn(false,1,1)}</div>`:''}</article>`}
+function linhaEstV(e,i){const ft=fotoV(e);
+  return `<div class="ei es-ln fora" style="--i:${Math.min(i,30)}" data-vid="${e.x.id}" tabindex="0"><span class="ln-f">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:''}</span>
+    <span class="ln-n"><b>${esc(e.p)}</b> <span>🧾 ${esc(origV(e))}</span></span>
+    <span class="ln-l"></span><span class="ln-v num">${brl(e.v)}</span><span class="ln-vt">${vitBtnV(e,1)}${meuBtn(false,1)}</span><span class="ln-q0"></span></div>`}
+function trEstV(e){const mg=mgE(e),ft=fotoV(e);
+  return `<tr class="ei es-tr fora" data-vid="${e.x.id}" tabindex="0"><td class="tp"><span class="tpw"><span class="ln-f">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:''}</span><b>${esc(e.p)}</b> <small class="es-forn">🧾 ${esc(origV(e))}</small></span></td><td class="c tv">${vitBtnV(e,1)}</td><td class="c tv">${meuBtn(false,1)}</td><td></td><td></td><td></td><td>${esc(e.cat)}</td><td></td>
+    <td class="r note">–</td><td class="r num">${brl(e.c)}</td><td class="r num">${brl(e.v)}</td><td class="r ${mg!=null&&mg<30?'baixa':''}">${mg!=null?mg+'%':'–'}</td><td class="r note">–</td></tr>`}
+/* sugestões em botões (funcionam no celular) */
+function sugBt(inp,bx,lista,max){const m=ev=>{const T=lista(),fo=ev&&ev.type==='focus',ig=T.some(c=>chave(c)===chave(inp.value)),t=fo&&ig?'':chave(semAc(inp.value)),L=T.filter(c=>!t||chave(semAc(c)).includes(t));
+    bx.innerHTML=(!fo&&ig&&L.length===1)?'':L.slice(0,max||10).map(c=>`<button type="button" data-sg="${esc(c)}">${esc(c)}</button>`).join('')};
+  inp.addEventListener('focus',m);inp.addEventListener('input',m);inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp)bx.innerHTML=''},150));
+  bx.onmousedown=ev=>ev.preventDefault();bx.onclick=ev=>{const b=ev.target.closest('[data-sg]');if(!b)return;inp.value=b.dataset.sg;bx.innerHTML='';inp.dispatchEvent(new Event('change'))}}
+function linhaEstDB(x,L){return{id:x.id,qt:+x.qtd||0,p:x.produto,m:x.modelo||'',t:x.cor||'',c:+x.custo||0,v:+x.venda||0,cat:x.categoria||categoria(x.produto),l:String(x.local||L||'').toUpperCase(),b:x.marca||''}}
+/* cria (ou reativa) o produto no estoque e liga ao MESMO item do catálogo: nada duplica na vitrine */
+async function poeNoEstoque(x,o={}){const ja=estDoCat(x);if(ja)return ja;
+  const q=Math.max(0,parseInt(o.qtd)||0),L=normLoc(o.l||''),cat=String(o.cat||'').trim()||catV(x),c=o.c!=null&&isFinite(o.c)?r2(o.c):r2(+x.custo||0),v=o.v!=null&&isFinite(o.v)&&o.v>0?r2(o.v):r2(+x.preco||0);
+  const P=String(x.nome||'').trim().replace(/\s+/g,' ').toUpperCase();let d=null;
+  if(x.produto_id!=null){const up={ativo:true,qtd:q,custo:c,venda:v,...(L&&S.locOk?{local:L}:{})};const r=await sb.from('produtos').update(up).eq('id',x.produto_id).select();if(!r.error&&r.data&&r.data.length)d=r.data[0]}
+  if(!d){const row={ativo:true,produto:P,modelo:'',cor:'',categoria:cat,qtd:q,custo:c,venda:v,...(L&&S.locOk?{local:L}:{})};
+    let r=await sb.from('produtos').insert(row).select().single();if(r.error&&/local/i.test(r.error.message||'')){delete row.local;S.locOk=false;r=await sb.from('produtos').insert(row).select().single()}must(r);d=r.data}
+  const up={produto_id:d.id,atualizado_em:new Date().toISOString(),...(Math.abs((+x.custo||0)-c)>.004?{custo:c}:{}),...(v>0&&Math.abs((+x.preco||0)-v)>.004?{preco:v,preco_manual:true}:{})};
+  must(await sb.from('catalogo_itens').update(up).eq('id',x.id));Object.assign(x,up);
+  const e=linhaEstDB(d,L);S.est=S.est.filter(y=>y.id!==e.id);S.est.push(e);if(L&&!S.locOk)await poeLocal(e.id,L);
+  try{renderCatalogo()}catch(er){}return e}
+/* janela: quantas peças eu tenho → entra no estoque */
+function abrePoeEst(x,o={}){const e0=estDoCat(x);if(e0){if(o.depois)o.depois(e0,false);return}
+  const n2=v=>(+v||0).toFixed(2).replace('.',',');
+  const J=janela('poeEstOv',`<div class="cob-h"><div><b>📦 ${esc(o.titulo||'Colocar no meu estoque')}</b><span>${esc(x.nome)} · ${esc(origemTxt(x))}</span></div><button class="ic-bt" type="button" data-pex aria-label="Fechar">✕</button></div>
+    <div class="pe-top">${x.foto?`<img src="${esc(fotoCat(x.foto))}" alt="">`:''}<p class="note">${x.ativo?'Continua na vitrine do mesmo jeito. ':''}Agora ele conta no seu estoque e <b>baixa quando vender</b>.</p></div>
+    <div class="ced-g">
+      <div class="field"><label for="peQ">${esc(o.rotQ||'Quantas peças você tem?')}</label><div class="ctn-q"><button type="button" data-peq="-1" aria-label="Menos">−</button><input class="inp num" id="peQ" inputmode="numeric" value="${o.qtd??1}"><button type="button" data-peq="1" aria-label="Mais">+</button></div></div>
+      <div class="field"><label for="peL">Local <span class="note">(opcional)</span></label><input class="inp" id="peL" value="${esc(o.l||'')}" placeholder="Ex.: A1" autocomplete="off" style="text-transform:uppercase"><div class="ctn-sug" id="peLS"></div></div>
+      <div class="field"><label for="peC">Custo (R$)</label><input class="inp num" id="peC" inputmode="decimal" value="${n2(x.custo)}"></div>
+      <div class="field"><label for="peV">Venda (R$)</label><input class="inp num" id="peV" inputmode="decimal" value="${n2(x.preco)}"></div>
+      <div class="field ced-cheio"><label for="peCat">Categoria no estoque</label><input class="inp" id="peCat" value="${esc(catV(x))}" autocomplete="off"><div class="ctn-sug" id="peCS"></div></div></div>
+    <p class="note" id="peMsg" style="margin:0;color:var(--bad,#e5484d)" role="alert"></p>
+    <div class="cob-bts"><button class="btn" type="button" data-pex>Cancelar</button><button class="btn pri" type="button" id="peOk">${esc(o.botao||'Colocar no estoque')}</button></div>`,'ced-box pe-box');
+  const ov=J.ov;ov.querySelectorAll('[data-pex]').forEach(b=>b.onclick=J.fim);
+  ov.querySelectorAll('[data-peq]').forEach(b=>b.onclick=()=>{const i=$('#peQ');i.value=Math.max(0,(parseInt(i.value)||0)+ +b.dataset.peq)});
+  sugBt($('#peL'),$('#peLS'),LOCAIS,12);sugBt($('#peCat'),$('#peCS'),CATS,10);$('#peL').addEventListener('input',()=>{$('#peL').value=normLoc($('#peL').value)});
+  setTimeout(()=>{const i=$('#peQ');if(i){i.focus();i.select()}},120);
+  ov.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('input')){ev.preventDefault();$('#peOk').click()}});
+  $('#peOk').onclick=()=>busy($('#peOk'),async()=>{const q=Math.max(0,parseInt($('#peQ').value)||0),cs=$('#peC').value.trim(),vs=$('#peV').value.trim();
+    const e=await poeNoEstoque(x,{qtd:q,l:$('#peL').value,c:cs?dec(cs):null,v:vs?dec(vs):null,cat:$('#peCat').value.trim()});
+    J.fim();toast(`📦 ${x.nome} está no seu estoque com ${q} peça${q===1?'':'s'}`);if(o.depois)o.depois(e,true);else{try{renderEstoque()}catch(er){}}})}
+/* tirar do estoque: produto que veio do fornecedor volta a ser sob encomenda */
+async function tiraEstDB(e){must(await sb.from('produtos').update({ativo:false}).eq('id',e.id));
+  if(CAT.ok)for(const x of CAT.itens.filter(y=>y.produto_id===e.id&&y.origem!=='ESTOQUE')){const r=await sb.from('catalogo_itens').update({produto_id:null}).eq('id',x.id);if(!r.error)x.produto_id=null}}
+function tiraDoEst(e,depois){if(e.qt>0){toast(`Ainda tem ${e.qt} peça${e.qt===1?'':'s'} de ${nomeEstF(e)}. Zere a quantidade para tirar do estoque.`);return}
+  const x=vitItem(e),forn=!!(x&&x.origem!=='ESTOQUE');
+  const J=janela('tiraEstOv',`<div class="cob-h"><div><b>Tirar do meu estoque?</b><span>${esc(nomeEstF(e))}</span></div><button class="ic-bt" type="button" data-tex aria-label="Fechar">✕</button></div>
+    <p style="margin:0">${forn?`Ele volta a ser <b>sob encomenda</b> do ${esc(x.fornecedor||'fornecedor')} e continua no Cadastro de produtos${x.ativo?' e na vitrine':''}.`:'Ele sai das listas do estoque. As vendas antigas continuam.'}</p>
+    <div class="cob-bts"><button class="btn" type="button" data-tex>Cancelar</button><button class="btn danger" type="button" id="teOk">Tirar do estoque</button></div>`,'ced-box pe-box');
+  J.ov.querySelectorAll('[data-tex]').forEach(b=>b.onclick=J.fim);
+  $('#teOk').onclick=()=>busy($('#teOk'),async()=>{await tiraEstDB(e);if(x)EST.manter.add(x.id);S.est=S.est.filter(y=>y!==e);J.fim();toast(forn?`🧾 ${nomeEstF(e)} voltou a ser sob encomenda`:`${nomeEstF(e)} saiu do estoque`);if(depois)depois();await carregar()})}
+/* liga sozinho: produto novo no estoque com o MESMO nome de um item do cadastro (fornecedor) */
+async function ligaCatExato(e){if(!CAT.ok||!e||!e.id)return null;const n1=chave(nomeEstF(e)),n2=chave([e.p,e.m,e.t].filter(s=>nz(s)).join(' ')),ids=new Set(S.est.map(y=>y.id));
+  const x=CAT.itens.find(y=>y.origem!=='ESTOQUE'&&!(y.produto_id!=null&&ids.has(y.produto_id)&&y.produto_id!==e.id)&&(chave(y.nome)===n1||chave(y.nome)===n2));if(!x||x.produto_id===e.id)return x||null;
+  const r=await sb.from('catalogo_itens').update({produto_id:e.id,atualizado_em:new Date().toISOString()}).eq('id',x.id);if(r.error)return null;x.produto_id=e.id;
+  const up={};if(!(+e.v>0)&&x.preco>0)up.venda=+x.preco;if(!(+e.c>0)&&x.custo>0)up.custo=+x.custo;
+  if(Object.keys(up).length){const r2=await sb.from('produtos').update(up).eq('id',e.id);if(!r2.error){const y=S.est.find(z=>z.id===e.id);if(y){if(up.venda)y.v=up.venda;if(up.custo)y.c=up.custo}}}
+  return x}
 const blocoFoto=(url,id)=>`<div class="fo-box" ${id?`data-foid="${id}"`:''}><div class="fo-prev">${url?`<img src="${esc(url)}" alt="">`:'<span>📷<br>sem foto</span>'}</div><div class="fo-bts"><button class="btn sm pri" type="button" data-focam>📸 Tirar foto</button><button class="btn sm" type="button" data-fogal>🖼️ Da galeria</button><button class="btn sm" type="button" data-focola title="Colar a imagem que você copiou">📋 Colar</button><small class="note" data-fost>A foto aparece aqui e na vitrine.<span class="so-pc"> No PC: copie a imagem e aperte <kbd>Ctrl</kbd>+<kbd>V</kbd>.</span></small></div></div>`;
 /* liga o bloco de foto: produto que já existe sobe na hora; produto novo sobe ao salvar */
 function ligaFoto(box,e,poe){const prev=box.querySelector('.fo-prev'),st=box.querySelector('[data-fost]');
@@ -2531,11 +2672,13 @@ async function colaDaArea(){if(!(navigator.clipboard&&navigator.clipboard.read))
 function alvoFoto(el){const de=s=>el&&el.closest?el.closest(s):null,vis=n=>!!n&&n.getClientRects().length>0,caixa=b=>b&&b._usa&&vis(b)?{usa:b._usa}:null;
   const fm=de('.es-form,#ctNovo');let r=caixa(de('.fo-box'))||(fm&&caixa(fm.querySelector('.fo-box')))||caixa([...document.querySelectorAll('.fo-box')].find(b=>b._usa&&vis(b)));if(r)return r;
   const pk=de('#pdLista [data-pk]'),pp=pk?achaPD(pk.dataset.pk):null;
+  {const vc=de('#estLista [data-vid]'),xv=vc&&acha(vc.dataset.vid);if(xv)return{usa:async f=>{const a=await cortaFoto(f,xv.nome);if(!a)return;toast('📤 Enviando a foto…');busy(null,async()=>{await fotoItemCat(xv,a);toast(`📷 Foto de ${xv.nome} salva`);renderEstoque();try{renderCatalogo()}catch(er){}})}}}
   const ec=de('#estLista [data-eid]'),e=(ec&&S.est.find(x=>String(x.id)===ec.dataset.eid))||(pp&&pp.e);
   if(e)return{usa:async f=>{const a=await cortaFoto(f,nomeEstF(e));if(!a)return;toast('📤 Enviando a foto…');busy(null,async()=>{await fotoProduto(e,a);toast(`📷 Foto de ${nomeEstF(e)} salva`);renderEstoque()})}};
   const ci=de('#catLista [data-cid]'),x=(ci&&acha(ci.dataset.cid))||(pp&&!pp.e&&pp.x);
   if(x)return{usa:async f=>{const a=await cortaFoto(f,x.nome);if(!a)return;toast('📤 Enviando a foto…');busy(null,async()=>{const b=await reduzFoto(a);const path=`manual/${x.id}-${Date.now()}.jpg`;
     const {error}=await sb.storage.from('catalogo').upload(path,b,{contentType:'image/jpeg',upsert:true,cacheControl:'31536000'});if(error)throw error;await salvaItem(x,{foto:path});renderCatalogo();toast(`📷 Foto de ${x.nome} trocada`)})}};
+  {const ri=de('#revItens [data-ri]');if(ri&&rev){const i=+ri.dataset.ri;return{usa:f=>fotoRev(i,f)}}}
   if(vis($('#passoFoto')))return{usa:f=>{addFotos([f]);toast('📋 Foto colada na compra')}};
   return null}
 document.addEventListener('paste',ev=>{if(document.querySelector('.corte,.camx'))return;const dt=ev.clipboardData,fs=imgsDe(dt);if(!fs)return;
@@ -2543,51 +2686,53 @@ document.addEventListener('paste',ev=>{if(document.querySelector('.corte,.camx')
   ev.preventDefault();const a=alvoFoto([...document.querySelectorAll(':hover')].pop());
   if(!a){toast('📋 Para colar a foto: abra o produto (✏️) ou deixe o mouse em cima dele e aperte Ctrl+V');return}a.usa(fs[0])});
 const estPeca=e=>e.qt>0?e.qt:0;
-function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
+function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est,VX=virtEst(),LV=VX.length?[...L,...VX]:L;
   const pecas=L.reduce((a,e)=>a+estPeca(e),0),custo=L.reduce((a,e)=>a+estPeca(e)*e.c,0),venda=L.reduce((a,e)=>a+estPeca(e)*e.v,0),zer=L.filter(e=>e.qt<=0).length,aca=L.filter(e=>e.qt===1).length;
   $('#estTiles').innerHTML=[{ic:'📦',lbl:'Peças no estoque',val:pecas,foot:`${L.length} produtos`,k:'todos',on:EST.f==='todos'},{ic:'💰',lbl:'Valor em custo',val:custo,fmt:'brl0',foot:'o que você pagou'},{ic:'🏷️',lbl:'Valor de venda',val:venda,fmt:'brl0',foot:`lucro previsto ${brl0(venda-custo)}`},
     {ic:'⚠️',lbl:'Acabando',val:aca,foot:'só 1 peça',k:'acaba',on:EST.f==='acaba',cls:aca?'warn':''},{ic:'🚫',lbl:'Zerados',val:zer,foot:'sem peça',k:'zero',on:EST.f==='zero',cls:zer?'bad':''}].map(tileHTML).join('');
   animaNums($('#estTiles'));$$('#estTiles [data-tk]').forEach(b=>b.onclick=()=>{EST.f=EST.f===b.dataset.tk&&b.dataset.tk!=='todos'?'todos':b.dataset.tk;if(EST.f==='zero')EST.tem=false;EST.lim=60;renderEstoque()});
-  const q=chave(semAc(EST.q)).split(/\s+/).filter(Boolean),qB=buscaQ(EST.q),F={todos:()=>true,zero:e=>e.qt<=0,acaba:e=>e.qt===1};
-  const passa=(e,sem='')=>(sem==='vit'||EST.vit==='todos'||(EST.vit==='sim')===vitOn(e))&&(sem==='tem'||!EST.tem||e.qt>0)&&(sem==='f'||F[EST.f](e))&&(sem==='cat'||EST.cat==='Todas'||e.cat===EST.cat)&&(sem==='loc'||!EST.loc||(EST.loc==='*'?!e.l:e.l===EST.loc))&&(sem==='q'||buscaOk(e.p+' '+(e.b||'')+' '+e.m+' '+e.t+' '+e.cat,qB,e.l));
-  const conta=(sem,ok)=>L.reduce((a,e)=>a+(ok(e)&&passa(e,sem)?1:0),0);
-  $('#estCats').innerHTML=`<button type="button" class="cat-mais" data-enovo aria-label="Cadastrar produto">＋ Cadastrar</button>`+['Todas',...CATS()].map(c=>`<button type="button" data-ecat="${esc(c)}" aria-pressed="${c===EST.cat}">${esc(c)}<small>${conta('cat',e=>c==='Todas'||e.cat===c)}</small></button>`).join('');
+  const q=chave(semAc(EST.q)).split(/\s+/).filter(Boolean),qB=buscaQ(EST.q),F={todos:()=>true,zero:e=>!e.virt&&e.qt<=0,acaba:e=>!e.virt&&e.qt===1};
+  const passa=(e,sem='')=>(sem==='meu'||EST.meu==='todos'||(EST.meu==='sim')===!e.virt)&&(sem==='vit'||EST.vit==='todos'||(EST.vit==='sim')===vitE(e))&&(sem==='tem'||!EST.tem||e.qt>0)&&(sem==='f'||F[EST.f](e))&&(sem==='cat'||EST.cat==='Todas'||e.cat===EST.cat)&&(sem==='loc'||!EST.loc||(!e.virt&&(EST.loc==='*'?!e.l:e.l===EST.loc)))&&(sem==='q'||(e.virt?buscaOkX(e.x,qB):buscaOk(e.p+' '+(e.b||'')+' '+e.m+' '+e.t+' '+e.cat,qB,e.l)));
+  const conta=(sem,ok)=>LV.reduce((a,e)=>a+(ok(e)&&passa(e,sem)?1:0),0);
+  $('#estCats').innerHTML=`<button type="button" class="cat-mais" data-enovo aria-label="Cadastrar produto">＋ Cadastrar</button>`+['Todas',...CATS(),...[...new Set(VX.map(e=>e.cat))].filter(c=>!CATS().includes(c)).sort((a,b)=>a.localeCompare(b,'pt-BR')).filter(c=>c===EST.cat||conta('cat',e=>e.cat===c))].map(c=>`<button type="button" data-ecat="${esc(c)}" aria-pressed="${c===EST.cat}">${esc(c)}<small>${conta('cat',e=>c==='Todas'||e.cat===c)}</small></button>`).join('');
   const locs=LOCAIS();$('#estLocs').innerHTML=locs.length?[['','📍 Todos os locais'],...locs.map(l=>[l,'📍 '+l]),['*','Sem local']].map(([k,t])=>`<button type="button" data-eloc="${esc(k)}" aria-pressed="${k===EST.loc}">${esc(t)}<small>${conta('loc',e=>!k||(k==='*'?!e.l:e.l===k))}</small></button>`).join(''):'';
   $$('[data-ecat]').forEach(b=>b.onclick=()=>{EST.cat=b.dataset.ecat;EST.lim=60;renderEstoque()});
   $$('[data-enovo]').forEach(b=>b.onclick=()=>{EST.ed='novo';EST.base=null;renderEstoque();$('#estLista').scrollIntoView({block:'start',behavior:'smooth'})});$$('[data-eloc]').forEach(b=>b.onclick=()=>{EST.loc=b.dataset.eloc;EST.lim=60;renderEstoque()});
   $$('[data-eord]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.eord===EST.ord));
   {$$('[data-estvit]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.estvit===EST.vit);b.onclick=()=>{EST.vit=b.dataset.estvit;EST.lim=60;renderEstoque()}});
    let cv=false;try{cv=CAT.ok}catch(er){}$('.es-vitf').hidden=!cv;
-   const vs=$('[data-estvn="sim"]'),vn=$('[data-estvn="nao"]');if(vs){vs.textContent=conta('vit',vitOn);vn.textContent=conta('vit',e=>!vitOn(e))}}
-  $('#estLimpaF').hidden=!(EST.q.trim()||EST.cat!=='Todas'||EST.loc||EST.f!=='todos'||EST.vit!=='todos'||EST.tem);
+   const vs=$('[data-estvn="sim"]'),vn=$('[data-estvn="nao"]');if(vs){vs.textContent=conta('vit',vitE);vn.textContent=conta('vit',e=>!vitE(e))}}
+  {$$('[data-estmeu]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.estmeu===EST.meu);b.onclick=()=>{EST.meu=b.dataset.estmeu;EST.lim=60;renderEstoque()}});
+   const mf=$('.es-meuf');if(mf)mf.hidden=!catLig();$$('[data-estmn]').forEach(s=>{const k=s.dataset.estmn;s.textContent=conta('meu',k==='todos'?()=>true:k==='sim'?e=>!e.virt:e=>!!e.virt)})}
+  $('#estLimpaF').hidden=!(EST.q.trim()||EST.cat!=='Todas'||EST.loc||EST.f!=='todos'||EST.vit!=='todos'||EST.meu!=='todos'||EST.tem);
   {const t=$('#estTem');t.checked=EST.tem;t.onchange=()=>{EST.tem=t.checked;if(EST.tem&&EST.f==='zero')EST.f='todos';try{localStorage.setItem('dkm-est-tem',EST.tem?'1':'0')}catch(e){}EST.lim=60;renderEstoque()}}
   $('#estModos').innerHTML=MODOS_EST.map(([k,t,ic])=>`<button type="button" data-emodo="${k}" aria-pressed="${EST.modo===k}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${t}</span></button>`).join('');
   $$('[data-emodo]').forEach(b=>b.onclick=()=>{EST.modo=b.dataset.emodo;try{localStorage.setItem('dkm-est-modo',EST.modo)}catch(e){}EST.lim=EST.modo==='detalhes'||EST.modo==='lista'||EST.modo==='pequenos'?200:60;renderEstoque()});
   const tx=(a,b)=>!a&&!b?0:!a?1:!b?-1:String(a).localeCompare(String(b),'pt-BR',{numeric:true});
-  const ORD={nome:(a,b)=>a.cat.localeCompare(b.cat)||a.p.localeCompare(b.p)||a.m.localeCompare(b.m,undefined,{numeric:true}),qtd:(a,b)=>b.qt-a.qt||a.p.localeCompare(b.p),valor:(a,b)=>b.qt*b.c-a.qt*a.c,local:(a,b)=>tx(a.l,b.l)||a.p.localeCompare(b.p),
-    marca:(a,b)=>tx(a.b,b.b)||a.p.localeCompare(b.p),modelo:(a,b)=>tx(a.m,b.m),cor:(a,b)=>tx(a.t,b.t),cat:(a,b)=>tx(a.cat,b.cat)||a.p.localeCompare(b.p),custo:(a,b)=>b.c-a.c,venda:(a,b)=>b.v-a.v,margem:(a,b)=>(mgE(b)??-999)-(mgE(a)??-999),vit:(a,b)=>vitOn(b)-vitOn(a)||a.p.localeCompare(b.p)};
-  const V=L.filter(e=>passa(e)).sort((a,b)=>EST.dir*(ORD[EST.ord]||ORD.nome)(a,b));
+  const ORD={nome:(a,b)=>a.cat.localeCompare(b.cat)||rkE(a)-rkE(b)||a.p.localeCompare(b.p)||a.m.localeCompare(b.m,undefined,{numeric:true}),qtd:(a,b)=>(b.qt??-1)-(a.qt??-1)||a.p.localeCompare(b.p),meu:(a,b)=>rkE(a)-rkE(b)||a.p.localeCompare(b.p),valor:(a,b)=>b.qt*b.c-a.qt*a.c,local:(a,b)=>tx(a.l,b.l)||a.p.localeCompare(b.p),
+    marca:(a,b)=>tx(a.b,b.b)||a.p.localeCompare(b.p),modelo:(a,b)=>tx(a.m,b.m),cor:(a,b)=>tx(a.t,b.t),cat:(a,b)=>tx(a.cat,b.cat)||a.p.localeCompare(b.p),custo:(a,b)=>b.c-a.c,venda:(a,b)=>b.v-a.v,margem:(a,b)=>(mgE(b)??-999)-(mgE(a)??-999),vit:(a,b)=>vitE(b)-vitE(a)||a.p.localeCompare(b.p)};
+  const V=LV.filter(e=>passa(e)).sort((a,b)=>EST.dir*(ORD[EST.ord]||ORD.nome)(a,b)),nvx=V.filter(e=>e.virt).length;
   {const vit=e=>CAT.ok?(CAT.itens.find(x=>x.ref==='EST:'+e.id)||CAT.itens.find(x=>x.produto_id===e.id)):null;const nomeV=e=>[cap(e.p),nz(e.m),nz(e.t)?cap(e.t):''].filter(Boolean).join(' '),difN=e=>{const c=vit(e);return c&&chave(c.nome)!==chave(nomeV(e))};
     {const P=S.est.filter(e=>ehPriv(e.cat)),sem=P.filter(e=>!tipoPel(e.p)),bx=$('#estTipo');bx.hidden=!sem.length;
      if(sem.length){const tem=sem.filter(e=>e.qt>0).length;bx.innerHTML=`<span>🔍 <b>${sem.length} película${sem.length===1?'':'s'} de privacidade</b> sem dizer se é <b>vidro ou cerâmica</b>${tem?` (${tem} com peça no estoque)`:''}.</span><button class="btn sm pri" type="button" id="estTipoOk">Marcar agora</button>`;$('#estTipoOk').onclick=()=>abreTipos()}}
     const D=L.filter(e=>{const c=vit(e);return c&&((e.v>0&&Math.abs((+c.preco||0)-e.v)>0.004)||difN(e))});const bx=$('#estDif');bx.hidden=!D.length;
     if(D.length){bx.innerHTML=`<div><b>🔄 ${D.length} produto${D.length===1?'':'s'} diferente${D.length===1?'':'s'} na vitrine</b><span>${D.slice(0,4).map(e=>{const c=vit(e);return `<b>${esc(nomeV(e))}</b> ${brl(e.v)} · na vitrine: ${difN(e)?esc(c.nome)+' ':''}${brl(c.preco)}`}).join('<br>')}${D.length>4?'<br>…':''}</span></div><button class="btn sm pri" type="button" id="estDifOk">Atualizar a vitrine com o estoque</button>`;
       $('#estDifOk').onclick=()=>busy($('#estDifOk'),async()=>{for(const e of D)await syncCatalogo(e);toast(`🔄 ${D.length} produto${D.length===1?'':'s'} atualizado${D.length===1?'':'s'} na vitrine`);renderEstoque();try{renderCatalogo()}catch(er){}})}}
-  $('#estRes').innerHTML=`<b>${V.length}</b> produto${V.length===1?'':'s'} · <b class="num">${V.reduce((a,e)=>a+estPeca(e),0)}</b> peças · <span class="num">${brl(V.reduce((a,e)=>a+estPeca(e)*e.c,0))}</span> em custo`;
+  $('#estRes').innerHTML=`<b>${V.length}</b> produto${V.length===1?'':'s'}${nvx?` <span class="es-fora-n">(${nvx} fora do meu estoque)</span>`:''} · <b class="num">${V.reduce((a,e)=>a+estPeca(e),0)}</b> peças · <span class="num">${brl(V.reduce((a,e)=>a+estPeca(e)*e.c,0))}</span> em custo`;
   const novo=EST.ed==='novo'?formEst(null):'';
   const VV=V.slice(0,EST.lim),vazio=novo?'':(()=>{
-    const fs=[EST.q.trim()&&['q',`busca “${esc(EST.q.trim())}”`,'Limpar a busca'],EST.cat!=='Todas'&&['cat',`categoria ${esc(EST.cat)}`,'Ver todas as categorias'],EST.loc&&['loc',EST.loc==='*'?'sem local':`local ${esc(EST.loc)}`,EST.loc==='*'?'Ver todos os locais':`Tirar o local ${esc(EST.loc)}`],EST.tem&&['tem','só o que tem','Mostrar os zerados também'],EST.vit!=='todos'&&['vit',EST.vit==='sim'?'só na vitrine':'só fora da vitrine','Mostrar todos (vitrine)'],EST.f!=='todos'&&['f',EST.f==='zero'?'só zerados':'só acabando','Tirar o filtro de '+(EST.f==='zero'?'zerados':'acabando')]].filter(Boolean);
+    const fs=[EST.q.trim()&&['q',`busca “${esc(EST.q.trim())}”`,'Limpar a busca'],EST.cat!=='Todas'&&['cat',`categoria ${esc(EST.cat)}`,'Ver todas as categorias'],EST.loc&&['loc',EST.loc==='*'?'sem local':`local ${esc(EST.loc)}`,EST.loc==='*'?'Ver todos os locais':`Tirar o local ${esc(EST.loc)}`],EST.tem&&['tem','só o que tem','Mostrar os zerados também'],EST.vit!=='todos'&&['vit',EST.vit==='sim'?'só na vitrine':'só fora da vitrine','Mostrar todos (vitrine)'],EST.meu!=='todos'&&['meu',EST.meu==='sim'?'só no meu estoque':'só fora do estoque','Mostrar tudo (estoque)'],EST.f!=='todos'&&['f',EST.f==='zero'?'só zerados':'só acabando','Tirar o filtro de '+(EST.f==='zero'?'zerados':'acabando')]].filter(Boolean);
     if(!fs.length)return '<div class="panel"><div class="empty">Nenhum produto cadastrado ainda.</div></div>';
     const bts=fs.map(([k,,t])=>{const n=conta(k,()=>true);return `<button type="button" class="btn sm${n?' pri':''}" data-elimpa="${k}">${t}${n?` <b>· aparecem ${n}</b>`:''}</button>`}).join('');
     return `<div class="panel"><div class="empty es-vazio"><b>Nenhum produto com: ${fs.map(f=>f[1]).join(' + ')}</b><span>${EST.loc&&EST.loc!=='*'&&EST.q.trim()?`Não tem “${esc(EST.q.trim())}” guardado no ${esc(EST.loc)}. `:''}Tire um dos filtros:</span><div class="es-vbts">${bts}${fs.length>1?'<button type="button" class="btn sm" data-elimpa="tudo">Limpar tudo</button>':''}</div></div></div>`})();box.className='es-lista modo-'+EST.modo;
   const edF=EST.ed&&EST.ed!=='novo'&&EST.modo!=='blocos'?S.est.find(e=>e.id===EST.ed):null;
-  box.innerHTML=novo+(edF?formEst(edF):'')+(!VV.length?vazio:EST.modo==='blocos'?VV.map((e,i)=>EST.ed===e.id?formEst(e):cartaoEst(e,i)).join(''):EST.modo==='detalhes'?tabelaEst(VV):EST.modo==='lista'?`<div class="es-lns">${VV.map(linhaEst).join('')}</div>`:`<div class="es-grid">${VV.map(iconeEst).join('')}</div>`)+(V.length>EST.lim?`<button class="btn" type="button" id="estMais" style="justify-self:center">Ver mais ${Math.min(60,V.length-EST.lim)} de ${V.length-EST.lim}</button>`:'');
+  box.innerHTML=novo+(edF?formEst(edF):'')+(!VV.length?vazio:EST.modo==='blocos'?VV.map((e,i)=>e.virt?cartaoEstV(e,i):EST.ed===e.id?formEst(e):cartaoEst(e,i)).join(''):EST.modo==='detalhes'?tabelaEst(VV):EST.modo==='lista'?`<div class="es-lns">${VV.map((e,i)=>e.virt?linhaEstV(e,i):linhaEst(e,i)).join('')}</div>`:`<div class="es-grid">${VV.map((e,i)=>e.virt?iconeEstV(e,i):iconeEst(e,i)).join('')}</div>`)+(V.length>EST.lim?`<button class="btn" type="button" id="estMais" style="justify-self:center">Ver mais ${Math.min(60,V.length-EST.lim)} de ${V.length-EST.lim}</button>`:'');
   if($('#estMais'))$('#estMais').onclick=()=>{EST.lim+=60;renderEstoque()};ligaEst(box);try{renderProdutos()}catch(e){console.error(e)}}
 function cartaoEst(e,i){const mg=e.v>0?Math.round((e.v-e.c)/e.v*100):null,ft=fotoEst(e.id);
   return `<article class="es${e.qt<=0?' zero':e.qt===1?' acaba':''}" style="--i:${Math.min(i,20)}" data-eid="${e.id}">
     <button type="button" class="es-foto" data-esfoto title="${ft?'Trocar a foto':'Pôr foto'} (no PC: mouse em cima + Ctrl+V cola a imagem copiada)">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>📷</span>`}</button>
     <div class="es-n"><b>${mdl(e)} ${esc(nomeP(e))}${tagTipo(e)}${e.b?` <small class="es-marca">${esc(cap(e.b))}</small>`:''}</b><span>${esc(e.cat)}${nz(e.t)?' · '+esc(cap(e.t)):''}${e.l?` · <i class="es-loc">📍${esc(e.l)}</i>`:''}</span>
-      <span class="es-p">custo <b class="num">${brl(e.c)}</b> · venda <b class="num">${brl(e.v)}</b>${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}${vitBtn(e,1)}</span></div>
+      <span class="es-p">custo <b class="num">${brl(e.c)}</b> · venda <b class="num">${brl(e.v)}</b>${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}${vitBtn(e,1)}${meuBtn(true,1)}</span></div>
     <div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>
     <div class="es-bts"><button class="ic-bt es-dup" type="button" data-edp title="Duplicar para outra cor" aria-label="Duplicar para outra cor">🎨<b>+</b></button><button class="ic-bt" type="button" data-eperda title="Lançar perda (quebrou, defeito…)" aria-label="Lançar perda">💔</button><button class="ic-bt" type="button" data-eed title="Editar">✏️</button></div></article>`}
 function formEst(e){const n=!e,tp=n&&EST.base;e=e||(tp?{...tp,t:'',qt:1}:{p:'',b:'',m:'',t:'',cat:EST.cat!=='Todas'?EST.cat:'',qt:1,c:0,v:0,l:EST.loc&&EST.loc!=='*'?EST.loc:''});
@@ -2681,8 +2826,17 @@ function renderPerdas(){const box=$('#estPerdas');if(!box)return;const L=S.perda
   {const sm=box.querySelector('.per-mes');if(sm)sm.onchange=()=>{PER.mes=sm.value;renderPerdas()}}
   $$('[data-pdes]',box).forEach(b=>b.onclick=()=>{const it=b.closest('.per-it');confirmBox(it.querySelector('.per-cf'),'A peça volta para o estoque e sai do prejuízo.','Desfazer',()=>busy(b,()=>desfazPerda(b.dataset.pdes)))})}
 function ligaEst(box){renderPerdas();
+  box.querySelectorAll('[data-vid]').forEach(c=>{const x=acha(c.dataset.vid);if(!x)return;const abre=()=>abreItemCat(x);
+    c.onclick=ev=>{const b=ev.target.closest('button');if(b){ev.stopPropagation();
+        if(b.hasAttribute('data-vmeu'))abrePoeEst(x,{depois:e=>{renderEstoque();setTimeout(()=>{const n=$(`#estLista [data-eid="${e.id}"]`);if(n){n.classList.add('chegou');n.scrollIntoView({block:'center',behavior:'smooth'})}},120)}});
+        else if(b.hasAttribute('data-vvit')){EST.manter.add(x.id);vitPD({k:'c'+x.id,e:null,x},b)}
+        else if(b.hasAttribute('data-vfoto'))(async()=>{let a=await pegaFoto();if(!a)return;a=await cortaFoto(a,x.nome);if(!a)return;toast('📤 Enviando a foto…');busy(null,async()=>{await fotoItemCat(x,a);toast(`📷 Foto de ${x.nome} salva`);renderEstoque();try{renderCatalogo()}catch(er){}})})();
+        else abre();return}
+      if(ev.target.closest('input'))return;abre()};
+    c.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target===c)abre()}});
+  box.querySelectorAll('[data-emeu]').forEach(b=>{const c=b.closest('[data-eid]'),e=c&&S.est.find(y=>y.id===+c.dataset.eid);if(!e)return;b.onclick=ev=>{ev.stopPropagation();tiraDoEst(e,()=>renderEstoque())}});
   $$('[data-elimpa]',box).forEach(b=>b.onclick=()=>{const k=b.dataset.elimpa,t=k==='tudo';
-    if(t||k==='q'){EST.q='';$('#estQ').value=''}if(t||k==='cat')EST.cat='Todas';if(t||k==='loc')EST.loc='';if(t||k==='f')EST.f='todos';if(t||k==='vit')EST.vit='todos';
+    if(t||k==='q'){EST.q='';$('#estQ').value=''}if(t||k==='cat')EST.cat='Todas';if(t||k==='loc')EST.loc='';if(t||k==='f')EST.f='todos';if(t||k==='vit')EST.vit='todos';if(t||k==='meu')EST.meu='todos';
     if(t||k==='tem'){EST.tem=false;try{localStorage.setItem('dkm-est-tem','0')}catch(e){}}EST.lim=60;renderEstoque()});
   $$('[data-eth]',box).forEach(th=>th.onclick=()=>{const k=th.dataset.eth;if(EST.ord===k)EST.dir*=-1;else{EST.ord=k;EST.dir=1}renderEstoque()});
   box.querySelectorAll('.es,.ei').forEach(c=>{const e=S.est.find(x=>x.id===+c.dataset.eid);if(!e)return;const i=c.querySelector('[data-eqi]'),ic=c.querySelector('.ic-q');
@@ -2716,7 +2870,7 @@ function ligaEst(box){renderPerdas();
     let r=e?await sb.from('produtos').update(row).eq('id',e.id).select().single():await sb.from('produtos').insert(row).select().single();
     if(r.error&&/marca/i.test(r.error.message||'')){delete row.marca;S.marcaOk=false;toast('Rode o 20-marca.sql no Supabase para salvar a marca');r=e?await sb.from('produtos').update(row).eq('id',e.id).select().single():await sb.from('produtos').insert(row).select().single()}
     if(r.error&&/local/i.test(r.error.message||'')){delete row.local;S.locOk=false;r=e?await sb.from('produtos').update(row).eq('id',e.id).select().single():await sb.from('produtos').insert(row).select().single()}must(r);
-    const nid=e?e.id:r.data.id;if(!S.locOk)await poeLocal(nid,L);
+    const nid=e?e.id:r.data.id;if(!S.locOk)await poeLocal(nid,L);if(!e){try{await ligaCatExato({id:nid,p:P,m:M,t:C,c:row.custo,v:row.venda})}catch(er){console.warn(er)}}
     try{await syncCatalogo({id:nid,p:P,m:M,t:C,cat:row.categoria,c:row.custo,v:row.venda})}catch(er){console.warn(er)}
     if(f._pede&&Object.keys(f._pede).length){try{const x=vitItem({id:nid});if(x)await gravaPede(x,f._pede)}catch(er){console.warn(er)}}
     if(EST_FOTO){const x={id:nid,p:P,m:M,t:C,cat:row.categoria,c:row.custo,v:row.venda};try{await fotoProduto(x,EST_FOTO)}catch(er){toast('Produto salvo, mas a foto não subiu: '+msgErro(er))}EST_FOTO=null}
@@ -2740,10 +2894,10 @@ function ligaEst(box){renderPerdas();
   {const tb=f.querySelector('[data-etipo]'),up=()=>{const pv=ehPriv(g('cat').value);tb.hidden=!pv;const t=tipoPel(g('p').value);tb.querySelectorAll('[data-etp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.etp===t));tb.classList.toggle('falta',pv&&!t)};
    g('cat').addEventListener('input',up);g('cat').addEventListener('change',up);g('p').addEventListener('input',up);f.addEventListener('click',ev=>{if(ev.target.closest('[data-sug="cat"]'))setTimeout(up,30)});
    tb.querySelectorAll('[data-etp]').forEach(b=>b.onclick=()=>{g('p').value=cap(poeTipo(g('p').value.toUpperCase(),b.dataset.etp));up()});up()}
-  const tb=f.querySelector('[data-etira]');if(tb)tb.onclick=()=>confirmBox(f.querySelector('.es-conf'),`Tirar <b>${esc(cap(e.p))} ${esc(e.m)}</b> do estoque? Ele some das listas (as vendas antigas continuam).`,'Tirar',()=>busy(null,async()=>{must(await sb.from('produtos').update({ativo:false}).eq('id',e.id));EST.ed=null;toast('Produto tirado do estoque');await carregar()}))}
+  const tb=f.querySelector('[data-etira]');if(tb)tb.onclick=()=>confirmBox(f.querySelector('.es-conf'),`Tirar <b>${esc(cap(e.p))} ${esc(e.m)}</b> do estoque? Ele some das listas (as vendas antigas continuam).`,'Tirar',()=>busy(null,async()=>{await tiraEstDB(e);EST.ed=null;toast('Produto tirado do estoque');await carregar()}))}
 
 $('#estPerda').onclick=()=>abrePerda(null);
-$('#estLimpaF').onclick=()=>{EST.q='';$('#estQ').value='';EST.cat='Todas';EST.loc='';EST.f='todos';EST.vit='todos';EST.tem=false;try{localStorage.setItem('dkm-est-tem','0')}catch(e){}EST.lim=60;renderEstoque();$('#estQ').focus()};
+$('#estLimpaF').onclick=()=>{EST.q='';$('#estQ').value='';EST.cat='Todas';EST.loc='';EST.f='todos';EST.vit='todos';EST.meu='todos';EST.tem=false;try{localStorage.setItem('dkm-est-tem','0')}catch(e){}EST.lim=60;renderEstoque();$('#estQ').focus()};
 $('#estQ').oninput=()=>{EST.q=$('#estQ').value;EST.lim=60;renderEstoque()};
 $('#estNovo').onclick=()=>{EST.ed='novo';EST.base=null;renderEstoque();$('#estLista').scrollIntoView({block:'start',behavior:'smooth'})};
 $$('[data-eord]').forEach(b=>b.onclick=()=>{EST.ord=b.dataset.eord;renderEstoque()});
@@ -3248,7 +3402,7 @@ function normItem(it){const e=it.produto_id!=null?S.est.find(x=>x.id===+it.produ
 const ehCapa=it=>/^capa/i.test(it.categoria||'');
 const ehPelCapa=it=>/^(pel[ií]cula|capa)/i.test(it.categoria||'');
 const GENERICO=/^(GEN[EÉ]RIC|UNIVERSA|VARIAD|SORTID|DIVERS|MIX|V[AÁ]RIOS|TODOS|MODELOS)/i;
-function precisaModelo(it){const m=String((it.produto_id?(S.est.find(e=>e.id===+it.produto_id)||{}).m:it.modelo)||'').trim();return ehPelCapa(it)&&(!m||GENERICO.test(m))}
+function precisaModelo(it){if(it.cat_id&&!it.produto_id)return false;const m=String((it.produto_id?(S.est.find(e=>e.id===+it.produto_id)||{}).m:it.modelo)||'').trim();return ehPelCapa(it)&&(!m||GENERICO.test(m))}
 function modelosDe(it){const n={};const mesmo=e=>e.cat===it.categoria;const add=(e,p)=>{const m=String(e.m||'').trim();if(!m||GENERICO.test(m))return;n[m]=(n[m]||0)+p};
   S.est.forEach(e=>{if(mesmo(e))add(e,3);else if(ehPelCapa(e)&&ehCapa(e)===ehCapa(it))add(e,1)});
   return Object.entries(n).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR',{numeric:true})).map(x=>x[0])}
@@ -3317,10 +3471,10 @@ $('#lerFoto').onclick=()=>{$('#lerErro').hidden=true;busy($('#lerFoto'),async()=
     if(!rev.itens.length)rev.itens.push(normItem({}));
   }catch(e){$('#lerErro').textContent=msgErro(e);$('#lerErro').hidden=false}
   finally{passo('')}})};
-$('#semFoto').onclick=()=>{abrirRevisao({fornecedor:'',data:hoje(),aviso:'',total_lido:0,ia:false,fotos:[],itens:[]});setTimeout(()=>$('#rpQ').focus({preventScroll:true}),350)};
+$('#semFoto').onclick=()=>{abrirRevisao({fornecedor:'',data:hoje(),aviso:'',total_lido:0,ia:false,fotos:[],itens:[]});setTimeout(()=>$('#rlTxt').focus({preventScroll:true}),350)};
 const TIPOS={nota_ou_cupom:'nota ou cupom',produtos_embalagens:'produtos e embalagens',lista_escrita:'lista escrita',misturado:'fotos misturadas',nao_entendi:'não entendi a foto'};
 function abrirRevisao(r){rev=r;$('#revisao').hidden=false;$('#rForn').value=r.fornecedor;$('#rData').value=r.data;$('#rObs').value='';
-  $('#revPick').open=!r.ia;$('#rpQ').value='';RP.cat='';RP.forn=false;
+  $('#revLista').open=!r.ia;$('#revPick').open=false;$('#rpQ').value='';RP.cat='';RP.forn=false;
   $('#dlForn').innerHTML=[...new Set((S.compras||[]).map(c=>String(c.fornecedor||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(f=>`<option value="${esc(f)}">`).join('');
   $('#rpCat').innerHTML='<option value="">Todas as categorias</option>'+[...new Set(S.est.map(e=>e.cat))].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(c=>`<option>${esc(c)}</option>`).join('');
   $('#revSub').textContent=r.ia?`lido como ${TIPOS[r.tipo]||'foto'} · ${r.itens.length} ite${r.itens.length===1?'m':'ns'}`:'lançamento manual';
@@ -3329,16 +3483,17 @@ function abrirRevisao(r){rev=r;$('#revisao').hidden=false;$('#rForn').value=r.fo
   renderRev();$('#revisao').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderRev(){
   $('#revItens').innerHTML=rev.itens.map((it,i)=>`<div class="item${it.confianca==='baixa'?' baixa':''}" data-ri="${i}">
-    <div class="item-top">${(()=>{const e=it.produto_id?S.est.find(x=>x.id===it.produto_id):null;
-      return e?`<div class="rv-lig">✔<span>Do estoque: <b>${esc(cap(e.p))}</b>${descr(e)?' · '+esc(descr(e)):''} · tem ${e.qt}</span><button class="btn sm" type="button" data-desl>Trocar</button></div>`
-      :`<div class="rv-bq"><input class="inp" data-rvq placeholder="🔎 Ligar a um produto do estoque…" autocomplete="off" aria-label="Buscar produto do estoque"><div class="rv-sug" hidden></div></div><span class="pill p-warn">➕ novo no estoque</span>`})()}
+    <div class="item-top">${(()=>{const ft=fotoItRev(it);return `<div class="rv-fbox"><button type="button" class="rv-th" data-rvfoto title="Foto do produto: câmera, galeria ou colar (no PC: mouse em cima do item + Ctrl+V)" aria-label="Foto do produto">${ft?`<img src="${esc(ft)}" alt="">`:'📷'}${it.foto?'<em>nova</em>':''}</button><button type="button" class="rv-cola" data-rvcola title="Colar a foto copiada" aria-label="Colar foto">📋</button></div>`})()}${(()=>{const e=it.produto_id?S.est.find(x=>x.id===it.produto_id):null,cx=!e&&it.cat_id?acha(it.cat_id):null;
+      return e?`<div class="rv-lig">✔<span><b>${esc(cap(e.p))}</b>${descr(e)?' · '+esc(descr(e)):''} · tem ${e.qt} no estoque</span><button class="btn sm" type="button" data-desl>Trocar</button></div>`
+      :cx?`<div class="rv-lig cad">🧾<span><b>${esc(cx.nome)}</b> · do cadastro (${esc(cx.fornecedor||origemTxt(cx))}) · entra no estoque</span><button class="btn sm" type="button" data-desl>Trocar</button></div>`
+      :`<div class="rv-bq"><input class="inp" data-rvq placeholder="🔎 Ligar a um produto (estoque ou cadastro)…" autocomplete="off" aria-label="Buscar produto do estoque ou do cadastro"><div class="rv-sug" hidden></div></div><span class="pill p-warn">➕ novo no estoque</span>`})()}
       ${it.confianca?`<span class="pill ${it.confianca==='alta'?'p-good':it.confianca==='media'?'p-warn':'p-bad'}">${it.confianca==='media'?'média':it.confianca} certeza</span>`:''}
       <button class="btn sm danger" type="button" data-rmi="${i}">Remover</button></div>
     <div class="item-f">
-      <div class="field"><label>Produto</label><input class="inp" data-f="produto" value="${esc(it.produto)}" ${it.produto_id?'readonly':''}></div>
-      <div class="field"><label>Modelo</label><input class="inp" data-f="modelo" value="${esc(it.modelo)}" ${it.produto_id?'readonly':''}></div>
-      <div class="field"><label>Cor</label><input class="inp" data-f="cor" value="${esc(it.cor)}" ${it.produto_id?'readonly':''}></div>
-      <div class="field"><label>Categoria</label><select class="inp" data-f="categoria" ${it.produto_id?'disabled':''}>${CATEGORIAS.map(c=>`<option${c===it.categoria?' selected':''}>${c}</option>`).join('')}</select></div>
+      <div class="field"><label>Produto</label><input class="inp" data-f="produto" value="${esc(it.produto)}" ${it.produto_id||it.cat_id?'readonly':''}></div>
+      <div class="field"><label>Modelo</label><input class="inp" data-f="modelo" value="${esc(it.modelo)}" ${it.produto_id||it.cat_id?'readonly':''}></div>
+      <div class="field"><label>Cor</label><input class="inp" data-f="cor" value="${esc(it.cor)}" ${it.produto_id||it.cat_id?'readonly':''}></div>
+      <div class="field"><label>Categoria</label><select class="inp" data-f="categoria" ${it.produto_id||it.cat_id?'disabled':''}>${[...new Set([...CATEGORIAS,it.categoria].filter(Boolean))].map(c=>`<option${c===it.categoria?' selected':''}>${esc(c)}</option>`).join('')}</select></div>
     </div>
     <div class="item-n">
       <div class="field"><label>Qtd</label><div class="qty"><button type="button" data-qd="-1" aria-label="Menos">−</button><input class="num" data-f="qtd" value="${it.qtd}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-qd="1" aria-label="Mais">+</button></div></div>
@@ -3347,7 +3502,11 @@ function renderRev(){
       <div class="lt num" data-lt>${brl(it.qtd*it.custo_unit)}</div>
     </div>
     ${it.observacao?`<p class="note">💬 ${esc(it.observacao)}</p>`:''}
-    ${(()=>{const d=revDup(it);return d?`<div class="rv-dup">⚠️ Já tem no estoque: <b>${esc(cap(d.p))}${descr(d)?' · '+esc(descr(d)):''}</b> (tem ${d.qt})<button class="btn sm pri" type="button" data-liga="${d.id}">Usar esse</button></div>`:''})()}
+    ${it.linha?`<p class="note rv-linha">📝 você escreveu: ${esc(it.linha)}</p>`:''}
+    ${(()=>{const d=revDup(it);if(d)return `<div class="rv-dup">⚠️ Já tem no estoque: <b>${esc(cap(d.p))}${descr(d)?' · '+esc(descr(d)):''}</b> (tem ${d.qt})<button class="btn sm pri" type="button" data-liga="${d.id}">Usar esse</button></div>`;
+      const dc=revDupCat(it);if(dc)return `<div class="rv-dup">⚠️ Já tem no cadastro (${esc(dc.fornecedor||origemTxt(dc))}): <b>${esc(dc.nome)}</b><button class="btn sm pri" type="button" data-ligac="${dc.id}">Usar esse</button></div>`;
+      const A=(it._alts||[]).map(k=>{const[t,id]=k.split(':'),o=t==='e'?S.est.find(z=>z.id===+id):acha(id);return o?{k,o,t}:null}).filter(Boolean).filter(a=>!(a.t==='e'?a.o.id===it.produto_id:a.o.id===it.cat_id&&!it.produto_id));
+      return A.length?`<div class="rv-alts"><span>${it.produto_id||it.cat_id?'🔁 Não é esse? Trocar por:':'🤔 Parecido com:'}</span>${A.map(a=>`<button type="button" class="rv-alt" data-alt="${a.k}">${a.t==='e'?esc(nomeEstF(a.o))+` <small>tem ${a.o.qt}</small>`:esc(a.o.nome)+` <small>🧾 ${esc(a.o.fornecedor||origemTxt(a.o))}</small>`}</button>`).join('')}</div>`:''})()}
     ${precisaModelo(it)?`<div class="rv-gen"><span>📱 ${it.qtd>1?`Essas ${it.qtd} ${ehCapa(it)?'capas':'películas'} estão sem modelo.`:`Sem modelo.`} Diga quais são para entrarem certas no estoque.</span><button class="btn sm pri" type="button" data-rvmod="${i}">Dizer os modelos</button></div>`:''}
   </div>`).join('')||'<div class="empty">Nenhum item. Toque em “+ Adicionar item”.</div>';
   revTotais();
@@ -3359,18 +3518,77 @@ function revDup(it){if(it.produto_id||!String(it.produto||'').trim())return null
   return S.est.find(e=>kDup(e.p)===p&&kDup(e.m)===m&&kDup(e.t)===t)||null}
 function idsDoForn(){const f=bNorm($('#rForn').value);if(!f)return null;const s=new Set();
   (S.compras||[]).forEach(c=>{if(bNorm(c.fornecedor)===f)(c.compra_itens||[]).forEach(x=>{if(x.produto_id!=null)s.add(+x.produto_id)})});return s.size?s:null}
-function ligaItem(it,e){Object.assign(it,{produto_id:e.id,produto:e.p,modelo:e.m,cor:e.t,categoria:e.cat,venda:e.v||it.venda});if(!it.custo_unit&&e.c)it.custo_unit=r2(e.c)}
+function revDupCat(it){if(it.produto_id||it.cat_id||!CAT.ok||!String(it.produto||'').trim())return null;const n=kDup([it.produto,it.modelo,it.cor].filter(Boolean).join(' ')),ids=new Set(S.est.map(e=>e.id));
+  return CAT.itens.find(x=>!(x.produto_id!=null&&ids.has(x.produto_id))&&kDup(x.nome)===n)||null}
+function fotoItRev(it){if(it._fotoUrl)return it._fotoUrl;if(it.produto_id){const f=fotoEst(it.produto_id);if(f)return f}const x=it.cat_id&&CAT.ok?acha(it.cat_id):null;return x&&x.foto?fotoCat(x.foto):''}
+async function fotoRev(i,f){const it=rev&&rev.itens[i];if(!it||!f)return;const a=await cortaFoto(f,[it.produto,it.modelo,it.cor].filter(Boolean).join(' ')||'Produto');if(!a)return;
+  if(it._fotoUrl)URL.revokeObjectURL(it._fotoUrl);it.foto=a;it._fotoUrl=URL.createObjectURL(a);renderRev();toast('📷 Foto pronta: ela sobe quando você der entrada')}
+/* item do Cadastro de produtos (fornecedor) que ainda não está no estoque: entra no estoque ao dar entrada */
+function ligaCat(it,x){Object.assign(it,{produto_id:null,cat_id:x.id,produto:String(x.nome||'').trim().replace(/\s+/g,' ').toUpperCase(),modelo:'',cor:'',categoria:catV(x),venda:+x.preco||it.venda});if(!it.custo_unit&&x.custo)it.custo_unit=r2(x.custo)}
+function foraDoEst(W,lim,fn){if(!CAT.ok)return[];const ids=new Set(S.est.map(e=>e.id));
+  return CAT.itens.filter(x=>!(x.produto_id!=null&&ids.has(x.produto_id))&&(!fn||bNorm(x.fornecedor)===fn)&&(!W||!W.length||buscaOkX(x,W))).sort((a,b)=>b.ativo-a.ativo||String(a.nome).localeCompare(String(b.nome),'pt-BR')).slice(0,lim||1e9)}
+/* 📝 lista: "10 película privacidade A15 3,50" → quantidade, produto e custo */
+const UNID='(?:x|un|und|unid|unidades?|p[cç]s?|pe[cç]as?)';
+function lerLinha(l){let s=String(l||'').replace(/\u00a0/g,' ').replace(/[“”"]/g,' ').trim();if(!s||/^(total|subtotal|soma|frete)\b/i.test(semAc(s)))return null;
+  let qtd=null,custo=null,alt=null,m;
+  if(s.includes('\t')||(s.split(';').length>=3)){const cs=s.split(s.includes('\t')?'\t':';').map(c=>c.trim()).filter(Boolean),txt=[],nums=[];
+    cs.forEach(c=>{const k=c.match(new RegExp('^(?:R\\$\\s*)?(\\d{1,3}(?:\\.\\d{3})+,\\d{1,2}|\\d+(?:[.,]\\d+)?)\\s*'+UNID+'?$','i'));if(k)nums.push({v:k[1],dec:/[.,]/.test(k[1])||/R\$/i.test(c)});else txt.push(c)});
+    const qi=nums.findIndex(n=>!n.dec);if(qi>=0){qtd=parseInt(nums[qi].v);nums.splice(qi,1)}if(nums.length)custo=dec(nums[nums.length-1].v);s=txt.join(' ')}
+  else{s=s.replace(/^\d{1,3}[.)]\s+(?=\D)/,'');
+    const DIN='(\\d{1,3}(?:\\.\\d{3})+,\\d{1,2}|\\d+,\\d{1,2})';
+    if((m=s.match(/\s*R\$\s*(\d{1,3}(?:\.\d{3})+,\d{1,2}|\d+(?:[.,]\d{1,2})?)\s*$/i))||(m=s.match(new RegExp('(?:^|\\s)'+DIN+'\\s*$')))||(m=s.match(/\s*[-=:|]\s*(\d+(?:[.,]\d{1,2})?)\s*$/))){custo=dec(m[1]);s=s.slice(0,m.index).trim()}
+    else if((m=s.match(/R\$\s*(\d+(?:[.,]\d{1,2})?)/i))){custo=dec(m[1]);s=(s.slice(0,m.index)+' '+s.slice(m.index+m[0].length)).trim()}
+    if((m=s.match(new RegExp('^(\\d{1,4})\\s*'+UNID+'?\\s*[-–:]?\\s+(?=\\S)','i')))){qtd=parseInt(m[1]);s=s.slice(m[0].length).trim()}
+    else if((m=s.match(new RegExp('\\s(?:x\\s?(\\d{1,4})|(\\d{1,4})\\s?'+UNID+')\\s*$','i')))){qtd=parseInt(m[1]||m[2]);s=s.slice(0,m.index).trim()}
+    /* número solto no fim: pode ser o custo ("cabo 15") ou o modelo ("iphone 13") */
+    if(custo==null&&(m=s.match(/\s(\d+(?:\.\d{1,2})?)\s*$/)))alt={nome:s.slice(0,m.index).trim(),custo:dec(m[1])}}
+  const lim=t=>String(t||'').replace(/^[-–•*·.\s]+|[-–:;,|\s]+$/g,'').replace(/\s+/g,' ');
+  s=lim(s);if(alt){alt.nome=lim(alt.nome);if(!alt.nome)alt=null}if(!s)return null;
+  return{txt:String(l).trim(),nome:s,qtd:qtd>0?qtd:1,custo,alt}}
+/* índice do que existe: estoque + Cadastro de produtos (fornecedor) fora do estoque */
+function idxLista(){const ids=new Set(S.est.map(e=>e.id)),fn=bNorm($('#rForn').value),mk=(T,X,t)=>({T:new Set(T),X,t,tc:t.replace(/ /g,''),capa:T.some(w=>B_CAPAW.has(w))});
+  const E=S.est.map(e=>{const nm=[e.p,e.b,e.m,e.t].join(' ');return{tipo:'e',e,...mk(buscaQ(nm+' '+e.cat),buscaQ([e.p,e.m,e.t].join(' ')),bNorm(nm+' '+e.cat))}});
+  const C=CAT.ok?CAT.itens.filter(x=>!(x.produto_id!=null&&ids.has(x.produto_id))).map(x=>({tipo:'c',x,f:!!fn&&bNorm(x.fornecedor)===fn,...mk(buscaQ(x.nome+' '+(x.categoria||'')),buscaQ(x.nome),bNorm(x.nome+' '+(x.categoria||'')))})):[];
+  return E.concat(C)}
+function casaW(w,c){if(c.T.has(w))return 2;if(B_CAPAW.has(w))return c.capa?2:0;if(w.length>=4&&(c.t.includes(w)||c.tc.includes(w)))return 1;return 0}
+function achaLinha(nome,IX){const W=buscaQ(nome);if(!W.length)return{top:null,certeza:'',alts:[],parecidos:[]};const fortes=[],par=[];
+  for(const c of IX){let s=0,ok=true;for(const w of W){const k=casaW(w,c);if(!k){ok=false;break}s+=k}
+    const sobra=c.X.filter(t=>!W.some(w=>w===t||(B_CAPAW.has(w)&&B_CAPAW.has(t))||(w.length>=4&&t.includes(w))||(t.length>=4&&w.includes(t)))).length;
+    if(ok)fortes.push({c,sc:s*10-sobra*4+(c.tipo==='e'?3:0)+(c.f?2:0)+(c.tipo==='c'&&c.x.ativo?1:0),sobra});
+    else if(c.X.length>=2&&!sobra)par.push({c,sc:c.X.length*10+(c.tipo==='e'?3:0)+(c.f?2:0)})}
+  fortes.sort((a,b)=>b.sc-a.sc);par.sort((a,b)=>b.sc-a.sc);
+  const top=fortes[0]||null,emp=!!(top&&fortes[1]&&fortes[1].sc===top.sc);
+  return{top:top&&top.c,certeza:!top?'':(!emp&&(top.sobra===0||(W.length>=2&&top.sobra<=1)))?'alta':'media',alts:fortes.slice(1,4).map(a=>a.c),parecidos:par.slice(0,3).map(a=>a.c)}}
+const kM=c=>c.tipo==='e'?'e:'+c.e.id:'c:'+c.x.id;
+const MOD_ANTES=/\b(IPHONE|GALAXY|REDMI|NOTE|POCO|MOTO|MOTOROLA|EDGE|PRO|MAX|PLUS|MINI|ULTRA|LITE|IPAD|WATCH|SERIES|SERIE|XIAOMI|SAMSUNG|ZENFONE|NOKIA|LG|MI|REALME|INFINIX|TECNO|ITEL)$/;
+function lancaLista(){const ta=$('#rlTxt'),L=ta.value.split(/\r?\n/).map(lerLinha).filter(Boolean);if(!L.length){toast('Escreva um produto por linha');ta.focus();return}
+  const IX=idxLista();let lig=0,nov=0,conf=0;
+  for(const l of L){let r=achaLinha(l.nome,IX),u={nome:l.nome,custo:l.custo};
+    if(l.alt&&!r.top){const ra=achaLinha(l.alt.nome,IX);if(ra.top&&(ra.certeza==='alta'||!MOD_ANTES.test(bNorm(l.alt.nome)))){r=ra;u=l.alt}else if(!MOD_ANTES.test(bNorm(l.alt.nome))){r=ra;u=l.alt}}
+    const it=normItem({produto:u.nome,qtd:l.qtd,custo_unit:u.custo||0});it.linha=l.txt;
+    if(r.top){if(r.top.tipo==='e')ligaItem(it,r.top.e);else ligaCat(it,r.top.x);if(u.custo!=null)it.custo_unit=r2(u.custo);it.confianca=r.certeza;it._alts=r.alts.map(kM);lig++;if(r.certeza!=='alta')conf++}
+    else{it._alts=r.parecidos.map(kM);nov++}
+    rev.itens.push(it)}
+  ta.value='';renderRev();
+  toast(`📝 ${L.length} linha${L.length===1?'':'s'}: ${lig} ligada${lig===1?'':'s'} sozinha${lig===1?'':'s'}${conf?` (${conf} para conferir)`:''}${nov?` · ${nov} produto${nov===1?'':'s'} novo${nov===1?'':'s'}`:''}`);
+  const c=$('#revItens [data-ri]');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}
+$('#rlOk').onclick=lancaLista;
+$('#rlTxt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();lancaLista()}});
+function ligaItem(it,e){Object.assign(it,{cat_id:null,produto_id:e.id,produto:e.p,modelo:e.m,cor:e.t,categoria:e.cat,venda:e.v||it.venda});if(!it.custo_unit&&e.c)it.custo_unit=r2(e.c)}
 function buscaEst(q,lim){const W=buscaQ(q);return S.est.filter(e=>buscaOk([e.p,e.m,e.t,e.cat,e.b].join(' '),W)).slice(0,lim)}
 function renderPick(){if(!rev||!$('#revPick').open)return;const L=$('#rpLista');const q=$('#rpQ').value.trim();
-  const fs=idsDoForn();$('#rpForn').hidden=!fs;if(!fs)RP.forn=false;$('#rpForn').setAttribute('aria-pressed',RP.forn);
+  const fs=idsDoForn()||new Set(),fn=bNorm($('#rForn').value),fsC=!!fn&&CAT.ok&&CAT.itens.some(x=>bNorm(x.fornecedor)===fn);$('#rpForn').hidden=!(fs.size||fsC);if(!fs.size&&!fsC)RP.forn=false;$('#rpForn').setAttribute('aria-pressed',RP.forn);
   const W=buscaQ(q);let r=S.est.filter(e=>(!RP.cat||e.cat===RP.cat)&&(!RP.forn||fs.has(e.id))&&(!W.length||buscaOk([e.p,e.m,e.t,e.cat,e.b].join(' '),W)));
-  r.sort((a,b)=>(fs?(fs.has(b.id)-fs.has(a.id)):0)||a.p.localeCompare(b.p,'pt-BR')||String(a.m).localeCompare(String(b.m),'pt-BR',{numeric:true}));
-  const tot=r.length;r=r.slice(0,60);
-  const qn=id=>rev.itens.filter(x=>x.produto_id===id).reduce((a,x)=>a+x.qtd,0);
+  r.sort((a,b)=>(fs.has(b.id)-fs.has(a.id))||a.p.localeCompare(b.p,'pt-BR')||String(a.m).localeCompare(String(b.m),'pt-BR',{numeric:true}));
+  let rc=(W.length||RP.forn)?foraDoEst(W.length?W:null,0,RP.forn?fn:''):[];if(RP.cat)rc=rc.filter(x=>catV(x)===RP.cat);
+  const tot=r.length+rc.length;r=r.slice(0,60);rc=rc.slice(0,Math.max(0,60-r.length));
+  const qn=id=>rev.itens.filter(x=>x.produto_id===id).reduce((a,x)=>a+x.qtd,0),qc=id=>rev.itens.filter(x=>x.cat_id===id&&!x.produto_id).reduce((a,x)=>a+x.qtd,0);
   L.innerHTML=r.map(e=>{const n=qn(e.id);return`<div class="rp-r${n?' on':''}" data-rp="${e.id}"><div class="rp-i"><b>${esc(cap(e.p))}</b><small>${descr(e)?esc(descr(e))+' · ':''}tem ${e.qt}${e.c?' · custo '+brl(e.c):''}${e.v?' · venda '+brl(e.v):''}</small></div>
     <div class="rp-q">${n?`<button type="button" data-rpd="-1" aria-label="Menos">−</button><b>${n}</b>`:''}<button type="button" class="add" data-rpd="1" aria-label="Lançar ${esc(cap(e.p))}">+</button></div></div>`}).join('')
-    +(tot>r.length?`<div class="rp-vazio">Mostrando ${r.length} de ${tot}. Busque pelo nome ou modelo para achar mais rápido.</div>`:'')
-    +(!tot?`<div class="rp-vazio">Nada no estoque com “${esc(q)}”.${q?` <button class="btn sm pri" type="button" data-rpnovo>➕ Lançar “${esc(q.toUpperCase())}” como produto novo</button>`:''}</div>`:'')}
+    +(rc.length?`<div class="rp-sep">🧾 Do Cadastro de produtos · fora do estoque: entra no estoque quando você der entrada</div>`+rc.map(x=>{const n=qc(x.id);return`<div class="rp-r fora${n?' on':''}" data-rpc="${x.id}"><div class="rp-i"><b>${esc(x.nome)}</b><small>🧾 ${esc(x.fornecedor||origemTxt(x))}${x.ativo?' · 🛍️ na vitrine':''}${x.custo?' · custo '+brl(x.custo):''}${x.preco?' · venda '+brl(x.preco):''}</small></div>
+    <div class="rp-q">${n?`<button type="button" data-rpd="-1" aria-label="Menos">−</button><b>${n}</b>`:''}<button type="button" class="add" data-rpd="1" aria-label="Lançar ${esc(x.nome)}">+</button></div></div>`}).join(''):'')
+    +(tot>r.length+rc.length?`<div class="rp-vazio">Mostrando ${r.length+rc.length} de ${tot}. Busque pelo nome ou modelo para achar mais rápido.</div>`:'')
+    +(!tot?`<div class="rp-vazio">Nada no estoque nem no cadastro com “${esc(q)}”.${q?` <button class="btn sm pri" type="button" data-rpnovo>➕ Lançar “${esc(q.toUpperCase())}” como produto novo</button>`:''}</div>`:'')}
 $('#revPick').addEventListener('toggle',renderPick);
 $('#rpQ').addEventListener('input',renderPick);
 $('#rpCat').onchange=e=>{RP.cat=e.target.value;renderPick()};
@@ -3379,7 +3597,12 @@ $('#rForn').addEventListener('change',renderPick);
 $('#rpLista').addEventListener('click',e=>{
   if(e.target.closest('[data-rpnovo]')){const it=normItem({produto:$('#rpQ').value.trim()});rev.itens.push(it);$('#rpQ').value='';renderRev();
     const c=$$('#revItens [data-ri]').pop();if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.querySelector('[data-f=modelo]')?.focus({preventScroll:true})}return}
-  const b=e.target.closest('[data-rpd]');if(!b)return;const id=+b.closest('[data-rp]').dataset.rp,d=+b.dataset.rpd,est=S.est.find(x=>x.id===id);if(!est)return;
+  const b=e.target.closest('[data-rpd]');if(!b)return;
+  {const rcx=b.closest('[data-rpc]');if(rcx){const x=acha(rcx.dataset.rpc),d=+b.dataset.rpd;if(!x)return;const its=rev.itens.filter(y=>y.cat_id===x.id&&!y.produto_id);
+    if(d>0){if(its.length)its[its.length-1].qtd++;else{const it=normItem({produto:x.nome,qtd:1,custo_unit:+x.custo||0});ligaCat(it,x);rev.itens.push(it)}}
+    else if(its.length){const it=its[its.length-1];if(it.qtd>1)it.qtd--;else rev.itens.splice(rev.itens.indexOf(it),1)}
+    renderRev();return}}
+  const id=+b.closest('[data-rp]').dataset.rp,d=+b.dataset.rpd,est=S.est.find(x=>x.id===id);if(!est)return;
   const its=rev.itens.filter(x=>x.produto_id===id);
   if(d>0){if(its.length)its[its.length-1].qtd++;else{const it=normItem({produto_id:id,qtd:1,custo_unit:est.c});rev.itens.push(it)}}
   else if(its.length){const it=its[its.length-1];if(it.qtd>1)it.qtd--;else rev.itens.splice(rev.itens.indexOf(it),1)}
@@ -3397,12 +3620,19 @@ $('#revItens').addEventListener('change',e=>{const card=e.target.closest('[data-
   else{it[f]=e.target.value.toUpperCase();if(['produto','modelo','cor'].includes(f)&&!it.produto_id){renderRev();return}}
   revTotais()});
 $('#revItens').addEventListener('input',e=>{if(!e.target.matches('[data-rvq]'))return;const box=e.target.nextElementSibling,q=e.target.value.trim();
-  const r=q?buscaEst(q,8):[];box.hidden=!r.length;
-  box.innerHTML=r.map(x=>`<button type="button" data-liga="${x.id}"><b>${esc(cap(x.p))}</b> <small>${descr(x)?esc(descr(x))+' · ':''}tem ${x.qt}${x.c?' · custo '+brl(x.c):''}</small></button>`).join('')});
+  const r=q?buscaEst(q,6):[],rc=q?foraDoEst(buscaQ(q),6):[];box.hidden=!(r.length||rc.length);
+  box.innerHTML=r.map(x=>`<button type="button" data-liga="${x.id}"><b>${esc(cap(x.p))}</b> <small>${descr(x)?esc(descr(x))+' · ':''}tem ${x.qt}${x.c?' · custo '+brl(x.c):''}</small></button>`).join('')
+    +rc.map(x=>`<button type="button" data-ligac="${x.id}"><b>${esc(x.nome)}</b> <small>🧾 ${esc(x.fornecedor||origemTxt(x))} · fora do estoque${x.preco?' · '+brl(x.preco):''}</small></button>`).join('')});
 $('#revItens').addEventListener('focusout',e=>{if(e.target.matches('[data-rvq]'))setTimeout(()=>{const b=e.target.nextElementSibling;if(b&&!b.contains(document.activeElement))b.hidden=true},150)});
 $('#revItens').addEventListener('click',e=>{const card=e.target.closest('[data-ri]');if(!card)return;const i=+card.dataset.ri;
   const lg=e.target.closest('[data-liga]');if(lg){const x=S.est.find(z=>z.id===+lg.dataset.liga);if(x){ligaItem(rev.itens[i],x);renderRev()}return}
-  if(e.target.closest('[data-desl]')){rev.itens[i].produto_id=null;renderRev();$$('#revItens [data-ri]')[i]?.querySelector('[data-rvq]')?.focus();return}
+  const lc=e.target.closest('[data-ligac]');if(lc){const x=acha(lc.dataset.ligac);if(x){ligaCat(rev.itens[i],x);renderRev()}return}
+  const al=e.target.closest('[data-alt]');if(al){const it=rev.itens[i],[t,id]=al.dataset.alt.split(':'),antes=it.produto_id?'e:'+it.produto_id:it.cat_id?'c:'+it.cat_id:null;
+    const o=t==='e'?S.est.find(z=>z.id===+id):acha(id);if(!o)return;if(t==='e')ligaItem(it,o);else ligaCat(it,o);it.confianca='';
+    it._alts=(it._alts||[]).filter(k=>k!==al.dataset.alt);if(antes)it._alts.unshift(antes);renderRev();return}
+  if(e.target.closest('[data-rvfoto]')){pegaFoto().then(f=>fotoRev(i,f));return}
+  if(e.target.closest('[data-rvcola]')){colaDaArea().then(f=>fotoRev(i,f));return}
+  if(e.target.closest('[data-desl]')){rev.itens[i].produto_id=null;rev.itens[i].cat_id=null;renderRev();$$('#revItens [data-ri]')[i]?.querySelector('[data-rvq]')?.focus();return}
   if(e.target.dataset.rmi!=null){rev.itens.splice(i,1);renderRev()}
   if(e.target.dataset.rvmod!=null){pedeModelos(rev.itens[i],rev.itens.length).then(r=>{if(r&&r!=='cancela'){rev.itens.splice(i,1,...r);renderRev();toast(`Dividido em ${r.length} modelo${r.length===1?'':'s'}`)}})}
   if(e.target.dataset.qd){const it=rev.itens[i];it.qtd=Math.max(1,it.qtd+ +e.target.dataset.qd);card.querySelector('[data-f=qtd]').value=it.qtd;revTotais()}});
@@ -3418,11 +3648,18 @@ $('#revOk').onclick=()=>{$('#revMsg').textContent='';
       pedeModelos(rev.itens[gi],rev.itens.length,tot).then(r=>{revOk.perguntando=false;if(r==='cancela')return;
         if(r)rev.itens.splice(gi,1,...r);else rev.itens[gi].okGen=true;renderRev();$('#revOk').click()});return}}
   busy($('#revOk'),async()=>{
+    for(const it of rev.itens){if(it.cat_id&&!it.produto_id){const x=acha(it.cat_id);if(x){const e=await poeNoEstoque(x,{qtd:0,c:it.custo_unit,v:it.venda,cat:it.categoria});it.produto_id=e.id}}}
     const pecas=rev.itens.reduce((a,x)=>a+x.qtd,0);
     must(await sb.rpc('receber_compra',{p_compra:{data:$('#rData').value||hoje(),fornecedor:$('#rForn').value.trim(),obs:$('#rObs').value.trim(),fotos:rev.fotos,lido_por_ia:rev.ia},
       p_itens:rev.itens.map(it=>({produto_id:it.produto_id,produto:it.produto,modelo:it.modelo,cor:it.cor,categoria:it.categoria,qtd:it.qtd,custo_unit:it.custo_unit,venda:it.venda}))}));
+    const depois=rev.itens.map(it=>({id:it.produto_id,p:it.produto,m:it.modelo,t:it.cor,f:it.foto||null,u:it._fotoUrl||null}));
     rev=null;$('#revisao').hidden=true;fotosSel.forEach(f=>URL.revokeObjectURL(f.url));fotosSel=[];renderFotos();
-    toast(`Entrada feita: ${pecas} peça${pecas===1?'':'s'} no estoque`);await carregar()})};
+    toast(`Entrada feita: ${pecas} peça${pecas===1?'':'s'} no estoque`);await carregar();
+    /* produto novo com o mesmo nome de um item do cadastro: liga sozinho · fotos de cada item */
+    let fotos=0;for(const o of depois){const e=o.id?S.est.find(y=>y.id===o.id):S.est.find(y=>kDup(y.p)===kDup(o.p)&&kDup(y.m)===kDup(o.m)&&kDup(y.t)===kDup(o.t));if(!e)continue;
+      if(!o.id){try{await ligaCatExato(e)}catch(er){console.warn(er)}}
+      if(o.f){try{await fotoProduto(e,o.f);fotos++}catch(er){toast('Uma foto não subiu: '+msgErro(er))}}if(o.u)URL.revokeObjectURL(o.u)}
+    if(fotos){toast(`📷 ${fotos} foto${fotos===1?'':'s'} salva${fotos===1?'':'s'} nos produtos`);try{renderEstoque()}catch(er){}try{renderCatalogo()}catch(er){}}})};
 function renderCompras(){
   const mes=hoje().slice(0,7);const cm=S.compras.filter(c=>(c.data||'').slice(0,7)===mes);
   $('#rcMes').textContent=`${MES[new Date().getMonth()]}: ${cm.length} compra${cm.length===1?'':'s'} · ${brl(cm.reduce((a,c)=>a+(+c.total||0),0))}`;
@@ -3563,7 +3800,7 @@ function renderConta(){
     if(!falta)confeteConta();
     if($('#ctFaltam'))$('#ctFaltam').onclick=()=>{contaFim=false;contaFalta=true;renderConta()};
     $('#ctOutra').onclick=()=>{contaFim=false;contaFalta=false;contaCat='Tudo';contaLoc='';renderConta()};$('#ctConf').onclick=()=>{contaFim=false;setModoConta('conferir')};return}
-  const lst=ordemConta(g).filter(e=>(!contaFalta||S.cnt[e.id]==null)&&(!contaBusca||chave(e.p+' '+e.b+' '+e.m+' '+e.t+' '+e.cat).includes(chave(contaBusca))));
+  const qC=buscaQ(contaBusca),lst=ordemConta(g).filter(e=>(!contaFalta||S.cnt[e.id]==null)&&(!qC.length||buscaOk(e.p+' '+e.b+' '+e.m+' '+e.t+' '+e.cat,qC)));
   box.innerHTML=`<div class="panel prat">
     <div class="prat-top"><div class="prat-anel" id="ctAnel"></div>
       <div class="prat-tit"><h2>Toque no produto <u>uma vez para cada peça</u> que está na sua mão</h2><p class="note">Errou? Toque no <b>−</b>. Não achou nenhuma? <b>Não tem</b>. Muitas peças? <b>✎</b> e digite. Tudo é salvo na hora.</p></div></div>
@@ -3577,7 +3814,8 @@ function renderConta(){
       :!LOCAIS().length?`<div class="loc-ajuda"><b>Organize por lugar 📦</b><p>Dê um código para cada prateleira, gaveta ou caixa (ex.: <b>A1</b>, <b>A2</b>, <b>B1</b>). Toque em <b>＋ Novo local</b> e coloque os produtos nele. Depois é só escolher o local e contar o que tem ali.</p></div>`:''}`}
     <div class="row-f prat-filtro"><input id="ctBusca" class="inp" placeholder="Achar: modelo, cor ou produto (ex.: A15)" value="${esc(contaBusca)}" autocomplete="off" aria-label="Achar produto" style="flex:1 1 220px"><label class="chk"><input type="checkbox" id="ctFalta"${contaFalta?' checked':''}> só os que faltam</label></div>
     <div class="ct-novo" id="ctNovo" hidden></div>
-    <div class="prat-grade" id="ctGrade">${lst.map(cartaoConta).join('')||`<div class="empty">${contaFalta?'Tudo desta parte já foi contado! 🎉':`Nenhum produto com esse nome.<br><button class="btn sm pri" type="button" data-ctnovo style="margin-top:10px">＋ Cadastrar ${esc(contaBusca.trim()||'produto')}</button>`}</div>`}</div>
+    <div class="prat-grade" id="ctGrade">${lst.map(cartaoConta).join('')||`<div class="empty">${contaFalta?'Tudo desta parte já foi contado! 🎉':`Nenhum produto do estoque com esse nome.<br><button class="btn sm pri" type="button" data-ctnovo style="margin-top:10px">＋ Cadastrar ${esc(contaBusca.trim()||'produto')}</button>`}</div>`}</div>
+    ${(()=>{const L=cadConta();return L.length?`<div class="ct-cad"><div class="ct-cad-h"><b>🧾 Achei no Cadastro de produtos (fora do meu estoque)</b><span class="note">Está com a peça na mão? Toque em <b>Tenho aqui</b>: ela entra no estoque já contada.</span></div><div class="ct-cad-l">${L.map(x=>`<div class="ct-cad-i">${x.foto?`<img src="${esc(fotoCat(x.foto))}" alt="" loading="lazy">`:'<span class="ph">📷</span>'}<div><b title="${esc(x.nome)}">${esc(x.nome)}</b><small>${esc(origemTxt(x))} · ${brl(x.preco)}${x.ativo?' · 🛍️ na vitrine':''}</small></div><button class="btn sm pri" type="button" data-ctcadok="${x.id}">📦 Tenho aqui</button></div>`).join('')}</div></div>`:''})()}
     <div class="prat-pe"><button class="btn big" type="button" data-ctnovo>＋ Cadastrar produto</button><button class="btn pri big" type="button" id="ctFim">Terminei ${nomeParte()?'“'+esc(nomeParte())+'”':'a contagem'}</button></div></div>`;
   topoConta();
   $$('[data-ccat]').forEach(b=>b.onclick=()=>{contaCat=b.dataset.ccat;renderConta()});
@@ -3599,6 +3837,8 @@ function renderConta(){
   const bu=$('#ctBusca');bu.oninput=()=>{contaBusca=bu.value;const p=bu.selectionStart;renderConta();const n=$('#ctBusca');n.focus();try{n.setSelectionRange(p,p)}catch(e){}};
   $('#ctFalta').onchange=e=>{contaFalta=e.target.checked;renderConta()};
   $$('[data-ctnovo]').forEach(b=>b.onclick=()=>abreCadConta());
+  $$('[data-ctcadok]').forEach(b=>b.onclick=()=>{const x=acha(b.dataset.ctcadok);if(!x)return;
+    abrePoeEst(x,{titulo:'Achei na loja: colocar no estoque',rotQ:'Quantas tem aqui?',botao:'Colocar e contar',qtd:1,l:contaPor==='loc'&&contaLoc&&contaLoc!=='*'?contaLoc:'',depois:e=>{CC_NOVO=e.id;setC(e.id,e.qt);renderConta()}})});
   $('#ctFim').onclick=()=>{contaFim=true;renderConta();$('#cnt-contar').scrollIntoView({block:'start',behavior:'smooth'})};
   const gr=$('#ctGrade');
   gr.onclick=ev=>{const b=ev.target.closest('button');const card=ev.target.closest('[data-ccid]');if(!card||ev.target.closest('input'))return;const id=+card.dataset.ccid;
@@ -3618,12 +3858,15 @@ function mudaConta(id,v,d){setC(id,v);const card=$(`[data-ccid="${id}"]`);if(!ca
   try{navigator.vibrate&&navigator.vibrate(d>0?12:[8,40,8])}catch(e){}
   topoConta()}
 /* cadastrar na contagem: achou uma peça que não está no sistema */
-function abreCadConta(){const box=$('#ctNovo');if(!box)return;const q=contaBusca.trim(),loc=contaPor==='loc'&&contaLoc&&contaLoc!=='*'?contaLoc:'',cat=contaPor==='cat'&&contaCat!=='Tudo'?contaCat:'';
+/* contagem: o que existe no Cadastro de produtos (fornecedor) e ainda não está no estoque */
+function cadConta(){const t=contaBusca.trim();if(t.length<2||!catLig())return[];const W=buscaQ(t),ids=new Set(S.est.map(e=>e.id));
+  return CAT.itens.filter(x=>!(x.produto_id!=null&&ids.has(x.produto_id))&&buscaOkX(x,W)).sort((a,b)=>(b.ativo-a.ativo)||String(a.nome).localeCompare(String(b.nome),'pt-BR')).slice(0,8)}
+function abreCadConta(){const box=$('#ctNovo');if(!box)return;const q=contaBusca.trim(),soMod=/\d/.test(q)&&q.replace(/\s+/g,'').length<=10,loc=contaPor==='loc'&&contaLoc&&contaLoc!=='*'?contaLoc:'',cat=contaPor==='cat'&&contaCat!=='Tudo'?contaCat:'';
   const prods=[...new Set(S.est.map(e=>cap(e.p)))].sort();
   box.hidden=false;box.innerHTML=`<div class="ctn-h"><b>＋ Cadastrar produto</b><span class="note">Achou uma peça que não está na lista? Cadastre aqui e ela já entra contada.</span><button class="ic-bt" type="button" data-ctx aria-label="Fechar">✕</button></div>
-    <div class="ctn-g"><div class="field"><label for="cnP">Produto *</label><input class="inp" id="cnP" value="${esc(/\d/.test(q)?'':cap(q))}" placeholder="Toque ou digite: Película privacidade…" autocomplete="off"><div class="ctn-sug" id="cnPS"></div></div>
+    <div class="ctn-g"><div class="field"><label for="cnP">Produto *</label><input class="inp" id="cnP" value="${esc(soMod?'':cap(q))}" placeholder="Toque ou digite: Película privacidade…" autocomplete="off"><div class="ctn-sug" id="cnPS"></div></div>
       <div class="field"><label for="cnB">Marca</label><input class="inp" id="cnB" placeholder="Ex.: Samsung, JBL" autocomplete="off"><div class="ctn-sug" id="cnBS"></div></div>
-      <div class="field"><label for="cnM">Modelo</label><input class="inp" id="cnM" value="${esc(/\d/.test(q)?q.toUpperCase():'')}" placeholder="Ex.: A15, 13 PRO MAX" autocomplete="off"></div>
+      <div class="field"><label for="cnM">Modelo</label><input class="inp" id="cnM" value="${esc(soMod?q.toUpperCase():'')}" placeholder="Ex.: A15, 13 PRO MAX" autocomplete="off"></div>
       <div class="field"><label for="cnC">Cor</label><input class="inp" id="cnC" placeholder="opcional" autocomplete="off"></div>
       <div class="field"><label for="cnCat">Categoria</label><input class="inp" id="cnCat" value="${esc(cat)}" placeholder="Escolha ou escreva" autocomplete="off"><div class="ctn-sug" id="cnCS"></div></div>
       <div class="field"><label for="cnQ">Quantas tem aqui? *</label><div class="ctn-q"><button type="button" data-cnq="-1">−</button><input class="inp num" id="cnQ" inputmode="numeric" value="1"><button type="button" data-cnq="1">+</button></div></div>
@@ -3652,7 +3895,7 @@ function abreCadConta(){const box=$('#ctNovo');if(!box)return;const q=contaBusca
     const ja=S.est.find(e=>chave(e.p)===chave(P)&&chave(e.m)===chave(M)&&chave(e.t)===chave(C)&&chave(e.b)===chave($('#cnB').value));if(ja){m.innerHTML=`Esse produto já existe na lista (<b>${esc(cap(ja.p))} ${esc(ja.m)}</b>). Procure por ele e toque para contar.`;return}
     const B=$('#cnB').value.trim().replace(/\s+/g,' ').toUpperCase();const row={ativo:true,...(S.marcaOk&&B?{marca:B}:{}),produto:P,modelo:M,cor:C,categoria:$('#cnCat').value.trim()||categoria(P),qtd:q,custo:dec($('#cnCu').value)||0,venda:dec($('#cnV').value)||0,...(L&&S.locOk?{local:L}:{})};
     let r=await sb.from('produtos').insert(row).select().single();if(r.error&&/marca/i.test(r.error.message||'')){delete row.marca;S.marcaOk=false;r=await sb.from('produtos').insert(row).select().single()}if(r.error&&/local/i.test(r.error.message||'')){delete row.local;S.locOk=false;r=await sb.from('produtos').insert(row).select().single()}must(r);
-    const x=r.data,e={id:x.id,b:x.marca||'',qt:+x.qtd||q,p:x.produto,m:x.modelo||'',t:x.cor||'',c:+x.custo||0,v:+x.venda||0,cat:x.categoria,l:L};S.est.push(e);if(L&&!S.locOk)await poeLocal(x.id,L);
+    const x=r.data,e={id:x.id,b:x.marca||'',qt:+x.qtd||q,p:x.produto,m:x.modelo||'',t:x.cor||'',c:+x.custo||0,v:+x.venda||0,cat:x.categoria,l:L};S.est.push(e);if(L&&!S.locOk)await poeLocal(x.id,L);try{await ligaCatExato(e)}catch(er){console.warn(er)}
     try{await syncCatalogo(e)}catch(er){}
     if(cnFoto){try{await fotoProduto(e,cnFoto)}catch(er){toast('Produto salvo, mas a foto não subiu: '+msgErro(er))}}
     setC(x.id,q);CC_NOVO=x.id;
@@ -3785,7 +4028,7 @@ const fotoImg=x=>x.foto?`<img src="${esc(fotoCat(x.foto))}" alt="" loading="lazy
 function vitBtnCat(x,sm){return `<button class="vit-tg${sm?' sm':''}" type="button" data-ativo="${x.id}" aria-pressed="${!!x.ativo}" title="${x.ativo?(x.preco>0?'Está na vitrine. Toque para esconder':'Ligado, mas sem preço: não aparece até ter preço'):'Fora da vitrine. Toque para mostrar'}"${x.ativo&&!(x.preco>0)?' data-sempreco':''}><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${x.ativo?(x.preco>0?'Na vitrine':'Sem preço'):'Fora'}</span></button>`}
 const estrelaCat=x=>`<button class="estrela" type="button" data-dest="${x.id}" aria-pressed="${!!x.destaque}" title="Destaque na vitrine">⭐</button>`;
 /* de onde vem (selo colorido): 📦 meu estoque (verde) · 🧾 veio da compra RC · 🏭 fornecedor, sob encomenda pela RC (âmbar) · ✍️ manual */
-function pDeX(x){const e=x.origem==='ESTOQUE'&&x.produto_id!=null?S.est.find(y=>y.id===x.produto_id):null;return e?{orig:'est',qt:e.qt,forn:'',rc:''}:{orig:x.origem==='MANUAL'?'man':x.origem==='ESTOQUE'?'est0':'forn',forn:x.fornecedor||'',qt:null,rc:''}}
+function pDeX(x){const e=x.produto_id!=null?S.est.find(y=>y.id===x.produto_id):null;return e?{orig:'est',qt:e.qt,forn:'',rc:''}:{orig:x.origem==='MANUAL'?'man':x.origem==='ESTOQUE'?'est0':'forn',forn:x.fornecedor||'',qt:null,rc:''}}
 function origPD(p,curto){const forn=esc(p.forn||'');
   if(p.orig==='est'){const z=!(p.qt>0);return `<span class="pd-or pd-est${z?' zero':''}" title="Está com você${p.rc?` · veio da compra ${esc(p.rc)}${p.forn?' na '+forn:''}`:''}">📦 ${curto?`Estoque · ${p.qt}`:`Meu estoque · ${z?'sem peça':p.qt+' pç'}`}</span>${!curto&&p.rc?` <span class="pd-or pd-rc" title="Compra ${esc(p.rc)} (RC › Compras feitas)">🧾 veio da ${esc(p.rc)}${p.forn?' · '+forn:''}</span>`:''}`}
   if(p.orig==='forn')return `<span class="pd-or pd-forn" title="Sob encomenda: quando o cliente pede, entra na RC para comprar${forn?' na '+forn:''}">🏭 ${forn||'Fornecedor'}${curto?'':' · sob encomenda'}</span>`;
@@ -4017,7 +4260,7 @@ async function fotoItemCat(x,arquivo){const b=await reduzFoto(arquivo);const pat
 /* x = produto para editar · sem x = produto novo · base = cópia de outro produto (⧉ Duplicar) */
 function abreItemCat(x,base){
   /* produto que vem do estoque: abre o formulário do Estoque (lá tem marca, local, quantidade…) */
-  if(x&&x.origem==='ESTOQUE'&&x.produto_id!=null){const e=S.est.find(y=>y.id===x.produto_id);if(e){abreEstModal(e);return}}
+  if(x&&x.produto_id!=null){const e=S.est.find(y=>y.id===x.produto_id);if(e){abreEstModal(e);return}}
   const novo=!x,cp=novo&&base?base:null,ini=x||cp,n2=v=>(+v||0).toFixed(2).replace('.',',');
   let auto=ini?!ini.preco_manual:true,ativo=ini?!!ini.ativo:true,dest=novo?false:!!x.destaque,pede=cp&&cp.pede&&Object.keys(cp.pede).length?{...cp.pede}:null,fotoNova=null;
   const cats=[...new Set(CAT.itens.map(y=>y.categoria).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')),forns=[...new Set([...fornecedores(),...(S.compras||[]).map(c=>fornNome(c.fornecedor)).filter(Boolean)])].sort((a,b)=>a.localeCompare(b,'pt-BR'));
@@ -4032,6 +4275,7 @@ function abreItemCat(x,base){
       <div class="field"><label for="cedPreco">Preço de venda (R$)</label><input class="inp num" id="cedPreco" inputmode="decimal" value="${ini?n2(ini.preco):''}"></div></div>
     <div class="ced-pr"><span class="es-mg" data-cedmg></span><span class="ced-sug" data-cedreg></span></div>
     <div class="es-vitrow"><span>🛍️ <b>Vitrine</b> <span class="note">aparece para os clientes no catálogo</span></span>${tg('vit',ativo,'Na vitrine','Fora')}</div>
+    ${x&&!estDoCat(x)?`<div class="es-vitrow pe-row"><span>📦 <b>No meu estoque</b> <span class="note">tenho a peça comigo: entra no Estoque com a quantidade</span></span>${meuBtn(false)}</div>`:''}
     <div class="es-vitrow"><span>⭐ <b>Destaque</b> <span class="note">aparece primeiro e em "Destaques da semana"</span></span>${tg('dest',dest,'Sim','Não')}</div>
     ${pedeHTML((s=>({m:!!s.m,c:!!s.c}))({...pedeDeCat(x,ini?ini.nome:'',ini?ini.categoria:''),...(pede||{})}))}
     <p class="note" data-cedmsg style="margin:0;color:var(--bad,#e5484d)" role="alert"></p>
@@ -4053,6 +4297,9 @@ function abreItemCat(x,base){
     inp.addEventListener('focus',m);inp.addEventListener('input',m);inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp)bx.innerHTML=''},150));bx.onmousedown=ev=>ev.preventDefault();
     bx.onclick=ev=>{const b=ev.target.closest('[data-cs]');if(!b)return;inp.value=b.dataset.cs;bx.innerHTML='';J.sujo=true;if(ao)ao()}};
   sugere(catI,q('[data-cedsug]'),cats,segue);if(fornI)sugere(fornI,q('[data-cedfsug]'),forns);
+  /* 📦 no meu estoque: pergunta quantas peças e a ficha passa a ser a do Estoque */
+  {const mb=q('[data-vmeu]');if(mb)mb.onclick=()=>{if(J.sujo){msg.textContent='Salve as mudanças primeiro (Salvar) e depois coloque no estoque.';return}
+    abrePoeEst(x,{depois:e=>{J.fim();try{renderProdutos()}catch(er){}try{renderEstoque()}catch(er){}toast(`📦 ${x.nome} está no seu estoque com ${e.qt} peça${e.qt===1?'':'s'} · toque nele para mexer na quantidade`)}})}}
   /* vitrine e destaque */
   ov.querySelectorAll('[data-cedtg]').forEach(b=>b.onclick=()=>{const k=b.dataset.cedtg;if(k==='vit')ativo=!ativo;else dest=!dest;const on=k==='vit'?ativo:dest;b.setAttribute('aria-pressed',on);q1('.vt-l',b).textContent=k==='vit'?(on?'Na vitrine':'Fora'):(on?'Sim':'Não');J.sujo=true;msg.textContent=''});
   /* 📱 cliente escolhe o celular / 🎨 a cor (vale na vitrine) */
@@ -4117,7 +4364,7 @@ function abreEstModal(e0,base){const J=janela('pdEstOv','','pd-estbox'),ov=J.ov,
     f._depois=(nid,outra)=>{if(outra){desenha(null,EST.base);foca();return}J.fim()};
     {const d=f.querySelector('[data-edup]');if(d)d.onclick=()=>{desenha(null,{p:e.p,b:e.b,m:e.m,cat:e.cat,c:e.c,v:e.v,l:e.l});foca()}}
     {const pb=f.querySelector('[data-eperda]');if(pb)pb.onclick=()=>{J.fim();abrePerda(e)}}
-    {const tb=f.querySelector('[data-etira]');if(tb)tb.onclick=()=>confirmBox(f.querySelector('.es-conf'),`Tirar <b>${esc(cap(e.p))} ${esc(e.m)}</b> do estoque? Ele some das listas (as vendas antigas continuam).`,'Tirar',()=>busy(null,async()=>{must(await sb.from('produtos').update({ativo:false}).eq('id',e.id));J.fim();toast('Produto tirado do estoque');await carregar()}))}};
+    {const tb=f.querySelector('[data-etira]');if(tb)tb.onclick=()=>confirmBox(f.querySelector('.es-conf'),`Tirar <b>${esc(cap(e.p))} ${esc(e.m)}</b> do estoque? Ele some das listas (as vendas antigas continuam).`,'Tirar',()=>busy(null,async()=>{await tiraEstDB(e);J.fim();toast('Produto tirado do estoque');await carregar()}))}};
   desenha(e0||null,base)}
 /* ===== CADASTRO DE PRODUTOS: tudo num lugar só · cada produto diz de onde vem ===== */
 let PD={q:'',orig:'',cat:'',f:'todos',modo:(()=>{const m=lsGet('-pd-modo');return MODOS_EST.some(o=>o[0]===m)?m:'blocos'})(),ord:'',dir:1,lim:60};
@@ -4277,7 +4524,7 @@ $('#catEstoque').onclick=()=>busy($('#catEstoque'),async()=>{if(!CAT.ok){toast('
   $('#catEstoqueMsg').textContent=`${rows.length} produtos do estoque estão na vitrine. Agora veja as fotos sugeridas abaixo.`;await carregarCatalogo();sugereFotos()});
 /* meu estoque na vitrine: um por um */
 const EV={f:'fora',lim:40};
-const catDoEst=e=>CAT.itens.find(x=>x.ref==='EST:'+e.id)||CAT.itens.find(x=>x.produto_id===e.id&&x.origem==='ESTOQUE');
+const catDoEst=e=>CAT.itens.find(x=>x.ref==='EST:'+e.id)||CAT.itens.find(x=>x.produto_id===e.id&&x.origem==='ESTOQUE')||CAT.itens.find(x=>x.produto_id===e.id);
 const naVit=e=>{const x=catDoEst(e);return !!(x&&x.ativo&&x.preco>0)};
 function renderEstVit(){const box=$('#evLista');if(!box)return;const q=chave(semAc($('#evQ').value||'')).split(/\s+/).filter(Boolean),tem=$('#evTem').checked;
   const base=S.est.filter(e=>(!tem||e.qt>0)&&buscaOk(e.p+' '+(e.b||'')+' '+e.m+' '+e.t+' '+e.cat,q.join(' ')));
