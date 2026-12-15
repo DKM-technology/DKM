@@ -238,6 +238,31 @@ textarea.inp{resize:vertical;min-height:92px;line-height:1.4}
 .item{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px;background:var(--surface-2)}
 .item.baixa{border-color:var(--warn)}
 .item-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#revItens,#revItens .item{grid-template-columns:minmax(0,1fr)}#revItens .item-n .field{min-width:0}
+.rv-pick{border:1px solid var(--line);border-radius:14px;background:var(--surface-2);margin-bottom:12px;overflow:hidden}
+.rv-pick>summary{cursor:pointer;padding:12px 14px;display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap;list-style:none}
+.rv-pick>summary::-webkit-details-marker{display:none}
+.rv-pick>summary::before{content:'▸';transition:transform .15s}.rv-pick[open]>summary::before{transform:rotate(90deg)}
+.rv-pick>summary .sub{font-size:12.5px;color:var(--muted)}
+.rv-pick-f{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 10px}
+.rv-pick-f #rpQ{flex:1 1 240px}.rv-pick-f #rpCat{flex:0 1 200px;width:auto}
+.rv-pick-l{max-height:360px;overflow:auto;border-top:1px solid var(--line);background:var(--surface)}
+.rp-r{display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}
+.rp-r:last-child{border-bottom:0}.rp-r.on{background:var(--accent-soft)}
+.rp-i{flex:1;min-width:0}.rp-i b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-i small{color:var(--muted);font-size:12px}
+.rp-q{display:flex;align-items:center;gap:4px}.rp-q b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.rp-q button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer}
+.rp-q button.add{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rp-vazio{padding:14px;color:var(--muted);font-size:13.5px}
+.rv-lig{flex:1 1 220px;display:flex;gap:8px;align-items:center;min-width:0;padding:8px 10px;border-radius:10px;background:var(--good-soft);font-size:13.5px}
+.rv-lig span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-bq{flex:1 1 220px;position:relative;min-width:0}
+.rv-sug{position:absolute;left:0;right:0;top:100%;z-index:20;margin-top:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.18);overflow:hidden}
+.rv-sug button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit;font-size:13.5px}
+.rv-sug button:last-child{border-bottom:0}.rv-sug button:hover,.rv-sug button:focus{background:var(--accent-soft)}
+.rv-sug small{color:var(--muted)}
+.rv-dup{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--warn-soft);font-size:13px}
 .item-top select{flex:1 1 220px}
 .item-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .item-n{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr)) auto;gap:8px;align-items:end}
@@ -1644,7 +1669,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
           </div>
           <div class="thumbs" id="thumbs" style="margin-top:12px"></div>
           <div class="row-f" style="margin-top:12px;justify-content:space-between">
-            <button class="btn sm" id="semFoto" type="button">Lançar sem foto</button>
+            <button class="btn" id="semFoto" type="button">✍️ Lançar manual <small class="so-pc" style="opacity:.7">(escolher do estoque)</small></button>
             <button class="btn pri big" id="lerFoto" type="button" disabled>Ler com o Claude</button>
           </div>
           <div class="steps" id="lendo" hidden style="margin-top:12px"><span class="dot"></span><span id="lendoTxt"></span></div>
@@ -1659,10 +1684,19 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
         <h2>2 · Confira o que o Claude leu <span class="sub" id="revSub"></span></h2>
         <div id="revAviso"></div>
         <div class="row-f" style="margin-bottom:12px">
-          <div class="field" style="flex:1 1 200px"><label for="rForn">Fornecedor / loja</label><input id="rForn" class="inp" autocomplete="off"></div>
+          <div class="field" style="flex:1 1 200px"><label for="rForn">Fornecedor / loja</label><input id="rForn" class="inp" autocomplete="off" list="dlForn"><datalist id="dlForn"></datalist></div>
           <div class="field" style="width:170px"><label for="rData">Data da compra</label><input id="rData" class="inp" type="date"></div>
           <div class="field" style="flex:1 1 200px"><label for="rObs">Observação</label><input id="rObs" class="inp" placeholder="opcional"></div>
         </div>
+        <details class="rv-pick" id="revPick">
+          <summary><b>📦 Escolher do estoque</b><span class="sub">toque no <b>+</b> do produto que chegou · quantidade e custo você ajusta embaixo</span></summary>
+          <div class="rv-pick-f">
+            <input id="rpQ" class="inp" type="search" placeholder="🔎 Buscar no estoque (nome, modelo, cor)…" autocomplete="off">
+            <select id="rpCat" class="inp" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+            <button class="btn sm" id="rpForn" type="button" aria-pressed="false" hidden>Só desse fornecedor</button>
+          </div>
+          <div class="rv-pick-l" id="rpLista"></div>
+        </details>
         <div class="grid" id="revItens" style="gap:10px"></div>
         <div class="row-f" style="margin-top:12px"><button class="btn" id="revAdd" type="button">+ Adicionar item</button></div>
         <div class="cart-tot" style="margin-top:12px">
@@ -3283,16 +3317,21 @@ $('#lerFoto').onclick=()=>{$('#lerErro').hidden=true;busy($('#lerFoto'),async()=
     if(!rev.itens.length)rev.itens.push(normItem({}));
   }catch(e){$('#lerErro').textContent=msgErro(e);$('#lerErro').hidden=false}
   finally{passo('')}})};
-$('#semFoto').onclick=()=>abrirRevisao({fornecedor:'',data:hoje(),aviso:'',total_lido:0,ia:false,fotos:[],itens:[normItem({})]});
+$('#semFoto').onclick=()=>{abrirRevisao({fornecedor:'',data:hoje(),aviso:'',total_lido:0,ia:false,fotos:[],itens:[]});setTimeout(()=>$('#rpQ').focus({preventScroll:true}),350)};
 const TIPOS={nota_ou_cupom:'nota ou cupom',produtos_embalagens:'produtos e embalagens',lista_escrita:'lista escrita',misturado:'fotos misturadas',nao_entendi:'não entendi a foto'};
 function abrirRevisao(r){rev=r;$('#revisao').hidden=false;$('#rForn').value=r.fornecedor;$('#rData').value=r.data;$('#rObs').value='';
+  $('#revPick').open=!r.ia;$('#rpQ').value='';RP.cat='';RP.forn=false;
+  $('#dlForn').innerHTML=[...new Set((S.compras||[]).map(c=>String(c.fornecedor||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(f=>`<option value="${esc(f)}">`).join('');
+  $('#rpCat').innerHTML='<option value="">Todas as categorias</option>'+[...new Set(S.est.map(e=>e.cat))].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(c=>`<option>${esc(c)}</option>`).join('');
   $('#revSub').textContent=r.ia?`lido como ${TIPOS[r.tipo]||'foto'} · ${r.itens.length} ite${r.itens.length===1?'m':'ns'}`:'lançamento manual';
+  $('#revisao h2').firstChild.textContent=r.ia?'2 · Confira o que o Claude leu ':'2 · Lançar compra ';
   $('#revAviso').innerHTML=r.aviso?`<div class="alert warn" style="margin-bottom:12px">${esc(r.aviso)}</div>`:'';
   renderRev();$('#revisao').scrollIntoView({behavior:'smooth',block:'start'})}
 function renderRev(){
-  const opts=S.est.map(e=>`<option value="${e.id}">${esc(cap(e.p)+(descr(e)?' · '+descr(e):''))} (tem ${e.qt})</option>`).join('');
   $('#revItens').innerHTML=rev.itens.map((it,i)=>`<div class="item${it.confianca==='baixa'?' baixa':''}" data-ri="${i}">
-    <div class="item-top"><select class="inp" data-f="produto_id" aria-label="Produto do estoque"><option value="">➕ Produto novo (criar no estoque)</option>${opts}</select>
+    <div class="item-top">${(()=>{const e=it.produto_id?S.est.find(x=>x.id===it.produto_id):null;
+      return e?`<div class="rv-lig">✔<span>Do estoque: <b>${esc(cap(e.p))}</b>${descr(e)?' · '+esc(descr(e)):''} · tem ${e.qt}</span><button class="btn sm" type="button" data-desl>Trocar</button></div>`
+      :`<div class="rv-bq"><input class="inp" data-rvq placeholder="🔎 Ligar a um produto do estoque…" autocomplete="off" aria-label="Buscar produto do estoque"><div class="rv-sug" hidden></div></div><span class="pill p-warn">➕ novo no estoque</span>`})()}
       ${it.confianca?`<span class="pill ${it.confianca==='alta'?'p-good':it.confianca==='media'?'p-warn':'p-bad'}">${it.confianca==='media'?'média':it.confianca} certeza</span>`:''}
       <button class="btn sm danger" type="button" data-rmi="${i}">Remover</button></div>
     <div class="item-f">
@@ -3308,24 +3347,62 @@ function renderRev(){
       <div class="lt num" data-lt>${brl(it.qtd*it.custo_unit)}</div>
     </div>
     ${it.observacao?`<p class="note">💬 ${esc(it.observacao)}</p>`:''}
+    ${(()=>{const d=revDup(it);return d?`<div class="rv-dup">⚠️ Já tem no estoque: <b>${esc(cap(d.p))}${descr(d)?' · '+esc(descr(d)):''}</b> (tem ${d.qt})<button class="btn sm pri" type="button" data-liga="${d.id}">Usar esse</button></div>`:''})()}
     ${precisaModelo(it)?`<div class="rv-gen"><span>📱 ${it.qtd>1?`Essas ${it.qtd} ${ehCapa(it)?'capas':'películas'} estão sem modelo.`:`Sem modelo.`} Diga quais são para entrarem certas no estoque.</span><button class="btn sm pri" type="button" data-rvmod="${i}">Dizer os modelos</button></div>`:''}
   </div>`).join('')||'<div class="empty">Nenhum item. Toque em “+ Adicionar item”.</div>';
-  $$('#revItens [data-ri]').forEach(card=>{const i=+card.dataset.ri,it=rev.itens[i];card.querySelector('select[data-f=produto_id]').value=it.produto_id??''});
   revTotais();
 }
+/* lançar manual: escolher do estoque */
+const RP={cat:'',forn:false};
+const kDup=x=>chave(semAc(String(x||'')));
+function revDup(it){if(it.produto_id||!String(it.produto||'').trim())return null;const p=kDup(it.produto),m=kDup(it.modelo),t=kDup(it.cor);
+  return S.est.find(e=>kDup(e.p)===p&&kDup(e.m)===m&&kDup(e.t)===t)||null}
+function idsDoForn(){const f=bNorm($('#rForn').value);if(!f)return null;const s=new Set();
+  (S.compras||[]).forEach(c=>{if(bNorm(c.fornecedor)===f)(c.compra_itens||[]).forEach(x=>{if(x.produto_id!=null)s.add(+x.produto_id)})});return s.size?s:null}
+function ligaItem(it,e){Object.assign(it,{produto_id:e.id,produto:e.p,modelo:e.m,cor:e.t,categoria:e.cat,venda:e.v||it.venda});if(!it.custo_unit&&e.c)it.custo_unit=r2(e.c)}
+function buscaEst(q,lim){const W=buscaQ(q);return S.est.filter(e=>buscaOk([e.p,e.m,e.t,e.cat,e.b].join(' '),W)).slice(0,lim)}
+function renderPick(){if(!rev||!$('#revPick').open)return;const L=$('#rpLista');const q=$('#rpQ').value.trim();
+  const fs=idsDoForn();$('#rpForn').hidden=!fs;if(!fs)RP.forn=false;$('#rpForn').setAttribute('aria-pressed',RP.forn);
+  const W=buscaQ(q);let r=S.est.filter(e=>(!RP.cat||e.cat===RP.cat)&&(!RP.forn||fs.has(e.id))&&(!W.length||buscaOk([e.p,e.m,e.t,e.cat,e.b].join(' '),W)));
+  r.sort((a,b)=>(fs?(fs.has(b.id)-fs.has(a.id)):0)||a.p.localeCompare(b.p,'pt-BR')||String(a.m).localeCompare(String(b.m),'pt-BR',{numeric:true}));
+  const tot=r.length;r=r.slice(0,60);
+  const qn=id=>rev.itens.filter(x=>x.produto_id===id).reduce((a,x)=>a+x.qtd,0);
+  L.innerHTML=r.map(e=>{const n=qn(e.id);return`<div class="rp-r${n?' on':''}" data-rp="${e.id}"><div class="rp-i"><b>${esc(cap(e.p))}</b><small>${descr(e)?esc(descr(e))+' · ':''}tem ${e.qt}${e.c?' · custo '+brl(e.c):''}${e.v?' · venda '+brl(e.v):''}</small></div>
+    <div class="rp-q">${n?`<button type="button" data-rpd="-1" aria-label="Menos">−</button><b>${n}</b>`:''}<button type="button" class="add" data-rpd="1" aria-label="Lançar ${esc(cap(e.p))}">+</button></div></div>`}).join('')
+    +(tot>r.length?`<div class="rp-vazio">Mostrando ${r.length} de ${tot}. Busque pelo nome ou modelo para achar mais rápido.</div>`:'')
+    +(!tot?`<div class="rp-vazio">Nada no estoque com “${esc(q)}”.${q?` <button class="btn sm pri" type="button" data-rpnovo>➕ Lançar “${esc(q.toUpperCase())}” como produto novo</button>`:''}</div>`:'')}
+$('#revPick').addEventListener('toggle',renderPick);
+$('#rpQ').addEventListener('input',renderPick);
+$('#rpCat').onchange=e=>{RP.cat=e.target.value;renderPick()};
+$('#rpForn').onclick=()=>{RP.forn=!RP.forn;renderPick()};
+$('#rForn').addEventListener('change',renderPick);
+$('#rpLista').addEventListener('click',e=>{
+  if(e.target.closest('[data-rpnovo]')){const it=normItem({produto:$('#rpQ').value.trim()});rev.itens.push(it);$('#rpQ').value='';renderRev();
+    const c=$$('#revItens [data-ri]').pop();if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.querySelector('[data-f=modelo]')?.focus({preventScroll:true})}return}
+  const b=e.target.closest('[data-rpd]');if(!b)return;const id=+b.closest('[data-rp]').dataset.rp,d=+b.dataset.rpd,est=S.est.find(x=>x.id===id);if(!est)return;
+  const its=rev.itens.filter(x=>x.produto_id===id);
+  if(d>0){if(its.length)its[its.length-1].qtd++;else{const it=normItem({produto_id:id,qtd:1,custo_unit:est.c});rev.itens.push(it)}}
+  else if(its.length){const it=its[its.length-1];if(it.qtd>1)it.qtd--;else rev.itens.splice(rev.itens.indexOf(it),1)}
+  renderRev()});
 function revTotais(){const pecas=rev.itens.reduce((a,x)=>a+x.qtd,0),tot=rev.itens.reduce((a,x)=>a+x.qtd*x.custo_unit,0);
   $('#revPecas').textContent=pecas;$('#revTot').textContent=brl(tot);
   $('#revDif').innerHTML=rev.total_lido&&Math.abs(rev.total_lido-tot)>.05?`<div class="alert warn">A nota diz <b>${brl(rev.total_lido)}</b> e os itens somam <b>${brl(tot)}</b>. Confira quantidades e preços.</div>`:(rev.total_lido?`<span class="pill p-good">Bate com o total da nota (${brl(rev.total_lido)})</span>`:'');
-  $$('#revItens [data-ri]').forEach(card=>{const it=rev.itens[+card.dataset.ri];const lt=card.querySelector('[data-lt]');if(lt)lt.textContent=brl(it.qtd*it.custo_unit)})}
+  $$('#revItens [data-ri]').forEach(card=>{const it=rev.itens[+card.dataset.ri];const lt=card.querySelector('[data-lt]');if(lt)lt.textContent=brl(it.qtd*it.custo_unit)});renderPick()}
 $('#revItens').addEventListener('change',e=>{const card=e.target.closest('[data-ri]');if(!card)return;const it=rev.itens[+card.dataset.ri];const f=e.target.dataset.f;if(!f)return;
   if(f==='produto_id'){const p=S.est.find(x=>x.id==e.target.value);if(p){Object.assign(it,{produto_id:p.id,produto:p.p,modelo:p.m,cor:p.t,categoria:p.cat,venda:p.v||it.venda})}else it.produto_id=null;renderRev();return}
   if(f==='qtd'){it.qtd=Math.max(1,parseInt(e.target.value)||1);e.target.value=it.qtd}
   else if(f==='custo_unit'){it.custo_unit=r2(dec(e.target.value));if(!it.produto_id&&!it.venda)it.venda=sugVenda(it.categoria,it.custo_unit);renderRev();return}
   else if(f==='venda')it.venda=r2(dec(e.target.value));
   else if(f==='categoria')it.categoria=e.target.value;
-  else it[f]=e.target.value.toUpperCase();
+  else{it[f]=e.target.value.toUpperCase();if(['produto','modelo','cor'].includes(f)&&!it.produto_id){renderRev();return}}
   revTotais()});
+$('#revItens').addEventListener('input',e=>{if(!e.target.matches('[data-rvq]'))return;const box=e.target.nextElementSibling,q=e.target.value.trim();
+  const r=q?buscaEst(q,8):[];box.hidden=!r.length;
+  box.innerHTML=r.map(x=>`<button type="button" data-liga="${x.id}"><b>${esc(cap(x.p))}</b> <small>${descr(x)?esc(descr(x))+' · ':''}tem ${x.qt}${x.c?' · custo '+brl(x.c):''}</small></button>`).join('')});
+$('#revItens').addEventListener('focusout',e=>{if(e.target.matches('[data-rvq]'))setTimeout(()=>{const b=e.target.nextElementSibling;if(b&&!b.contains(document.activeElement))b.hidden=true},150)});
 $('#revItens').addEventListener('click',e=>{const card=e.target.closest('[data-ri]');if(!card)return;const i=+card.dataset.ri;
+  const lg=e.target.closest('[data-liga]');if(lg){const x=S.est.find(z=>z.id===+lg.dataset.liga);if(x){ligaItem(rev.itens[i],x);renderRev()}return}
+  if(e.target.closest('[data-desl]')){rev.itens[i].produto_id=null;renderRev();$$('#revItens [data-ri]')[i]?.querySelector('[data-rvq]')?.focus();return}
   if(e.target.dataset.rmi!=null){rev.itens.splice(i,1);renderRev()}
   if(e.target.dataset.rvmod!=null){pedeModelos(rev.itens[i],rev.itens.length).then(r=>{if(r&&r!=='cancela'){rev.itens.splice(i,1,...r);renderRev();toast(`Dividido em ${r.length} modelo${r.length===1?'':'s'}`)}})}
   if(e.target.dataset.qd){const it=rev.itens[i];it.qtd=Math.max(1,it.qtd+ +e.target.dataset.qd);card.querySelector('[data-f=qtd]').value=it.qtd;revTotais()}});
