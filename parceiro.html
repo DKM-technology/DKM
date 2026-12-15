@@ -195,7 +195,7 @@ function mostra(r,silencioso){D=r;$('#vLogin').hidden=true;$('#btSair').hidden=f
     <div class="card sec"><h2 class="tit">📣 Divulgue</h2>
       <div class="link-box"><code>${esc(link)}</code><button class="bt ic" type="button" data-cp="link" aria-label="Copiar link">📋</button></div>
       ${r.cupom?`<div class="cupom"><div class="ld">${(+r.desconto).toLocaleString('pt-BR')}%<small>OFF</small></div><div class="rd"><b>${esc(r.cupom)}</b><span>cupom dos seus seguidores</span></div><button class="bt ic" type="button" data-cp="cupom" aria-label="Copiar cupom">📋</button></div>`:''}
-      <div class="acoes"><a class="bt zap" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">💬 Mandar no WhatsApp</a><button class="bt" type="button" data-cp="txt">✍️ Copiar texto pronto</button>${navigator.share?'<button class="bt" type="button" data-cp="share">📤 Compartilhar</button>':''}</div>
+      <div class="acoes"><a class="bt zap" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}">💬 Mandar no WhatsApp</a><button class="bt" type="button" data-cp="txt">✍️ Copiar texto pronto</button>${navigator.share?'<button class="bt" type="button" data-cp="share">📤 Compartilhar</button>':''}</div>
     </div>
     <div class="card sec"><h2 class="tit">💡 Como você ganha</h2><ul class="regras">
       <li><i>💰</i><div><b>${esc(com)}</b><span>de quem comprar pelo seu link${r.cupom?' ou com o seu cupom':''}.</span></div></li>

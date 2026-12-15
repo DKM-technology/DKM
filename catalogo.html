@@ -1625,13 +1625,15 @@ function passa(x,q,semCat){
   if(F.pronta&&!x.pronta)return false;if(F.min!=null&&x.preco<F.min)return false;if(F.max!=null&&x.preco>F.max)return false;
   if(!semCat&&F.cats.size&&!F.cats.has(x.categoria))return false;
   {const j=q.join(' ').replace(/^(c[oó]d(igo)?\.?|#)\s*/,'');if(/^\d+$/.test(j)&&q.length<=2){if(String(x.id)===j)return true;if(q.length===2)return false}}
-  return q.every(w=>x._b.includes(w))}
+  return q.every(w=>casaW(x,w))}
 function ordena(l){const n=(a,b)=>a.nome.localeCompare(b.nome,'pt-BR'),pos=x=>x.destaque?0:x.pronta?1:grupoDe(x)>=0?2+grupoDe(x):20;
   const f={destaque:(a,b)=>pos(a)-pos(b)||(MAIS[b.id]||0)-(MAIS[a.id]||0)||n(a,b),mais:(a,b)=>(MAIS[b.id]||0)-(MAIS[a.id]||0)||pos(a)-pos(b)||n(a,b),
     menor:(a,b)=>a.preco-b.preco||n(a,b),maior:(a,b)=>b.preco-a.preco||n(a,b),novos:(a,b)=>b.id-a.id,az:n,za:(a,b)=>n(b,a)}[F.ordem]||n;return l.sort(f)}
 function termos(){return sem($('#q').value.trim()).split(/\s+/).filter(w=>w&&!PARADA.has(w)).map(w=>w.length>4&&/[rz]es$/.test(w)?w.slice(0,-2):w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w)}
 /* busca mais esperta: "película de vidro" acha as películas, "capinha" acha capas e cases */
 const PARADA=new Set(['de','da','do','das','dos','para','pra','pro','com','e','o','a','um','uma']);
+/* palavra junta também acha: usbc = usb-c, iphone13 = iphone 13, pendrive = pen drive */
+function casaW(x,w){if(x._b.includes(w))return true;if(w.length<4)return false;if(x._c==null)x._c=x._b.replace(/[^a-z0-9]+/g,'');const wc=w.replace(/[^a-z0-9]+/g,'');return wc.length>=4&&x._c.includes(wc)}
 function busB(t){let b=sem(t);if(/pelicul/.test(b)&&!/\bgel\b|hidrogel/.test(b))b+=' vidro';if(/\b(capa|case|capinha)/.test(b))b+=' capa case capinha';if(/carregador/.test(b))b+=' fonte';return b}
 function filtrando(){return cat!=='Todos'||termos().length>0||F.min!=null||F.max!=null||F.pronta||F.cats.size>0}
 function modoFiltro(anima){const on=filtrando(),b=document.body,antes=b.classList.contains('filtrando');b.classList.toggle('filtrando',on);$('#voltaTudo').hidden=!on;
@@ -1890,7 +1892,7 @@ function observa(box){observaNums(box);if(!entra||reduz())return;box.querySelect
 function render(){
   const g=$('#grade');let vazio='Nenhum produto encontrado. Tente outra palavra, outra categoria ou limpe os filtros.';
   if(!lista.length&&(F.cats.size||F.min!=null||F.max!=null||F.pronta))vazio=`Nenhum produto com esses filtros. <button class="ver" type="button" data-limpaf="1">Limpar filtros ›</button>`;
-  else if(!lista.length&&cat!=='Todos'){const q=termos(),em=ITENS.filter(x=>q.every(w=>x._b.includes(w))).length;if(q.length&&em)vazio=`Nada em ${esc(cat.replace(/^[⭐⚡] /,''))} com “${esc($('#q').value.trim())}”. <button class="ver" type="button" data-todas="1">Ver os ${em} em todas as categorias ›</button>`}
+  else if(!lista.length&&cat!=='Todos'){const q=termos(),em=ITENS.filter(x=>q.every(w=>casaW(x,w))).length;if(q.length&&em)vazio=`Nada em ${esc(cat.replace(/^[⭐⚡] /,''))} com “${esc($('#q').value.trim())}”. <button class="ver" type="button" data-todas="1">Ver os ${em} em todas as categorias ›</button>`}
   g.innerHTML=lista.length?lista.slice(0,limite).map(cartao).join(''):`<div class="vazio" style="grid-column:1/-1">${vazio}</div>`;
   const bt=g.querySelector('[data-todas]');if(bt)bt.onclick=()=>escolheCat('Todos');
   const lf=g.querySelector('[data-limpaf]');if(lf)lf.onclick=()=>{F.cats.clear();F.min=F.max=null;F.pronta=false;filtra(true)};
