@@ -1362,6 +1362,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
 .ct-ln{grid-template-columns:30px minmax(0,1fr) auto auto auto}
 .ln-f.com-foto{background:#fff}.ct-ln .ln-f img,.ct-tbl .ln-f img{object-fit:contain}
 .ct-ln .ln-l{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ct-ln .ln-v .pill{margin-left:4px}
+.ct-ln .ln-vt{display:inline-flex;align-items:center;gap:4px}.ct-ln .estrela,.pd-tbl .estrela{font-size:15px}
 @media (max-width:560px){.ct-ln{grid-template-columns:30px minmax(0,1fr) auto auto}.ct-ln .ln-v{display:inline}}
 .ct-tbl .tp b{display:inline-block;max-width:360px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;font-weight:600}
 .ct-tbl .tpr{width:80px;text-align:right}.ct-tbl .estrela{font-size:15px}
@@ -2329,6 +2330,8 @@ function pedeHTML(st){return `<div class="es-pede" data-epbox><div class="ep-l">
     <div class="ep-l ep-cor"${st.m?'':' hidden'}><span>🎨 <b>…e a cor</b> <span class="note">cores básicas e campo "quer outra cor?"</span></span>${pedeBt('c',st.c)}</div></div>`}
 function vitBtn(e,sm){try{if(!CAT.ok)return''}catch(er){return''}const x=vitItem(e),on=vitOn(e),sp=!on&&!(+e.v>0)&&!(x&&x.preco>0);
   return `<button type="button" class="vit-tg${sm?' sm':''}" data-evit aria-pressed="${on}"${sp?' data-sempreco':''} title="${on?'Está na vitrine. Toque para tirar':sp?'Sem preço de venda: coloque o preço para ir para a vitrine':'Fora da vitrine. Toque para colocar'}"><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${on?'Na vitrine':sp?'Sem preço':'Fora da vitrine'}</span></button>`}
+/* ⭐ destaque direto do estoque (vale para o item do catálogo ligado a este produto) */
+function destBtnEst(e){const x=vitItem(e),on=!!(x&&x.destaque);return `<button type="button" class="vit-tg" data-edest aria-pressed="${on}" title="${on?'É destaque na vitrine. Toque para tirar':x?'Toque para pôr em destaque na vitrine':'Ponha o produto na vitrine primeiro'}"><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${on?'Sim':'Não'}</span></button>`}
 async function vitToggle(e,render=true){const x=vitItem(e),on=vitOn(e);
   if(on){await poeMao(x,false);toast(`⚪ ${cap(e.p)} ${nz(e.m)} saiu da vitrine`)}
   else{if(!(+e.v>0)&&!(x&&x.preco>0)){toast('Coloque o preço de venda primeiro');if(render){EST.ed=e.id;renderEstoque();setTimeout(()=>{const v=$('.es-form [data-ef="v"]');if(v)v.focus()},80)}return}
@@ -2503,6 +2506,7 @@ function formEst(e){const n=!e,tp=n&&EST.base;e=e||(tp?{...tp,t:'',qt:1}:{p:'',b
       <div class="field"><label>Venda (R$)</label><input class="inp num" data-ef="v" inputmode="decimal" value="${e.v?String(e.v).replace('.',','):''}"></div></div>
     <div class="es-tipo" data-etipo hidden><span>Essa película de privacidade é de:</span><div class="seg">${TIPOS_PEL.map(([k,t])=>`<button type="button" data-etp="${k}">${t}</button>`).join('')}</div></div>
     ${n?'':`<div class="es-vitrow"><span>🛍️ <b>Vitrine</b> <span class="note">aparece para os clientes no catálogo</span></span>${vitBtn(e)}</div>`}
+    ${n||!catLig()?'':`<div class="es-vitrow"><span>⭐ <b>Destaque</b> <span class="note">aparece primeiro e em "Destaques da semana"</span></span>${destBtnEst(e)}</div>`}
     ${catLig()?pedeHTML(pedeDe(n?null:e,n?{p:e.p,m:e.m,t:e.t,cat:e.cat}:null)):''}
     <div class="es-mg" data-emg></div><p class="note" data-emsg style="margin:0;color:var(--bad,#e5484d)"></p>
     <div class="row-f es-acoes" style="gap:8px"><button class="btn pri" type="button" data-esalva>${n?'Cadastrar':'Salvar'}</button>${n?'<button class="btn" type="button" data-esalva="outra">Cadastrar e fazer outra cor</button>':'<button class="btn" type="button" data-edup>⧉ Duplicar (outra cor)</button>'}<button class="btn" type="button" data-efx>Cancelar</button>${n?'':'<button class="btn" type="button" data-eperda>💔 Lançar perda</button>'}${n?'':'<button class="btn danger" type="button" data-etira style="margin-left:auto">Tirar do estoque</button>'}</div><div class="es-conf"></div></article>`}
@@ -2624,6 +2628,10 @@ function ligaEst(box){renderPerdas();
     setTimeout(()=>{const c=$(`.es[data-eid="${nid}"]`);if(c){c.classList.add('chegou');c.scrollIntoView({block:'center',behavior:'smooth'})}},150)}));
   {const pb=f.querySelector('[data-eperda]');if(pb)pb.onclick=()=>abrePerda(e)}
   {const liga=()=>{const vb=f.querySelector('.es-vitrow [data-evit]');if(vb)vb.onclick=()=>busy(vb,async()=>{await vitToggle(e,false);vb.outerHTML=vitBtn(e);liga()})};liga()}
+  /* ⭐ destaque: grava na hora, igual à chave da vitrine */
+  {const db=f.querySelector('[data-edest]');if(db)db.onclick=()=>busy(db,async()=>{const x=vitItem(e);if(!x){toast('⭐ Ponha o produto na vitrine primeiro (chave Vitrine, logo acima)');return}
+    await salvaItem(x,{destaque:!x.destaque});db.setAttribute('aria-pressed',!!x.destaque);db.querySelector('.vt-l').textContent=x.destaque?'Sim':'Não';
+    toast(x.destaque?(x.ativo?'⭐ Agora é destaque na vitrine':'⭐ Marcado como destaque: aparece quando estiver na vitrine'):'Saiu dos destaques');try{renderCatalogo()}catch(er){}})}
   {const box=f.querySelector('[data-epbox]');if(box){f._pede=null;
     const mostra=st=>{box.querySelectorAll('[data-epede]').forEach(b=>{const on=!!st[b.dataset.epede];b.setAttribute('aria-pressed',on);b.querySelector('.vt-l').textContent=on?'Sim':'Não'});box.querySelector('.ep-cor').hidden=!st.m};
     const campos=()=>({p:g('p').value,m:g('m').value,t:g('t').value,cat:g('cat').value||categoria(g('p').value)});
@@ -3656,7 +3664,7 @@ function iconeCat(x,i){const m=mgCat(x),gr=CATM.modo==='grandes',pq=CATM.modo===
 function linhaCat(x,i){const m=mgCat(x);
   return `<div class="ei es-ln ct-ln${x.ativo?'':' oculto'}" style="--i:${Math.min(i,30)}" data-cid="${x.id}" tabindex="0"><span class="ln-f${x.foto?' com-foto':''}">${fotoImg(x)}</span>
     <span class="ln-n" title="${esc(x.nome)}"><em>${codDKM(x)}</em> <b>${esc(x.nome)}</b> <span>· ${esc(x.categoria)}</span></span>
-    <span class="ln-l">${origPD(pDeX(x),1)}</span><span class="ln-v num">${brl(x.preco)}${pillMg(m)}</span><span class="ln-vt">${vitBtnCat(x,1)}</span></div>`}
+    <span class="ln-l">${origPD(pDeX(x),1)}</span><span class="ln-v num">${brl(x.preco)}${pillMg(m)}</span><span class="ln-vt">${estrelaCat(x)}${vitBtnCat(x,1)}</span></div>`}
 /* detalhes: tabela; toque no título da coluna para ordenar */
 function tabelaCat(V,T){const sb2=k=>CATM.ord===k?(CATM.dir>0?' ▲':' ▼'):'',TV=T.filter(naVitCat),nd=T.filter(x=>x.destaque).length,cs=TV.reduce((a,x)=>a+x.custo,0),ps=TV.reduce((a,x)=>a+x.preco,0);
   return `<div class="tbl-wrap es-tblw"><table class="es-tbl ct-tbl"><thead><tr>${COLS_CAT.map(([k,t])=>`<th data-cth="${k}" class="${['custo','preco','margem'].includes(k)?'r':k==='vit'||k==='dest'?'c':''}${CATM.ord===k?' on':''}" title="Ordenar por ${k==='dest'?'destaque':t.toLowerCase()}">${t}${sb2(k)}</th>`).join('')}</tr></thead><tbody>
@@ -3980,9 +3988,14 @@ function passaPD(p){
   if(PD.cat&&p.cat!==PD.cat)return false;
   const q=chave(semAc(PD.q)).split(' ').filter(Boolean);return !q.length||q.every(w=>p.bk.includes(w))}
 const ORD_PD={nome:(a,b)=>txCat(a.nome,b.nome),orig:(a,b)=>txCat((a.orig==='est'?'0':'1')+a.forn,(b.orig==='est'?'0':'1')+b.forn)||txCat(a.nome,b.nome),qt:(a,b)=>(b.qt??-1)-(a.qt??-1)||txCat(a.nome,b.nome),custo:(a,b)=>b.custo-a.custo,preco:(a,b)=>b.preco-a.preco,
-  margem:(a,b)=>(mgPD(b)??-999)-(mgPD(a)??-999),vit:(a,b)=>b.vit-a.vit||txCat(a.nome,b.nome),cat:(a,b)=>txCat(a.cat,b.cat)||txCat(a.nome,b.nome),cod:(a,b)=>txCat(a.cod,b.cod)};
+  margem:(a,b)=>(mgPD(b)??-999)-(mgPD(a)??-999),vit:(a,b)=>b.vit-a.vit||txCat(a.nome,b.nome),dest:(a,b)=>b.dest-a.dest||txCat(a.nome,b.nome),cat:(a,b)=>txCat(a.cat,b.cat)||txCat(a.nome,b.nome),cod:(a,b)=>txCat(a.cod,b.cod)};
 const ORD_PD0=(a,b)=>(a.orig==='est'?0:1)-(b.orig==='est'?0:1)||txCat(a.cat,b.cat)||txCat(a.nome,b.nome);
-const COLS_PD=[['nome','Produto'],['orig','De onde vem'],['qt','Qtd'],['custo','Custo'],['preco','Venda'],['margem','Margem'],['vit','Vitrine'],['cat','Categoria'],['cod','Cód.']];
+const COLS_PD=[['nome','Produto'],['orig','De onde vem'],['qt','Qtd'],['custo','Custo'],['preco','Venda'],['margem','Margem'],['vit','Vitrine'],['dest','⭐'],['cat','Categoria'],['cod','Cód.']];
+/* ⭐ destaque clicável no Cadastro (grava no item do catálogo; produto do estoque precisa estar na vitrine) */
+const estrelaPD=p=>CAT.ok?`<button class="estrela" type="button" data-pddest="${p.k}" aria-pressed="${!!p.dest}" title="${p.dest?'É destaque na vitrine. Toque para tirar':'Pôr em destaque na vitrine'}" aria-label="Destaque: ${esc(p.nome)}">⭐</button>`:'';
+function destPD(p,b){const x=p.x||(p.e&&CAT.ok?catDoEst(p.e):null);
+  if(!x){toast('⭐ Ponha o produto na vitrine primeiro (chave Fora → Na vitrine)');return}
+  busy(b,async()=>{await salvaItem(x,{destaque:!x.destaque});toast(x.destaque?(x.ativo&&x.preco>0?'⭐ Agora é destaque na vitrine':'⭐ Marcado como destaque: aparece quando estiver na vitrine'):'Saiu dos destaques');try{renderCatalogo()}catch(er){}})}
 const fotoPD=p=>p.foto?`<img src="${esc(p.foto)}" alt="" loading="lazy">`:'';
 const apagadoPD=p=>p.orig!=='est'&&p.x&&!p.x.ativo;
 function vitBtnPD(p,sm){if(!CAT.ok)return'';const on=p.vit,sp=!(p.preco>0)&&!(p.x&&p.x.preco>0);return `<button class="vit-tg${sm?' sm':''}" type="button" data-pdvit="${p.k}" aria-pressed="${on}"${!on&&sp?' data-sempreco':''} title="${on?'Está na vitrine. Toque para tirar':sp?'Sem preço de venda: coloque o preço para ir para a vitrine':'Fora da vitrine. Toque para colocar'}"><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${on?'Na vitrine':sp?'Sem preço':'Fora'}</span></button>`}
@@ -3991,21 +4004,21 @@ function blocoPD(p){const m=mgPD(p);
   return `<div class="ci pd-ci${apagadoPD(p)?' oculto':''}" data-pk="${p.k}" tabindex="0"><span class="th">${p.foto?fotoPD(p):`<span>${esc(iniciais(p.nome))}</span>`}</span>
     <div class="nm"><b title="${esc(p.nome)}">${esc(p.nome)}</b><span>${origPD(p)}${p.mao?' <i class="mao-tag" title="Você escondeu este na mão">✋ escondido por você</i>':''}${p.cod?` <button type="button" class="cod" data-cod="${esc(p.cod)}" title="Copiar o código">cód. ${esc(p.cod)}</button>`:''} · ${esc(p.cat)} · custo ${brl(p.custo)}</span></div>
     <div class="pr"><b class="num pd-pv">${p.preco>0?brl(p.preco):'<span class="note">sem preço</span>'}</b>${pillMg(m)}</div>
-    <div class="ac">${p.dest?'<span title="Destaque na vitrine">⭐</span>':''}${vitBtnPD(p)}${edBtnPD(p)}</div></div>`}
+    <div class="ac">${estrelaPD(p)}${vitBtnPD(p)}${edBtnPD(p)}</div></div>`}
 function icoPD(p,i){const m=mgPD(p),gr=PD.modo==='grandes',pq=PD.modo==='pequenos';
   return `<article class="ei es-ic ct-ic pd-ic${apagadoPD(p)?' oculto':''}${p.orig==='est'&&p.qt<=0?' zero':''}" style="--i:${Math.min(i,30)}" data-pk="${p.k}" tabindex="0" title="${esc(p.nome)}">
     <div class="ic-foto${p.foto?' com-foto':''}">${p.foto?fotoPD(p):`<span>${esc(iniciais(p.nome))}</span>`}${p.orig==='est'?`<b class="ic-q num">${p.qt}</b>`:''}${p.dest?'<i class="ic-dest" title="Destaque na vitrine">⭐</i>':''}${p.vit?'<i class="ic-vit" title="Na vitrine">🛍️</i>':''}</div>
     <div class="ic-n"><b>${esc(p.nome)}</b>${pq?'':origPD(p,1)}${gr&&p.rc?`<small>🧾 veio da ${esc(p.rc)}${p.forn?' · '+esc(p.forn):''}</small>`:''}<small class="num ct-pv"><strong>${p.preco>0?brl(p.preco):'sem preço'}</strong>${m!=null&&!pq?` · <i class="${m<30?'baixa':''}">${m}%</i>`:''}</small></div>
-    ${gr?`<div class="ic-ac">${vitBtnPD(p,1)}${edBtnPD(p)}</div>`:''}</article>`}
+    ${gr?`<div class="ic-ac">${vitBtnPD(p,1)}${estrelaPD(p)}${edBtnPD(p)}</div>`:''}</article>`}
 function linPD(p,i){const m=mgPD(p);
   return `<div class="ei es-ln ct-ln pd-ln${apagadoPD(p)?' oculto':''}${p.orig==='est'&&p.qt<=0?' zero':''}" style="--i:${Math.min(i,30)}" data-pk="${p.k}" tabindex="0"><span class="ln-f${p.foto?' com-foto':''}">${fotoPD(p)}</span>
     <span class="ln-n" title="${esc(p.nome)}">${p.cod?`<em>${esc(p.cod)}</em> `:''}<b>${esc(p.nome)}</b> <span>· ${esc(p.cat)}</span></span>
-    <span class="ln-l">${origPD(p,1)}</span><span class="ln-v num">${p.preco>0?brl(p.preco):'–'}${pillMg(m)}</span><span class="ln-vt">${vitBtnPD(p,1)}</span></div>`}
+    <span class="ln-l">${origPD(p,1)}</span><span class="ln-v num">${p.preco>0?brl(p.preco):'–'}${pillMg(m)}</span><span class="ln-vt">${estrelaPD(p)}${vitBtnPD(p,1)}</span></div>`}
 function tabPD(V,T){const sb2=k=>PD.ord===k?(PD.dir>0?' ▲':' ▼'):'',E=T.filter(p=>p.orig==='est');
-  return `<div class="tbl-wrap es-tblw"><table class="es-tbl ct-tbl pd-tbl"><thead><tr>${COLS_PD.map(([k,t])=>`<th data-pdth="${k}" class="${['qt','custo','preco','margem'].includes(k)?'r':k==='vit'?'c':''}${PD.ord===k?' on':''}" title="Ordenar por ${t.toLowerCase()}">${t}${sb2(k)}</th>`).join('')}</tr></thead><tbody>
+  return `<div class="tbl-wrap es-tblw"><table class="es-tbl ct-tbl pd-tbl"><thead><tr>${COLS_PD.map(([k,t])=>`<th data-pdth="${k}" class="${['qt','custo','preco','margem'].includes(k)?'r':k==='vit'||k==='dest'?'c':''}${PD.ord===k?' on':''}" title="Ordenar por ${k==='dest'?'destaque':t.toLowerCase()}">${t}${sb2(k)}</th>`).join('')}</tr></thead><tbody>
     ${V.map(p=>{const m=mgPD(p);return `<tr class="ei es-tr ct-tr pd-tr${apagadoPD(p)?' oculto':''}${p.orig==='est'&&p.qt<=0?' zero':''}" data-pk="${p.k}" tabindex="0"><td class="tp"><span class="tpw"><span class="ln-f${p.foto?' com-foto':''}">${fotoPD(p)}</span><b title="${esc(p.nome)}">${esc(p.nome)}</b></span></td><td class="ct-o">${origPD(p,1)}${p.rc?` <small class="note">${esc(p.rc)}</small>`:''}</td>
-      <td class="r num ct-o">${p.orig==='est'?p.qt:'–'}</td><td class="r num ct-o">${brl(p.custo)}</td><td class="r num ct-o">${p.preco>0?brl(p.preco):'–'}</td><td class="r ct-o ${m!=null&&m<30?'baixa':''}">${m!=null?m+'%':'–'}</td><td class="c tv">${vitBtnPD(p,1)}</td><td class="ct-o">${esc(p.cat)}</td><td class="num ct-o">${esc(p.cod||'')}</td></tr>`}).join('')}
-    </tbody><tfoot><tr><td colspan="${COLS_PD.length}"><b>${T.length.toLocaleString('pt-BR')} produto${T.length===1?'':'s'}</b> <span class="note">· ${E.length} no estoque (${E.reduce((a,p)=>a+Math.max(0,p.qt),0)} peças) · ${T.filter(encPD).length} sob encomenda · ${T.filter(p=>p.vit).length} na vitrine${V.length<T.length?` · mostrando ${V.length}`:''}</span></td></tr></tfoot></table></div>`}
+      <td class="r num ct-o">${p.orig==='est'?p.qt:'–'}</td><td class="r num ct-o">${brl(p.custo)}</td><td class="r num ct-o">${p.preco>0?brl(p.preco):'–'}</td><td class="r ct-o ${m!=null&&m<30?'baixa':''}">${m!=null?m+'%':'–'}</td><td class="c tv">${vitBtnPD(p,1)}</td><td class="c">${estrelaPD(p)}</td><td class="ct-o">${esc(p.cat)}</td><td class="num ct-o">${esc(p.cod||'')}</td></tr>`}).join('')}
+    </tbody><tfoot><tr><td colspan="${COLS_PD.length}"><b>${T.length.toLocaleString('pt-BR')} produto${T.length===1?'':'s'}</b> <span class="note">· ${E.length} no estoque (${E.reduce((a,p)=>a+Math.max(0,p.qt),0)} peças) · ${T.filter(encPD).length} sob encomenda · ${T.filter(p=>p.vit).length} na vitrine · ${T.filter(p=>p.dest).length} em destaque${V.length<T.length?` · mostrando ${V.length}`:''}</span></td></tr></tfoot></table></div>`}
 function renderProdutos(){const sec=$('#v-produtos');if(!sec||sec.hidden)return;
   const T=produtosTodos(),E=T.filter(p=>p.orig==='est'),N=T.filter(encPD),Vt=T.filter(p=>p.vit),SF=T.filter(p=>!p.foto);
   $('#pdTiles').innerHTML=[{ic:'🗂️',lbl:'Todos os produtos',val:T.length,foot:`${E.length} no estoque · ${N.length} sob encomenda`,k:'todos',on:PD.f==='todos'},
@@ -4023,7 +4036,7 @@ function renderProdutos(){const sec=$('#v-produtos');if(!sec||sec.hidden)return;
   const V=T.filter(passaPD).sort(PD.ord&&ORD_PD[PD.ord]?(a,b)=>PD.dir*ORD_PD[PD.ord](a,b):ORD_PD0);
   const lim=PD.lim*(['pequenos','lista','detalhes'].includes(PD.modo)?3:1),VV=V.slice(0,lim),box=$('#pdLista');box.className='es-lista ct-lista modo-'+PD.modo;
   const pc=V.reduce((a,p)=>a+(p.orig==='est'?Math.max(0,p.qt):0),0);
-  const ordN=PD.ord&&(COLS_PD.find(c=>c[0]===PD.ord)||[])[1];
+  const ordN=PD.ord&&(PD.ord==='dest'?'destaque':(COLS_PD.find(c=>c[0]===PD.ord)||[])[1]);
   $('#pdRes').innerHTML=`<b>${V.length.toLocaleString('pt-BR')}</b> produto${V.length===1?'':'s'}${pc?` · <b class="num">${pc}</b> peça${pc===1?'':'s'} no estoque`:''}${ordN?` · <button type="button" class="link-bt" data-pdord0 title="Voltar à ordem normal">ordenado por ${esc(ordN.toLowerCase())} ${PD.dir>0?'▲':'▼'} ✕</button>`:''}`;
   const filtros=PD.q.trim()||PD.orig||PD.cat||PD.f!=='todos';
   box.innerHTML=!T.length?'<div class="panel"><div class="empty">Nenhum produto ainda. Toque em <b>+ Cadastrar produto</b>.</div></div>'
@@ -4049,7 +4062,8 @@ $('#pdNovo').onclick=()=>abreNovoPD();
 $('#pdLista').addEventListener('click',e=>{const th=e.target.closest('[data-pdth]');if(th){const k=th.dataset.pdth;if(PD.ord===k)PD.dir*=-1;else{PD.ord=k;PD.dir=1}renderProdutos();return}
   const b=e.target.closest('button');
   if(b){if(b.hasAttribute('data-pdlimpa')){PD.q='';PD.orig='';PD.cat='';PD.f='todos';$('#pdQ').value='';PD.lim=60;renderProdutos()}
-    else if(b.dataset.cod)copy(b.dataset.cod);else if(b.dataset.pded)abrePD(achaPD(b.dataset.pded));else if(b.dataset.pdvit){const p=achaPD(b.dataset.pdvit);if(p)vitPD(p,b)}return}
+    else if(b.dataset.cod)copy(b.dataset.cod);else if(b.dataset.pded)abrePD(achaPD(b.dataset.pded));else if(b.dataset.pdvit){const p=achaPD(b.dataset.pdvit);if(p)vitPD(p,b)}
+    else if(b.dataset.pddest){const p=achaPD(b.dataset.pddest);if(p)destPD(p,b)}return}
   if(e.target.closest('input,select,textarea,a,label')||String(getSelection()).trim())return;
   const it=e.target.closest('[data-pk]');if(it)abrePD(achaPD(it.dataset.pk))});
 $('#pdLista').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.closest('button,input,select,textarea,a'))return;const it=e.target.closest('[data-pk]');if(it){e.preventDefault();abrePD(achaPD(it.dataset.pk))}});
