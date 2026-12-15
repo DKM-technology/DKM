@@ -999,6 +999,12 @@ button.es-foto{border:0;padding:0;cursor:pointer}
 /* cortar a foto */
 .corte{position:fixed;inset:0;z-index:210;background:#0b0b12;color:#fff;display:flex;flex-direction:column;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px))}
 .ct-top{width:100%;max-width:560px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}.ct-top b{font-size:16px}
+.ct-top b{min-width:0}.ct-de{display:block;font-size:12.5px;font-weight:600;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.cam-dir{justify-self:center;display:flex;gap:12px}.cam-dica{position:absolute;left:0;right:0;top:calc(14px + env(safe-area-inset-top,0px));margin:0;text-align:center;color:#fff;font-size:13px;opacity:.8;pointer-events:none}
+.cam .cola-z{grid-column:1/-1;flex-direction:column;gap:3px;padding:12px 10px;border-style:dashed;border-width:1.5px;font-size:14px}.cam .cola-z small{font-size:11.5px;font-weight:500;color:var(--muted)}
+kbd{font:inherit;font-size:.9em;font-weight:700;padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--surface-2);color:var(--ink)}
+.cam-dica kbd{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}
+@media (hover:none),(pointer:coarse){.so-pc{display:none!important}}
 .ct-top button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
 .ct-palco{position:relative;width:min(92vw,62vh,560px);aspect-ratio:1;overflow:hidden;background:#fff;border-radius:6px;touch-action:none;cursor:grab;box-shadow:0 0 0 2px #fff}
 .ct-palco img{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none;transform-origin:0 0}
@@ -1557,6 +1563,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
           <div class="cam">
             <label class="btn pri" for="fCam"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Tirar foto<input id="fCam" type="file" accept="image/*" capture="environment"></label>
             <label class="btn" for="fGal"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>Da galeria<input id="fGal" type="file" accept="image/*" multiple></label>
+            <button class="btn cola-z" type="button" id="rcCola">📋 Colar print ou foto copiada<small class="so-pc">ou aperte <kbd>Ctrl</kbd>+<kbd>V</kbd> nesta tela</small></button>
           </div>
           <div class="thumbs" id="thumbs" style="margin-top:12px"></div>
           <div class="row-f" style="margin-top:12px;justify-content:space-between">
@@ -2260,20 +2267,22 @@ function escolheArquivo(cap){return new Promise(res=>{const i=document.createEle
 function pegaFoto(){return new Promise(async res=>{
   if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){res(await escolheArquivo(true));return}
   const ov=document.createElement('div');ov.className='camx';ov.innerHTML=`<video playsinline autoplay muted></video><div class="cam-msg">Abrindo a câmera…</div>
-    <div class="cam-bar"><button type="button" class="cam-x" data-camx>✕</button><button type="button" class="cam-tira" data-camtira aria-label="Tirar a foto"><i></i></button><button type="button" class="cam-gal" data-camgal>🖼️<small>Galeria</small></button></div>`;
+    <div class="cam-bar"><button type="button" class="cam-x" data-camx>✕</button><button type="button" class="cam-tira" data-camtira aria-label="Tirar a foto"><i></i></button><div class="cam-dir"><button type="button" class="cam-gal" data-camgal>🖼️<small>Galeria</small></button><button type="button" class="cam-gal" data-camcola>📋<small>Colar</small></button></div></div><p class="cam-dica so-pc">No PC: copie a imagem e aperte <kbd>Ctrl</kbd>+<kbd>V</kbd></p>`;
   document.body.appendChild(ov);document.body.style.overflow='hidden';const v=ov.querySelector('video');let st=null;
-  const fim=b=>{try{st&&st.getTracks().forEach(t=>t.stop())}catch(e){}ov.remove();document.body.style.overflow='';res(b)};
+  const cola=ev=>{const fs=imgsDe(ev.clipboardData);if(!fs)return;ev.preventDefault();ev.stopPropagation();fim(fs[0])};document.addEventListener('paste',cola,true);
+  const fim=b=>{document.removeEventListener('paste',cola,true);try{st&&st.getTracks().forEach(t=>t.stop())}catch(e){}ov.remove();document.body.style.overflow='';res(b)};
   ov.querySelector('[data-camx]').onclick=()=>fim(null);
+  ov.querySelector('[data-camcola]').onclick=async()=>{const f=await colaDaArea();if(f)fim(f)};
   ov.querySelector('[data-camgal]').onclick=async()=>{try{st&&st.getTracks().forEach(t=>t.stop())}catch(e){}const f=await escolheArquivo(false);fim(f)};
   ov.querySelector('[data-camtira]').onclick=()=>{if(!v.videoWidth)return;const c=document.createElement('canvas'),k=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);
     ov.classList.add('flash');c.toBlob(b=>setTimeout(()=>fim(b),180),'image/jpeg',.88)};
   try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:1280}},audio:false});v.srcObject=st;await v.play().catch(()=>{});ov.querySelector('.cam-msg').remove()}
-  catch(e){ov.querySelector('.cam-msg').innerHTML='Não deu para abrir a câmera aqui.<br><small>Use a <b>Galeria</b> ou libere a câmera para este site.</small>'}})}
+  catch(e){ov.querySelector('.cam-msg').innerHTML='Não deu para abrir a câmera aqui.<br><small>Use a <b>Galeria</b>, o <b>Colar</b> ou libere a câmera para este site.</small>'}})}
 /* cortar a foto antes de salvar: arraste para mover, pinça ou barra para aproximar, girar */
-function cortaFoto(arquivo){return new Promise(res=>{const url=URL.createObjectURL(arquivo);const img=new Image();
+function cortaFoto(arquivo,de){return new Promise(res=>{const url=URL.createObjectURL(arquivo);const img=new Image();
   img.onerror=()=>{URL.revokeObjectURL(url);toast('Não consegui abrir essa foto');res(null)};
   img.onload=()=>{let src=img,rot=0;const ov=document.createElement('div');ov.className='corte';
-    ov.innerHTML=`<div class="ct-top"><button type="button" class="ct-x" data-ctx>✕</button><b>Ajuste a foto</b><button type="button" class="ct-gira" data-ctgira title="Girar">↻</button></div>
+    ov.innerHTML=`<div class="ct-top"><button type="button" class="ct-x" data-ctx>✕</button><b>Ajuste a foto${de?`<small class="ct-de">${esc(de)}</small>`:''}</b><button type="button" class="ct-gira" data-ctgira title="Girar">↻</button></div>
       <div class="ct-palco"><img alt=""><i class="ct-grade"></i></div><p class="ct-dica">Arraste para mover · use dois dedos ou a barra para aproximar</p>
       <input type="range" class="ct-zoom" min="0" max="100" value="0" aria-label="Aproximar">
       <div class="ct-bts"><button type="button" class="btn" data-ctinteira>Usar inteira</button><button type="button" class="btn pri" data-ctok>✂️ Cortar e usar</button></div>`;
@@ -2305,13 +2314,36 @@ async function syncCatalogo(e){if(!CAT.ok||!e||!e.id)return;const ref='EST:'+e.i
   const nome=[cap(e.p),nz(e.m),nz(e.t)?cap(e.t):''].filter(Boolean).join(' ');
   if(ja){const up={nome,categoria:e.cat,custo:+e.c||0,...(+e.v>0?{preco:+e.v,preco_manual:true}:{}),atualizado_em:ag};const r=await sb.from('catalogo_itens').update(up).eq('id',ja.id);if(!r.error)Object.assign(ja,up);return}
   if(+e.v>0){const r=await sb.from('catalogo_itens').insert({ref,origem:'ESTOQUE',fornecedor:'',produto_id:e.id,nome,categoria:e.cat,custo:+e.c||0,preco:+e.v,preco_manual:true,foto:'',ativo:true,destaque:false,atualizado_em:ag}).select().single();if(!r.error&&r.data)CAT.itens.push(r.data)}}
-const blocoFoto=(url,id)=>`<div class="fo-box" ${id?`data-foid="${id}"`:''}><div class="fo-prev">${url?`<img src="${esc(url)}" alt="">`:'<span>📷<br>sem foto</span>'}</div><div class="fo-bts"><button class="btn sm pri" type="button" data-focam>📸 Tirar foto</button><button class="btn sm" type="button" data-fogal>🖼️ Da galeria</button><small class="note" data-fost>A foto aparece aqui e na vitrine.</small></div></div>`;
+const blocoFoto=(url,id)=>`<div class="fo-box" ${id?`data-foid="${id}"`:''}><div class="fo-prev">${url?`<img src="${esc(url)}" alt="">`:'<span>📷<br>sem foto</span>'}</div><div class="fo-bts"><button class="btn sm pri" type="button" data-focam>📸 Tirar foto</button><button class="btn sm" type="button" data-fogal>🖼️ Da galeria</button><button class="btn sm" type="button" data-focola title="Colar a imagem que você copiou">📋 Colar</button><small class="note" data-fost>A foto aparece aqui e na vitrine.<span class="so-pc"> No PC: copie a imagem e aperte <kbd>Ctrl</kbd>+<kbd>V</kbd>.</span></small></div></div>`;
 /* liga o bloco de foto: produto que já existe sobe na hora; produto novo sobe ao salvar */
 function ligaFoto(box,e,poe){const prev=box.querySelector('.fo-prev'),st=box.querySelector('[data-fost]');
-  const usa=async f=>{if(!f)return;f=await cortaFoto(f);if(!f)return;prev.innerHTML=`<img src="${URL.createObjectURL(f)}" alt=""><em>nova</em>`;
+  const usa=async f=>{if(!f)return;f=await cortaFoto(f,e?nomeEstF(e):'Produto novo');if(!f)return;prev.innerHTML=`<img src="${URL.createObjectURL(f)}" alt=""><em>nova</em>`;
     if(e){st.textContent='Enviando a foto…';prev.classList.add('subindo');try{await fotoProduto(e,f);st.textContent='✅ Foto salva';prev.querySelector('em').textContent='salva';toast(`📷 Foto de ${cap(e.p)} ${nz(e.m)} salva`)}catch(er){st.textContent='❌ '+msgErro(er);toast('A foto não subiu: '+msgErro(er))}prev.classList.remove('subindo')}
     else{poe(f);st.textContent='A foto sobe quando você cadastrar.'}};
-  box.querySelector('[data-focam]').onclick=async()=>usa(await pegaFoto());box.querySelector('[data-fogal]').onclick=async()=>usa(await escolheArquivo(false))}
+  box.querySelector('[data-focam]').onclick=async()=>usa(await pegaFoto());box.querySelector('[data-fogal]').onclick=async()=>usa(await escolheArquivo(false));
+  {const bc=box.querySelector('[data-focola]');if(bc)bc.onclick=async()=>usa(await colaDaArea())}
+  {const fb=box.querySelector('.fo-box');if(fb)fb._usa=usa}}
+/* colar foto: Ctrl+V no PC ou o botão 📋 Colar. Vai para o produto aberto, para o que está debaixo do mouse ou para a compra */
+function nomeEstF(e){return [cap(e.p),nz(e.m),nz(e.t)?cap(e.t):''].filter(Boolean).join(' ')}
+function imgsDe(dt){if(!dt)return null;let fs=[...(dt.files||[])].filter(f=>/^image\//.test(f.type));
+  if(!fs.length)fs=[...(dt.items||[])].filter(i=>i.kind==='file'&&/^image\//.test(i.type)).map(i=>i.getAsFile()).filter(Boolean);return fs.length?fs:null}
+async function colaDaArea(){if(!(navigator.clipboard&&navigator.clipboard.read)){toast('Este navegador não deixa colar pelo botão. No PC, aperte Ctrl+V.');return null}
+  try{for(const it of await navigator.clipboard.read()){const t=it.types.find(x=>/^image\//.test(x));if(t){const b=await it.getType(t);return new File([b],'colada.'+(t.split('/')[1]||'png'),{type:t})}}
+    toast('Não tem imagem copiada. Copie a foto (botão direito › Copiar imagem) e tente de novo.');return null}
+  catch(er){toast(/NotAllowed|denied/i.test(String(er&&er.name)+' '+String(er&&er.message))?'O navegador não deixou ler a imagem copiada. Libere a área de transferência para este site ou use Ctrl+V.':'Não consegui colar: '+((er&&er.message)||er));return null}}
+function alvoFoto(el){const de=s=>el&&el.closest?el.closest(s):null,vis=n=>!!n&&n.getClientRects().length>0,caixa=b=>b&&b._usa&&vis(b)?{usa:b._usa}:null;
+  const fm=de('.es-form,#ctNovo');let r=caixa(de('.fo-box'))||(fm&&caixa(fm.querySelector('.fo-box')))||caixa([...document.querySelectorAll('.fo-box')].find(b=>b._usa&&vis(b)));if(r)return r;
+  const ec=de('#estLista [data-eid]'),e=ec&&S.est.find(x=>String(x.id)===ec.dataset.eid);
+  if(e)return{usa:async f=>{const a=await cortaFoto(f,nomeEstF(e));if(!a)return;toast('📤 Enviando a foto…');busy(null,async()=>{await fotoProduto(e,a);toast(`📷 Foto de ${nomeEstF(e)} salva`);renderEstoque()})}};
+  const ci=de('#catLista .ci[data-id]'),x=ci&&acha(ci.dataset.id);
+  if(x)return{usa:async f=>{const a=await cortaFoto(f,x.nome);if(!a)return;toast('📤 Enviando a foto…');busy(null,async()=>{const b=await reduzFoto(a);const path=`manual/${x.id}-${Date.now()}.jpg`;
+    const {error}=await sb.storage.from('catalogo').upload(path,b,{contentType:'image/jpeg',upsert:true,cacheControl:'31536000'});if(error)throw error;await salvaItem(x,{foto:path});renderCatalogo();toast(`📷 Foto de ${x.nome} trocada`)})}};
+  if(vis($('#passoFoto')))return{usa:f=>{addFotos([f]);toast('📋 Foto colada na compra')}};
+  return null}
+document.addEventListener('paste',ev=>{if(document.querySelector('.corte,.camx'))return;const dt=ev.clipboardData,fs=imgsDe(dt);if(!fs)return;
+  const ed=ev.target&&ev.target.closest&&ev.target.closest('input,textarea,[contenteditable]');if(ed&&(dt.getData('text/plain')||'').trim())return;
+  ev.preventDefault();const a=alvoFoto([...document.querySelectorAll(':hover')].pop());
+  if(!a){toast('📋 Para colar a foto: abra o produto (✏️) ou deixe o mouse em cima dele e aperte Ctrl+V');return}a.usa(fs[0])});
 const estPeca=e=>e.qt>0?e.qt:0;
 function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
   const pecas=L.reduce((a,e)=>a+estPeca(e),0),custo=L.reduce((a,e)=>a+estPeca(e)*e.c,0),venda=L.reduce((a,e)=>a+estPeca(e)*e.v,0),zer=L.filter(e=>e.qt<=0).length,aca=L.filter(e=>e.qt===1).length;
@@ -2354,7 +2386,7 @@ function renderEstoque(){const box=$('#estLista');if(!box)return;const L=S.est;
   if($('#estMais'))$('#estMais').onclick=()=>{EST.lim+=60;renderEstoque()};ligaEst(box)}
 function cartaoEst(e,i){const mg=e.v>0?Math.round((e.v-e.c)/e.v*100):null,ft=fotoEst(e.id);
   return `<article class="es${e.qt<=0?' zero':e.qt===1?' acaba':''}" style="--i:${Math.min(i,20)}" data-eid="${e.id}">
-    <button type="button" class="es-foto" data-esfoto title="${ft?'Trocar a foto':'Pôr foto'}">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>📷</span>`}</button>
+    <button type="button" class="es-foto" data-esfoto title="${ft?'Trocar a foto':'Pôr foto'} (no PC: mouse em cima + Ctrl+V cola a imagem copiada)">${ft?`<img src="${esc(ft)}" alt="" loading="lazy">`:`<span>📷</span>`}</button>
     <div class="es-n"><b>${mdl(e)} ${esc(nomeP(e))}${tagTipo(e)}${e.b?` <small class="es-marca">${esc(cap(e.b))}</small>`:''}</b><span>${esc(e.cat)}${nz(e.t)?' · '+esc(cap(e.t)):''}${e.l?` · <i class="es-loc">📍${esc(e.l)}</i>`:''}</span>
       <span class="es-p">custo <b class="num">${brl(e.c)}</b> · venda <b class="num">${brl(e.v)}</b>${mg!=null?` · <i class="${mg<30?'baixa':''}">${mg}%</i>`:''}${vitBtn(e,1)}</span></div>
     <div class="es-q"><button type="button" data-eq="-1" aria-label="Tirar uma peça">−</button><input class="num" data-eqi value="${e.qt}" inputmode="numeric" aria-label="Quantidade"><button type="button" data-eq="1" aria-label="Pôr uma peça">+</button></div>
@@ -2460,7 +2492,7 @@ function ligaEst(box){renderPerdas();
     if(!c.querySelector('[data-eed]')){c.onclick=ev=>{if(ev.target.closest('button,input'))return;abre()};c.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.target.closest('input'))abre()};return}
     c.querySelector('[data-eed]').onclick=()=>{EST.ed=e.id;renderEstoque()};{const pb=c.querySelector('[data-eperda]');if(pb)pb.onclick=()=>abrePerda(e)}
     c.querySelector('[data-edp]').onclick=()=>{EST.base={p:e.p,b:e.b,m:e.m,cat:e.cat,c:e.c,v:e.v,l:e.l};EST.ed='novo';renderEstoque();$('#estLista').scrollIntoView({block:'start',behavior:'smooth'})};
-    c.querySelector('[data-esfoto]').onclick=async()=>{let a=await pegaFoto();if(!a)return;a=await cortaFoto(a);if(!a)return;const fb=c.querySelector('.es-foto');fb.innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><i class="es-sobe"></i>`;
+    c.querySelector('[data-esfoto]').onclick=async()=>{let a=await pegaFoto();if(!a)return;a=await cortaFoto(a,nomeEstF(e));if(!a)return;const fb=c.querySelector('.es-foto');fb.innerHTML=`<img src="${URL.createObjectURL(a)}" alt=""><i class="es-sobe"></i>`;
       busy(null,async()=>{await fotoProduto(e,a);toast(`📷 Foto de ${cap(e.p)} ${nz(e.m)} salva`);renderEstoque()})}});
   const f=box.querySelector('.es-form');if(!f)return;const id=+f.dataset.fid||null,e=id&&S.est.find(x=>x.id===id);const g=k=>f.querySelector(`[data-ef="${k}"]`);
   f.querySelectorAll('[data-efx]').forEach(b=>b.onclick=()=>{EST.ed=null;EST.base=null;EST_FOTO=null;renderEstoque()});
@@ -2979,6 +3011,7 @@ let fotosSel=[],rev=null;
 function addFotos(files){[...files].forEach(f=>{if(fotosSel.length>=4){toast('Máximo de 4 fotos por compra');return}if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|heic|webp)$/i.test(f.name))return;fotosSel.push({file:f,url:URL.createObjectURL(f)})});renderFotos()}
 $('#fCam').onchange=e=>{addFotos(e.target.files);e.target.value=''};
 $('#fGal').onchange=e=>{addFotos(e.target.files);e.target.value=''};
+$('#rcCola').onclick=async()=>{const f=await colaDaArea();if(f){addFotos([f]);toast('📋 Foto colada na compra')}};
 function renderFotos(){
   $('#thumbs').innerHTML=fotosSel.map((f,i)=>`<div class="thumb"><img src="${f.url}" alt="Foto ${i+1} da compra"><button type="button" data-rmf="${i}" aria-label="Tirar foto ${i+1}">×</button></div>`).join('');
   $$('[data-rmf]').forEach(b=>b.onclick=()=>{URL.revokeObjectURL(fotosSel[b.dataset.rmf].url);fotosSel.splice(b.dataset.rmf,1);renderFotos()});
@@ -3626,7 +3659,7 @@ function renderCatalogo(){
   {const base=L.filter(x=>(!cc||x.categoria===cc)&&(!ff||origemTxt(x)===ff)&&casaBusca(x,q)),nv=base.filter(x=>x.ativo&&x.preco>0).length;const pn=(k,n)=>{const e=$(`[data-cvn="${k}"]`);if(e)e.textContent=n.toLocaleString('pt-BR')};pn('todos',base.length);pn('vis',nv);pn('oc',base.length-nv)}
   $('#catLote').hidden=!(cc||ff);$('#catLoteTxt').textContent=[cc&&`categoria ${cc}`,ff&&ff].filter(Boolean).join(' · ').replace(/^./,m=>m.toUpperCase())+':';
   $('#catLista').innerHTML=L.length?(lst.slice(0,catLim).map(x=>{const m=x.preco>0&&x.custo>0?Math.round((1-x.custo/x.preco)*100):null,sug=precoSug(x.custo,CAT.cfg,x.categoria);
-    return `<div class="ci${x.ativo?'':' oculto'}" data-id="${x.id}"><button class="th" type="button" data-foto="${x.id}" title="Trocar a foto">${x.foto?`<img src="${esc(fotoCat(x.foto))}" alt="" loading="lazy">`:'+ foto'}</button>
+    return `<div class="ci${x.ativo?'':' oculto'}" data-id="${x.id}"><button class="th" type="button" data-foto="${x.id}" title="Trocar a foto (no PC: mouse em cima + Ctrl+V cola a imagem copiada)">${x.foto?`<img src="${esc(fotoCat(x.foto))}" alt="" loading="lazy">`:'+ foto'}</button>
       <div class="nm"><b title="${esc(x.nome)}">${esc(x.nome)}</b><span>${!x.ativo&&ehMao(x)?'<i class="mao-tag" title="Você escondeu este na mão">✋ escondido por você</i> ':''}<button type="button" class="cod" data-cod="${codDKM(x)}" title="Copiar o código">cód. ${codDKM(x)}</button>${x.ref?` <small class="ref" title="código do fornecedor">ref ${esc(x.ref)}</small>`:''} · ${esc(x.categoria)} · custo ${brl(x.custo)}${x.origem==='ESTOQUE'?' · do meu estoque':x.fornecedor?' · '+esc(x.fornecedor):''}</span></div>
       <div class="pr"><input class="inp num" data-preco="${x.id}" value="${x.preco.toFixed(2).replace('.',',')}" inputmode="decimal" aria-label="Preço de venda">${m!=null?`<span class="pill ${m>=40?'p-good':m>=20?'p-warn':'p-bad'}" title="margem">${m}%</span>`:''}${x.preco_manual&&sug?`<button class="btn sm" type="button" data-sug="${x.id}" title="Voltar ao sugerido: ${brl(sug)}">↺</button>`:''}</div>
       <div class="ac"><button class="estrela" type="button" data-dest="${x.id}" aria-pressed="${!!x.destaque}" title="Destaque na vitrine">⭐</button><button class="vit-tg" type="button" data-ativo="${x.id}" aria-pressed="${!!x.ativo}" title="${x.ativo?(x.preco>0?'Está na vitrine. Toque para esconder':'Ligado, mas sem preço: não aparece até ter preço'):'Fora da vitrine. Toque para mostrar'}"${x.ativo&&!(x.preco>0)?' data-sempreco':''}><span class="vt-sw" aria-hidden="true"></span><span class="vt-l">${x.ativo?(x.preco>0?'Na vitrine':'Sem preço'):'Fora'}</span></button></div></div>`}).join('')||(fora?`<div class="empty">Nenhum produto com esse filtro, mas achei <b>${fora}</b> em outros filtros (outra categoria, fornecedor ou ocultos).<br><button class="btn sm pri" type="button" id="catLimpa" style="margin-top:10px">Procurar em tudo</button></div>`:'<div class="empty">Nenhum produto encontrado. Dá para buscar pelo nome, pelo código (ex.: 123) ou pelo código do fornecedor.</div>')):'<div class="empty">O catálogo está vazio. Escreva o fornecedor e arraste o zip dele ali em cima, ou coloque o seu estoque.</div>';
