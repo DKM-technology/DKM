@@ -262,6 +262,15 @@ textarea.inp{resize:vertical;min-height:92px;line-height:1.4}
 .rv-sug button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit;font-size:13.5px}
 .rv-sug button:last-child{border-bottom:0}.rv-sug button:hover,.rv-sug button:focus{background:var(--accent-soft)}
 .rv-sug small{color:var(--muted)}
+.ok-compra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--good) 18%,var(--surface));border:1px solid color-mix(in srgb,var(--good) 55%,transparent);font-size:14px}
+.ok-compra[hidden]{display:none}.ok-compra a{color:inherit;font-weight:700}.ok-compra .ic-bt{margin-left:auto}
+.rp-cont{margin-left:auto;border:1px solid color-mix(in srgb,var(--accent) 60%,var(--line));background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--ink);border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.rp-cont[hidden]{display:none}.rp-cont.pulsa{animation:rpPulsa .6s ease}
+@keyframes rpPulsa{0%{transform:scale(1)}35%{transform:scale(1.12);background:var(--accent);color:var(--accent-ink)}100%{transform:scale(1)}}
+#revItens .item.chegou{animation:itChega 1.6s ease}
+@keyframes itChega{0%,40%{box-shadow:0 0 0 3px var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}100%{box-shadow:0 0 0 0 transparent}}
+#revItens .item.erro{box-shadow:0 0 0 3px #e5484d}
+@media (prefers-reduced-motion:reduce){.rp-cont.pulsa,#revItens .item.chegou{animation:none}}
 .rv-lista-b{display:grid;gap:8px;padding:0 14px 12px}.rv-lista-b textarea{width:100%;min-height:140px;resize:vertical;font:inherit;font-size:14px;line-height:1.5}
 .rv-lista-p{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.rv-lista-p .note{font-size:12.5px;flex:1 1 220px}
 .rv-fbox{display:flex;gap:4px;align-items:center;flex:none}
@@ -1697,6 +1706,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
     <section id="v-compras" class="view" hidden>
       <div class="head"><div><h1>Compras</h1><p>Tire foto da nota, do cupom, das embalagens ou da lista. O Claude lê e você confere antes de entrar no estoque.</p></div><span class="chip" id="rcMes"></span></div>
       <div class="tiles" id="rcTiles"></div>
+      <div class="ok-compra" id="compraOk" hidden role="status"></div>
       <div class="grid g-main" style="align-items:start">
         <div class="panel" id="passoFoto">
           <h2>1 · Fotos da compra <span class="sub">até 4 fotos por compra</span></h2>
@@ -1739,6 +1749,7 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
             <input id="rpQ" class="inp" type="search" placeholder="🔎 Buscar no estoque (nome, modelo, cor)…" autocomplete="off">
             <select id="rpCat" class="inp" aria-label="Categoria"><option value="">Todas as categorias</option></select>
             <button class="btn sm" id="rpForn" type="button" aria-pressed="false" hidden>Só desse fornecedor</button>
+            <button class="rp-cont" id="rpCont" type="button" hidden title="Ver os itens da compra"></button>
           </div>
           <div class="rv-pick-l" id="rpLista"></div>
         </details>
@@ -3601,16 +3612,17 @@ $('#rpLista').addEventListener('click',e=>{
   {const rcx=b.closest('[data-rpc]');if(rcx){const x=acha(rcx.dataset.rpc),d=+b.dataset.rpd;if(!x)return;const its=rev.itens.filter(y=>y.cat_id===x.id&&!y.produto_id);
     if(d>0){if(its.length)its[its.length-1].qtd++;else{const it=normItem({produto:x.nome,qtd:1,custo_unit:+x.custo||0});ligaCat(it,x);rev.itens.push(it)}}
     else if(its.length){const it=its[its.length-1];if(it.qtd>1)it.qtd--;else rev.itens.splice(rev.itens.indexOf(it),1)}
-    renderRev();return}}
+    renderRev();const n=rev.itens.filter(y=>y.cat_id===x.id&&!y.produto_id).reduce((a,y)=>a+y.qtd,0);avisaAdd(x.nome,n,d,rev.itens.findIndex(y=>y.cat_id===x.id&&!y.produto_id));return}}
   const id=+b.closest('[data-rp]').dataset.rp,d=+b.dataset.rpd,est=S.est.find(x=>x.id===id);if(!est)return;
   const its=rev.itens.filter(x=>x.produto_id===id);
   if(d>0){if(its.length)its[its.length-1].qtd++;else{const it=normItem({produto_id:id,qtd:1,custo_unit:est.c});rev.itens.push(it)}}
   else if(its.length){const it=its[its.length-1];if(it.qtd>1)it.qtd--;else rev.itens.splice(rev.itens.indexOf(it),1)}
-  renderRev()});
+  renderRev();const n=rev.itens.filter(y=>y.produto_id===id).reduce((a,y)=>a+y.qtd,0);avisaAdd(nomeEstF(est),n,d,rev.itens.findIndex(y=>y.produto_id===id))});
 function revTotais(){const pecas=rev.itens.reduce((a,x)=>a+x.qtd,0),tot=rev.itens.reduce((a,x)=>a+x.qtd*x.custo_unit,0);
   $('#revPecas').textContent=pecas;$('#revTot').textContent=brl(tot);
   $('#revDif').innerHTML=rev.total_lido&&Math.abs(rev.total_lido-tot)>.05?`<div class="alert warn">A nota diz <b>${brl(rev.total_lido)}</b> e os itens somam <b>${brl(tot)}</b>. Confira quantidades e preços.</div>`:(rev.total_lido?`<span class="pill p-good">Bate com o total da nota (${brl(rev.total_lido)})</span>`:'');
-  $$('#revItens [data-ri]').forEach(card=>{const it=rev.itens[+card.dataset.ri];const lt=card.querySelector('[data-lt]');if(lt)lt.textContent=brl(it.qtd*it.custo_unit)});renderPick()}
+  $$('#revItens [data-ri]').forEach(card=>{const it=rev.itens[+card.dataset.ri];const lt=card.querySelector('[data-lt]');if(lt)lt.textContent=brl(it.qtd*it.custo_unit)});
+  {const b=$('#rpCont'),n=rev.itens.length,p=pecasRev();if(b){b.hidden=!n;b.innerHTML=`🧾 <b>${n}</b> ite${n===1?'m':'ns'} · ${p} peça${p===1?'':'s'} na compra ↓`}}renderPick()}
 $('#revItens').addEventListener('change',e=>{const card=e.target.closest('[data-ri]');if(!card)return;const it=rev.itens[+card.dataset.ri];const f=e.target.dataset.f;if(!f)return;
   if(f==='produto_id'){const p=S.est.find(x=>x.id==e.target.value);if(p){Object.assign(it,{produto_id:p.id,produto:p.p,modelo:p.m,cor:p.t,categoria:p.cat,venda:p.v||it.venda})}else it.produto_id=null;renderRev();return}
   if(f==='qtd'){it.qtd=Math.max(1,parseInt(e.target.value)||1);e.target.value=it.qtd}
@@ -3636,13 +3648,21 @@ $('#revItens').addEventListener('click',e=>{const card=e.target.closest('[data-r
   if(e.target.dataset.rmi!=null){rev.itens.splice(i,1);renderRev()}
   if(e.target.dataset.rvmod!=null){pedeModelos(rev.itens[i],rev.itens.length).then(r=>{if(r&&r!=='cancela'){rev.itens.splice(i,1,...r);renderRev();toast(`Dividido em ${r.length} modelo${r.length===1?'':'s'}`)}})}
   if(e.target.dataset.qd){const it=rev.itens[i];it.qtd=Math.max(1,it.qtd+ +e.target.dataset.qd);card.querySelector('[data-f=qtd]').value=it.qtd;revTotais()}});
-$('#revAdd').onclick=()=>{rev.itens.push(normItem({}));renderRev()};
+$('#revAdd').onclick=()=>{rev.itens.push(normItem({}));renderRev();const c=$$('#revItens [data-ri]').pop();if(c){c.classList.add('chegou');c.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>c.querySelector('[data-rvq]')?.focus({preventScroll:true}),350)}toast('➕ Item novo no fim da lista: busque o produto ou preencha')};
+/* avisos da compra: o que entrou, quantos itens, e erro que aparece onde você está olhando */
+function pecasRev(){return rev?rev.itens.reduce((a,x)=>a+(+x.qtd||0),0):0}
+function piscaItem(i){const c=$(`#revItens [data-ri="${i}"]`);if(!c)return;c.classList.remove('chegou');void c.offsetWidth;c.classList.add('chegou')}
+function avisaAdd(nome,n,d,i){const p=pecasRev();if(i!=null&&i>=0)piscaItem(i);
+  toast(d>0?`✔ Adicionado na compra: ${nome}${n>1?` (${n}×)`:''} · total ${p} peça${p===1?'':'s'}`:n?`➖ ${nome}: agora ${n}×`:`🗑️ ${nome} saiu da compra`);
+  const b=$('#rpCont');if(b){b.classList.remove('pulsa');void b.offsetWidth;b.classList.add('pulsa')}}
+function erroRev(t,i){$('#revMsg').textContent=t;toast('⚠️ '+t);if(i!=null&&i>=0){const c=$(`#revItens [data-ri="${i}"]`);if(c){c.classList.add('erro');c.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>c.classList.remove('erro'),2600)}}}
+$('#rpCont').onclick=()=>{const c=$('#revItens [data-ri]');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
 $('#revCancela').onclick=()=>{rev=null;$('#revisao').hidden=true;toast('Leitura descartada')};
 const revOk={perguntando:false};
 $('#revOk').onclick=()=>{$('#revMsg').textContent='';
   const ruim=rev.itens.findIndex(it=>!it.produto_id&&!it.produto.trim());
-  if(!rev.itens.length){$('#revMsg').textContent='Adicione pelo menos um item.';return}
-  if(ruim>=0){$('#revMsg').textContent=`O item ${ruim+1} está sem nome de produto.`;return}
+  if(!rev.itens.length){erroRev('Adicione pelo menos um item.');return}
+  if(ruim>=0){erroRev(`O item ${ruim+1} está sem nome de produto: preencha ou toque em Remover.`,ruim);return}
   if(!revOk.perguntando){const gi=rev.itens.findIndex(it=>precisaModelo(it)&&!it.okGen);
     if(gi>=0){revOk.perguntando=true;const tot=rev.itens.filter(it=>precisaModelo(it)&&!it.okGen).length;
       pedeModelos(rev.itens[gi],rev.itens.length,tot).then(r=>{revOk.perguntando=false;if(r==='cancela')return;
@@ -3654,7 +3674,8 @@ $('#revOk').onclick=()=>{$('#revMsg').textContent='';
       p_itens:rev.itens.map(it=>({produto_id:it.produto_id,produto:it.produto,modelo:it.modelo,cor:it.cor,categoria:it.categoria,qtd:it.qtd,custo_unit:it.custo_unit,venda:it.venda}))}));
     const depois=rev.itens.map(it=>({id:it.produto_id,p:it.produto,m:it.modelo,t:it.cor,f:it.foto||null,u:it._fotoUrl||null}));
     rev=null;$('#revisao').hidden=true;fotosSel.forEach(f=>URL.revokeObjectURL(f.url));fotosSel=[];renderFotos();
-    toast(`Entrada feita: ${pecas} peça${pecas===1?'':'s'} no estoque`);await carregar();
+    {const ok=$('#compraOk'),tot=depois.length;ok.innerHTML=`<b>✅ Entrada feita!</b> ${pecas} peça${pecas===1?'':'s'} de ${tot} produto${tot===1?'':'s'} entraram no seu estoque${$('#rForn').value.trim()?` · ${esc($('#rForn').value.trim())}`:''}. <a href="#estoque">Ver no Estoque</a><button type="button" class="ic-bt" aria-label="Fechar" onclick="this.parentNode.hidden=true">✕</button>`;ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'center'})}
+    toast(`✅ Entrada feita: ${pecas} peça${pecas===1?'':'s'} no estoque`);await carregar();
     /* produto novo com o mesmo nome de um item do cadastro: liga sozinho · fotos de cada item */
     let fotos=0;for(const o of depois){const e=o.id?S.est.find(y=>y.id===o.id):S.est.find(y=>kDup(y.p)===kDup(o.p)&&kDup(y.m)===kDup(o.m)&&kDup(y.t)===kDup(o.t));if(!e)continue;
       if(!o.id){try{await ligaCatExato(e)}catch(er){console.warn(er)}}
