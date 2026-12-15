@@ -262,6 +262,8 @@ textarea.inp{resize:vertical;min-height:92px;line-height:1.4}
 .rv-sug button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit;font-size:13.5px}
 .rv-sug button:last-child{border-bottom:0}.rv-sug button:hover,.rv-sug button:focus{background:var(--accent-soft)}
 .rv-sug small{color:var(--muted)}
+.baixa-av{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--warn) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 55%,transparent);font-size:13.5px;line-height:1.4}
+.baixa-av>div{flex:1 1 200px;min-width:0}.baixa-av>span{font-size:18px}
 .ok-compra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--good) 18%,var(--surface));border:1px solid color-mix(in srgb,var(--good) 55%,transparent);font-size:14px}
 .ok-compra[hidden]{display:none}.ok-compra a{color:inherit;font-weight:700}.ok-compra .ic-bt{margin-left:auto}
 .rp-cont{margin-left:auto;border:1px solid color-mix(in srgb,var(--accent) 60%,var(--line));background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--ink);border-radius:99px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
@@ -3672,7 +3674,7 @@ $('#revOk').onclick=()=>{$('#revMsg').textContent='';
     const pecas=rev.itens.reduce((a,x)=>a+x.qtd,0);
     must(await sb.rpc('receber_compra',{p_compra:{data:$('#rData').value||hoje(),fornecedor:$('#rForn').value.trim(),obs:$('#rObs').value.trim(),fotos:rev.fotos,lido_por_ia:rev.ia},
       p_itens:rev.itens.map(it=>({produto_id:it.produto_id,produto:it.produto,modelo:it.modelo,cor:it.cor,categoria:it.categoria,qtd:it.qtd,custo_unit:it.custo_unit,venda:it.venda}))}));
-    const depois=rev.itens.map(it=>({id:it.produto_id,p:it.produto,m:it.modelo,t:it.cor,f:it.foto||null,u:it._fotoUrl||null}));
+    const depois=rev.itens.map(it=>({id:it.produto_id,q:+it.qtd||0,p:it.produto,m:it.modelo,t:it.cor,f:it.foto||null,u:it._fotoUrl||null}));
     rev=null;$('#revisao').hidden=true;fotosSel.forEach(f=>URL.revokeObjectURL(f.url));fotosSel=[];renderFotos();
     {const ok=$('#compraOk'),tot=depois.length;ok.innerHTML=`<b>✅ Entrada feita!</b> ${pecas} peça${pecas===1?'':'s'} de ${tot} produto${tot===1?'':'s'} entraram no seu estoque${$('#rForn').value.trim()?` · ${esc($('#rForn').value.trim())}`:''}. <a href="#estoque">Ver no Estoque</a><button type="button" class="ic-bt" aria-label="Fechar" onclick="this.parentNode.hidden=true">✕</button>`;ok.hidden=false;ok.scrollIntoView({behavior:'smooth',block:'center'})}
     toast(`✅ Entrada feita: ${pecas} peça${pecas===1?'':'s'} no estoque`);await carregar();
@@ -3680,6 +3682,9 @@ $('#revOk').onclick=()=>{$('#revMsg').textContent='';
     let fotos=0;for(const o of depois){const e=o.id?S.est.find(y=>y.id===o.id):S.est.find(y=>kDup(y.p)===kDup(o.p)&&kDup(y.m)===kDup(o.m)&&kDup(y.t)===kDup(o.t));if(!e)continue;
       if(!o.id){try{await ligaCatExato(e)}catch(er){console.warn(er)}}
       if(o.f){try{await fotoProduto(e,o.f);fotos++}catch(er){toast('Uma foto não subiu: '+msgErro(er))}}if(o.u)URL.revokeObjectURL(o.u)}
+    try{if(ENC.ok&&CAT.ok){const ids=[],pool=itensRC().filter(i=>!i.comprado);for(const o of depois){const e=o.id?S.est.find(y=>y.id===o.id):null;if(!e)continue;let q=o.q;
+        for(const i of pool){if(q<=0)break;if(ids.includes(i.id))continue;const c=i.catalogo_id&&CAT.itens.find(x=>x.id===i.catalogo_id);if(c&&c.produto_id===e.id){ids.push(i.id);q-=+i.qtd||1}}}
+      if(ids.length){await marcaRC(ids,true);try{renderRC()}catch(er){}try{renderEncomendas()}catch(er){}toast(`🧾 ${ids.length} item${ids.length===1?'':'s'} de pedido de cliente marcado${ids.length===1?'':'s'} como comprado${ids.length===1?'':'s'} na RC`)}}}catch(er){console.warn(er)}
     if(fotos){toast(`📷 ${fotos} foto${fotos===1?'':'s'} salva${fotos===1?'':'s'} nos produtos`);try{renderEstoque()}catch(er){}try{renderCatalogo()}catch(er){}}})};
 function renderCompras(){
   const mes=hoje().slice(0,7);const cm=S.compras.filter(c=>(c.data||'').slice(0,7)===mes);
@@ -3711,7 +3716,7 @@ function abreStatsCompra(c){if(!c)return;const old=$('#cmpOv');if(old)old.remove
   const L=st.linhas.filter(l=>l.e),top=[...L].sort((a,b)=>b.saiu-a.saiu||b.saiu*b.pv-a.saiu*a.pv)[0],parado=L.filter(l=>l.saiu===0).sort((a,b)=>b.q*b.c-a.q*a.c)[0];
   const nm=l=>`${nz(l.x.modelo)?`<span class="mdl sm">${esc(l.x.modelo)}</span> `:''}${esc(cap(l.x.produto))}`;
   const R=2*Math.PI*42;
-  const ov=document.createElement('div');ov.id='cmpOv';ov.className='cmp-ov';
+  const ov=document.createElement('div');ov.id='cmpOv';ov.className='cmp-ov';ov.dataset.cid=c.id;
   ov.innerHTML=`<aside class="cmp-dr" role="dialog" aria-modal="true" aria-labelledby="cmpTit">
     <div class="cmp-h"><div><b id="cmpTit">${esc(c.fornecedor||'Compra')}</b><span><b class="cr-cod">${codRC(c)}</b> · ${dataBR(c.data)} · há ${st.dias} dia${st.dias===1?'':'s'} · ${st.pecas} peça${st.pecas===1?'':'s'}</span></div><button class="ic-bt" type="button" data-cmpx aria-label="Fechar">✕</button></div>
     <div class="cmp-top${st.tudo?' feita':''}">
@@ -3724,6 +3729,7 @@ function abreStatsCompra(c){if(!c)return;const old=$('#cmpOv');if(old)old.remove
       <div><span>💰 Já voltou</span><b class="num">${brl(st.fat)}</b><small>≈ pelas vendas</small></div>
       <div class="${st.lucro>=0?'pos':'neg'}"><span>📈 Lucro até agora</span><b class="num">${brl(st.lucro)}</b><small>${st.fat?mg+'% de margem':'nada vendido ainda'}</small></div>
       <div><span>📦 Ainda tenho</span><b class="num">${brl(st.sobraV)}</b><small>${st.sobra} peça${st.sobra===1?'':'s'} · custo ${brl(st.sobraC)}</small></div></div>
+    ${avisoBaixa(semBaixa().filter(o=>L.some(l=>l.e===o.e)))}
     ${top&&top.saiu?`<div class="cmp-ins"><span>🏆 Mais vendido</span><b>${nm(top)}</b><em>${top.saiu} de ${top.q}</em></div>`:''}
     ${parado&&!st.tudo?`<div class="cmp-ins par"><span>🐢 Parado</span><b>${nm(parado)}</b><em>0 de ${parado.q} · ${brl(parado.q*parado.c)} parado</em></div>`:''}
     ${st.pagou&&!st.tudo?`<div class="cmp-ins ok"><span>💡</span><b>O que sobrou é lucro: ${brl(st.sobraV)} se vender tudo.</b></div>`:''}
@@ -4903,7 +4909,7 @@ function encHTML(e){const its=itensDe(e),st=estagio(e),pend=pendentes(e).reduce(
   const quando=new Date(e.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
   return `<article class="enc est-${st.toLowerCase()}"><div class="enc-top"><div><b class="enc-nome">${esc(cap(e.cliente))}</b><span class="note">nº ${esc(e.codigo)} · ${quando} · ${e.origem==='VITRINE'?'🛍️ vitrine':'✍️ lançada aqui'}</span></div><b class="num enc-tot">${brl(totEnc(e))}</b></div>
     ${st==='CANCELADA'?`<div class="enc-can"><i>✕</i>${/cancelado pelo cliente/i.test(e.obs||'')||e.cancelado_por==='CLIENTE'?'Cancelado pelo cliente':'Pedido cancelado'}</div>`:''}${st!=='CANCELADA'?`<ol class="trilha" style="--k:${k};--n:${P.length}">${P.map(([c,ic,n],j)=>`<li class="${j<k||st==='ENTREGUE'?'ok':j===k?'agora':''}"><i>${ic}</i><span>${n}</span></li>`).join('')}<span class="tr-linha"><em></em></span>${st==='rota'?'<span class="tr-caminhao" aria-hidden="true">🚚</span>':''}</ol>`:''}
-    <ul class="enc-it">${linhas}</ul>${e.venda_pedido?'<span class="tag-venda">💚 venda lançada no financeiro</span>':st==='ENTREGUE'?'<span class="tag-venda falta">⚠️ venda ainda não lançada · toque em 🧾</span>':''}
+    <ul class="enc-it">${linhas}</ul>${e.venda_pedido?'<span class="tag-venda">💚 venda lançada no financeiro</span>':st==='ENTREGUE'?'<span class="tag-venda falta">⚠️ venda ainda não lançada · toque em 🧾</span>':''}${e.venda_pedido?avisoBaixa(semBaixa().filter(o=>o.en===e)):''}
     ${[e.telefone?`<span>📱 ${esc(e.telefone)}</span>`:'',e.endereco?`<span>📍 ${esc(e.endereco)}</span>`:'',e.pagamento?`<span>💳 ${esc(e.pagamento)}</span>`:'',e.cupom?`<span>🎟️ ${esc(e.cupom)} − ${brl(e.desconto)}</span>`:'',e.parceiro_id?`<span class="enc-parc">🤝 indicado por ${esc(nomeParc(e.parceiro_id).split(' ')[0])}</span>`:'',e.obs?`<span>📝 ${esc(e.obs)}</span>`:''].filter(Boolean).length?`<div class="enc-ct">${[e.telefone?`<span>📱 ${esc(e.telefone)}</span>`:'',e.endereco?`<span>📍 ${esc(e.endereco)}</span>`:'',e.pagamento?`<span>💳 ${esc(e.pagamento)}</span>`:'',e.cupom?`<span>🎟️ ${esc(e.cupom)} − ${brl(e.desconto)}</span>`:'',e.parceiro_id?`<span class="enc-parc">🤝 indicado por ${esc(nomeParc(e.parceiro_id).split(' ')[0])}</span>`:'',e.obs?`<span>📝 ${esc(e.obs)}</span>`:''].filter(Boolean).join('')}</div>`:''}
     <div class="enc-pe">${pri}<span style="flex:1"></span>${sec}</div></article>`}
 
@@ -4980,9 +4986,25 @@ $('#mcFim').onclick=()=>{const l=lotes().find(x=>x.f===MC.f);if(!l)return;const 
     toast(prontas.length?`🎉 ${prontas.length} pedido${prontas.length===1?'':'s'} foi para Separar`+(tinhaEst?'. Dê entrada das peças do estoque em Compras.':''):'Compra registrada')})};
 
 /* ===== finalizar a encomenda: entregou → lança a venda paga ou a pendência ===== */
-function itensVenda(e){const f=totBruto(e)>0?totEnc(e)/totBruto(e):1;const L=itensDe(e).map(i=>{const c=i.catalogo_id&&CAT.itens.find(x=>x.id===i.catalogo_id);const est=i.pronta&&c&&c.produto_id&&S.est.find(x=>x.id===c.produto_id),s=separaItem(i);
+function itensVenda(e){const f=totBruto(e)>0?totEnc(e)/totBruto(e):1;const L=itensDe(e).map(i=>{const c=i.catalogo_id&&CAT.itens.find(x=>x.id===i.catalogo_id);const e0=c&&c.produto_id&&S.est.find(x=>x.id===c.produto_id),est=e0&&(i.pronta||e0.qt>=i.qtd)?e0:null,s=separaItem(i);
     return est?{produto_id:est.id,produto:est.p,modelo:s.m&&pedeDe(est).m?s.m:est.m,categoria:est.cat,qtd:i.qtd,valor:r2(i.qtd*i.preco*f),preco_cheio:r2(i.qtd*i.preco)}:{produto_id:null,produto:s.p.toUpperCase(),modelo:s.m,categoria:categoria(i.nome),qtd:i.qtd,valor:r2(i.qtd*i.preco*f),preco_cheio:r2(i.qtd*i.preco)}});
   if(L.length){const dif=r2(totEnc(e)-L.reduce((a,x)=>a+x.valor,0));L[L.length-1].valor=r2(L[L.length-1].valor+dif)}return L}
+/* pedido sob encomenda que você comprou, deu entrada no estoque e entregou, mas a venda não baixou do estoque */
+function semBaixa(){if(!CAT.ok||!ENC.ok||!S.ven)return[];const out=[],usados=new Set();
+  (ENC.lista||[]).forEach(en=>{if(!en.venda_pedido||en.status==='CANCELADA')return;const vs=S.ven.filter(v=>v.ped===en.venda_pedido&&!v.pid);if(!vs.length)return;
+    const sob=itensDe(en).filter(i=>!i.pronta);
+    sob.forEach(i=>{const c=i.catalogo_id&&CAT.itens.find(x=>x.id===i.catalogo_id),e=c&&c.produto_id&&S.est.find(x=>x.id===c.produto_id);if(!e)return;
+      const livres=vs.filter(v=>!usados.has(v.id)),k=chave(semAc(i.nome)),v=livres.find(v=>chave(semAc(v.p))===chave(semAc(e.p))||chave(semAc(v.p+' '+(v.m||'')))===k||chave(semAc(v.p))===k)||(livres.length===1&&sob.length===1?livres[0]:null);
+      if(v&&e.qt>=(+v.q||1)){usados.add(v.id);out.push({v,e,en,i})}})});
+  return out}
+function avisoBaixa(L){return L.map(o=>`<div class="baixa-av"><span>⚠️</span><div><b>${esc(cap(o.e.p))}${nz(o.e.m)?' '+esc(o.e.m):''}</b> foi entregue para ${esc(cap(o.en.cliente).split(' ')[0])} (pedido ${esc(o.en.codigo)}), mas não saiu do estoque.</div><button class="btn sm pri" type="button" data-baixa="${o.v.id}">📦 Baixar do estoque</button></div>`).join('')}
+async function baixaVenda(o){const q=+o.v.q||1,up={produto_id:o.e.id,custo_unit:o.e.c||null};let r=await sb.from('vendas').update(up).eq('id',o.v.id);
+  if(r.error&&/custo_unit/i.test(r.error.message||'')){delete up.custo_unit;r=await sb.from('vendas').update(up).eq('id',o.v.id)}must(r);
+  await devolveEst(o.e.id,-q);o.v.pid=o.e.id;o.e.qt=Math.max(0,o.e.qt-q);toast(`📦 ${cap(o.e.p)} saiu do estoque (entregue para ${cap(o.en.cliente).split(' ')[0]})`)}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-baixa]');if(!b)return;ev.preventDefault();ev.stopPropagation();
+  const o=semBaixa().find(x=>String(x.v.id)===b.dataset.baixa);if(!o){toast('Essa venda já está certa');return}
+  const cmp=$('#cmpOv')&&$('#cmpOv').dataset.cid;
+  busy(b,async()=>{await baixaVenda(o);await carregar();try{renderEncomendas()}catch(er){}if(cmp){const c=(S.compras||[]).find(x=>String(x.id)===cmp);if(c)abreStatsCompra(c)}})},true);
 function finalizaEnc(e,b){const box=$('#encConfirm'),fp=formaCurta(e.pagamento)||'Pix',ja=!!e.venda_pedido;
   box.hidden=false;box.className='confirm fim-enc';
   box.innerHTML=`<div class="fe-top"><span class="av">${esc(iniciais(e.cliente))}</span><div><b>Entregar o pedido de ${esc(cap(e.cliente))}</b><span>nº ${esc(e.codigo)} · <b class="num">${brl(totEnc(e))}</b>${e.pagamento?' · combinou '+esc(e.pagamento):''}</span></div></div>
