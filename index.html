@@ -1504,7 +1504,6 @@ button.compra.cr.feita .cr-st{color:var(--good);font-weight:800}
 .pd-op:hover{border-color:var(--accent);transform:translateY(-2px)}.pd-op i{font-style:normal;font-size:28px}.pd-op b{font-size:15px}.pd-op span{font-size:12.5px;color:var(--muted);line-height:1.4}
 @media (max-width:560px){.pd-esc{grid-template-columns:1fr}}
 .cob-box.pd-estbox{padding:0;background:transparent;border:0;box-shadow:none}.pd-estbox .es-form{background:var(--surface);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-/* ===================== VISUAL MODERNO =====================
    Calmo e direto: sem foto de fundo, letra maior, uma cor para ação (violeta DKM) e cor só para status.
    Fica tudo atrás de html.ui-moderno: o Clássico continua igual. */
 .ui-seg button{padding:6px 12px;font-size:12.5px;font-weight:600}
@@ -1610,9 +1609,8 @@ html.ui-moderno .empty{border-radius:var(--r2)}
 .chart .b.liq{fill:var(--good)}.chart .b.bru{fill:color-mix(in srgb,var(--good) 55%,var(--accent))}.chart .b.neg,.chart .b.liq.neg,.chart .b.bru.neg{fill:#e5484d;transform-origin:top}.chart .z{stroke:var(--muted);stroke-width:1}.chart .bv.neg{fill:#e5484d}
 .ch-nota{margin:6px 0 0;font-size:13px}.ch-nota b.pos{color:var(--good)}.ch-nota b.neg{color:#e5484d}
 @media (max-width:620px){.ch-cab .seg{width:100%}.ch-cab .seg button{flex:1}}
-/* no celular os blocos ficam de 2 em 2: com 7 blocos, o lucro líquido ocupa a linha inteira */
-@media (max-width:620px){#kpis .tile.lucro-liq{grid-column:1/-1}}
-</style>
+
+/* ===================== VISUAL MODERNO ==============</style>
 </head>
 <body>
 <div class="fundo" aria-hidden="true"></div>
@@ -2302,12 +2300,10 @@ function renderControle(){
   $('#kpis').innerHTML=[
     {ic:'💰',lbl:`Vendido em ${y}`,val:totAno,fmt:'brl0',foot:`${pctAno.toFixed(1).replace('.',',')}% da meta de ${brl0(S.meta)}`,bar:pctAno,cls:'destaque'},
     {ic:'📅',lbl:`Vendido em ${MES[m]}`,val:totMes,fmt:'brl0',foot:difM==null?`meta do mês ${brl0(metaMes)}`:`<b class="${difM>=0?'sobe':'desce'}">${difM>=0?'▲':'▼'} ${Math.abs(difM)}%</b> vs ${MES[pm.getMonth()]}`,bar:Math.min(100,totMes/metaMes*100)},
-    (()=>{let L;try{L=calcDRE(y,m)}catch(e){L=null}if(!L)return null;const ok=L.res>=0,mg=L.liq?Math.round(L.res/L.liq*100):0;
-      return{ic:ok?'💚':'🔴',lbl:`${ok?'Lucro':'Prejuízo'} líquido de ${MES[m]}`,val:L.res,fmt:'brl',foot:L.liq?`${mg}% do vendido · já sem custo e despesas`:'nenhuma venda no mês ainda',cls:'lucro-liq '+(ok?'ok':'alerta'),ir:'#financeiro'}})(),
     {ic:'💸',lbl:'A receber',val:totRec,fmt:'brl',foot:totRec?`${pessoas} pessoa${pessoas===1?'':'s'} · toque para cobrar`:'ninguém devendo 🎉',cls:totRec?'alerta':'ok',ir:'#pReceber'},
     {ic:'🏦',lbl:'Saldo do mês',val:totMes-totC-(S.desp||[]).filter(d=>String(d.data).slice(0,7)===hoje().slice(0,7)).reduce((a,d)=>a+d.valor,0),fmt:'brl',foot:'entrou − saiu · toque para o financeiro',ir:'#financeiro'},
     {ic:'🛒',lbl:`Compras em ${MES[m]}`,val:totC,fmt:'brl',foot:`${cm.length} compra${cm.length===1?'':'s'} · toque para lançar`,ir:'#compras'},
-    {ic:'📦',lbl:'Lucro parado no estoque',val:Math.max(0,ecT.v-ecT.c),fmt:'brl0',foot:`${brl0(ecT.c)} investido · toque para ver`,ir:'#pEstoque'}].filter(Boolean).map(tileHTML).join('');
+    {ic:'📦',lbl:'Lucro parado no estoque',val:Math.max(0,ecT.v-ecT.c),fmt:'brl0',foot:`${brl0(ecT.c)} investido · toque para ver`,ir:'#pEstoque'}].map(tileHTML).join('');
   animaNums($('#kpis'));ligaTiles($('#kpis'));
   let CHM=(()=>{try{return localStorage.getItem('dkm-graf')||'venda'}catch(e){return'venda'}})();if(!['venda','bruto','liq'].includes(CHM))CHM='venda';
   const meses=[];for(let i=11;i>=0;i--){const d=new Date(y,m-i,1);meses.push({k:d.getFullYear()*12+d.getMonth(),l:MES[d.getMonth()],y:d.getFullYear(),v:0,ven:0,bru:0,liq:0})}
