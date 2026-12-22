@@ -286,19 +286,25 @@ html.menos-mov .ord-bt .barras path,html.menos-mov .bt-filtro .funil,html.menos-
 /* ===== celular: nada por cima dos produtos, topo que encolhe, toque confortável ===== */
 .zap-flutua,.topo-bt{transition:transform .3s,opacity .3s,bottom .3s}
 body.rolando .zap-flutua,body.rolando .topo-bt{transform:translateY(90px);opacity:0;pointer-events:none}
-.topo .rolagem{transition:max-height .3s,opacity .25s,margin .3s;max-height:70px}
+.topo .rolagem{transition:opacity .25s,transform .3s}
 @media (max-width:520px){
   .zap-flutua{left:auto;right:max(12px,env(safe-area-inset-right,0px));padding:0;width:52px;height:52px;justify-content:center}
   .topo-bt{display:none}
   body.com-barra .zap-flutua{display:none}
-  body.desce .topo .rolagem{max-height:0;opacity:0;margin-top:-8px;overflow:hidden}
+  /* descendo a página, as categorias do topo se escondem; subindo, voltam. Só o desenho é cortado: a altura do topo não muda.
+     (antes a altura mudava, a página pulava junto, o navegador achava que você estava subindo e o menu ficava piscando) */
+  .topo{border-bottom:0;-webkit-clip-path:inset(-20px -20px -20px -20px);clip-path:inset(-20px -20px -20px -20px);transition:-webkit-clip-path .3s,clip-path .3s}
+  .topo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transition:transform .3s;pointer-events:none}
+  body.desce .topo{-webkit-clip-path:inset(-20px -20px var(--chips,47px) -20px);clip-path:inset(-20px -20px var(--chips,47px) -20px)}
+  body.desce .topo::after{transform:translateY(calc(-1 * var(--chips,47px)))}
+  body.desce .topo .rolagem{opacity:0;transform:translateY(-10px);pointer-events:none}
   .cats button{padding:8px 13px;min-height:36px}
   .ver{padding:8px 0}
   .pontos button{width:10px;height:10px}.pontos button[aria-current="true"]{width:28px}
   main.wrap{padding-bottom:110px}
   .card .pe{flex-wrap:wrap;gap:6px}.card .pe .qtd{flex:1 1 100%;justify-content:space-between}
 }
-html.menos-mov .zap-flutua,html.menos-mov .topo-bt,html.menos-mov .topo .rolagem{transition:none}
+html.menos-mov .zap-flutua,html.menos-mov .topo-bt,html.menos-mov .topo,html.menos-mov .topo::after,html.menos-mov .topo .rolagem{transition:none}
 /* ao escolher categoria/busca/filtro: a vitrine vira só a lista, sem rolar a página */
 body.filtrando #banner,body.filtrando #prateleiras{display:none}
 body.filtrando #secBolas{margin-top:16px}
@@ -469,6 +475,7 @@ html.menos-mov .faixa-cupom,html.menos-mov .ticket.entra,html.menos-mov .carimbo
 .sc-bt.sec{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);font-weight:600}
 .sc-duo{display:grid;grid-template-columns:1fr 2fr;gap:8px}.sc-duo .sc-bt{margin-top:0}
 .sc-h3{font-family:var(--f-display);font-size:16px;margin:0 0 10px}
+.sc-h3.pg-tit{font-size:20px;margin:0 0 2px}.pg-sub{margin:0 0 12px;font-size:13.5px;line-height:1.4;color:var(--muted)}
 .dica-c{font-size:11.5px;color:var(--muted)}
 .chk-c{display:flex!important;align-items:center;gap:8px;font-size:13px!important;color:var(--ink)!important;cursor:pointer;margin-top:4px}
 .chk-c input{width:18px!important;height:18px;accent-color:var(--accent)}
@@ -1332,9 +1339,10 @@ html[data-tema="claro"] .sc-mini.lixo{color:#c8323f}
     <div class="sc-duo"><button class="sc-bt sec" type="button" data-volta="1">‹ Voltar</button><button class="sc-bt" type="button" id="ir3">Ir para pagamento ›</button></div>
   </div>
   <div class="sc-passo" data-passo="3" hidden>
-    <h3 class="sc-h3">Como você quer pagar?</h3>
+    <h3 class="sc-h3 pg-tit">🤝 Pague na entrega</h3>
+    <p class="pg-sub">Escolha como vai pagar quando o pedido chegar:</p>
     <div class="pagamentos" id="pagamentos"><button type="button" data-pg="Pix"><b>💠</b>Pix</button><button type="button" data-pg="Cartão de crédito"><b>💳</b>Crédito</button><button type="button" data-pg="Cartão de débito"><b>💳</b>Débito</button><button type="button" data-pg="Dinheiro"><b>💵</b>Dinheiro</button></div>
-    <p class="pg-aviso">🔒 Nada é cobrado neste site. Você paga direto com a DKM: <b>Pix</b> (a chave vai pelo WhatsApp), <b>cartão na maquininha</b> ou <b>dinheiro</b> na entrega.</p>
+    <p class="pg-aviso">🔒 Nada é cobrado agora. Na entrega você paga no <b>Pix</b>, no <b>cartão pela maquininha</b> (crédito ou débito) ou em <b>dinheiro</b>. Quer adiantar o Pix? A chave vai pelo WhatsApp.</p>
     <div class="campo" id="campoTroco" hidden><label for="troco">Troco para quanto? (opcional)</label><input id="troco" inputmode="decimal" placeholder="Ex.: 50"></div>
     <div class="resumo" id="resumo"></div>
     <p class="ped-num" id="pedNum"></p>
@@ -1405,11 +1413,17 @@ function codPedido(){if(!PED.cod||(PED.env&&Date.now()-PED.env>6*3600e3)){const 
 const salva=()=>{try{localStorage.setItem('dkm-sacola',JSON.stringify(SAC))}catch(e){}};
 try{$('#nome').value=localStorage.getItem('dkm-nome')||''}catch(e){}
 
+/* categorias escritas de jeitos diferentes pelos fornecedores ("Camera" e "Câmera", "Cabo" e "Cabos") viram uma só:
+   senão o filtro de uma esconde os produtos da outra */
+const chCat=c=>sem(c).replace(/[^a-z0-9 ]+/g,' ').trim().split(/\s+/).map(w=>w.length>4&&/[rz]es$/.test(w)?w.slice(0,-2):w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w).join(' ');  /* Carregadores→carregador, Cabos→cabo, Câmera=Camera */
+function unificaCats(L){const V={};L.forEach(x=>{const c=String(x.categoria||'').trim()||'Outros',k=chCat(c);const m=V[k]=V[k]||{};m[c]=(m[c]||0)+1});
+  const nome={};Object.entries(V).forEach(([k,m])=>{nome[k]=Object.keys(m).sort((a,b)=>(/[^\x00-\x7f]/.test(b)-/[^\x00-\x7f]/.test(a))||(/s$/i.test(b)-/s$/i.test(a))||(m[b]-m[a])||a.localeCompare(b,'pt-BR'))[0]});
+  return L.map(x=>{const c=String(x.categoria||'').trim()||'Outros',n=nome[chCat(c)];return n&&n!==x.categoria?{...x,categoria:n}:x})}
 async function carregar(){
   try{
     const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/catalogo_publico`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});
     if(!r.ok)throw new Error('HTTP '+r.status);
-    const j=await r.json();CFG=j.config||{};ITENS=(j.itens||[]).map(x=>({...x,preco:+x.preco,_b:busB(x.nome+' '+x.categoria)}));
+    const j=await r.json();CFG=j.config||{};ITENS=unificaCats((j.itens||[]).map(x=>({...x,preco:+x.preco}))).map(x=>({...x,_b:busB(x.nome+' '+x.categoria)}));
     Object.keys(SAC).forEach(id=>{if(!ITENS.some(x=>String(x.id)===idK(id)))delete SAC[id]});salva();
     $('#estado').hidden=true;$('#estado').classList.remove('grade');
     if(CFG.titulo)$('#marca').firstChild.textContent=CFG.titulo;
@@ -1424,7 +1438,7 @@ let ASSIN='',tVivo=null;
 const assina=(it,c)=>JSON.stringify([c,it.map(x=>[x.id,x.nome,x.preco,x.foto,x.pronta,x.destaque,x.categoria])]);
 async function aoVivo(){if(document.visibilityState!=='visible')return;
   try{const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/catalogo_publico`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});if(!r.ok)return;
-    const j=await r.json();const novos=(j.itens||[]).map(x=>({...x,preco:+x.preco,_b:busB(x.nome+' '+x.categoria)}));const sig=assina(novos,j.config||{});
+    const j=await r.json();const novos=unificaCats((j.itens||[]).map(x=>({...x,preco:+x.preco}))).map(x=>({...x,_b:busB(x.nome+' '+x.categoria)}));const sig=assina(novos,j.config||{});
     if(!ASSIN){ASSIN=sig;return}if(sig===ASSIN)return;ASSIN=sig;
     const antes=new Map(ITENS.map(x=>[x.id,x]));const mudou=new Set(novos.filter(x=>{const a=antes.get(x.id);return !a||a.preco!==x.preco||a.pronta!==x.pronta||a.foto!==x.foto}).map(x=>x.id));
     const sumiu=ITENS.filter(x=>!novos.some(y=>y.id===x.id)).length,entrou=novos.filter(x=>!antes.has(x.id)).length;
@@ -1502,7 +1516,7 @@ function montaBanner(){
   const S=[`<div class="slide s-marca"><img class="arte" src="fundo.jpg" alt="DKM · Tecnologia, inovação, sem limites"><div class="txt"><button class="cta" type="button" data-ir="todos">Ver produtos ›</button></div></div>`];
   if(pr.length)S.push(`<div class="slide s-pronta">${palco('pronta',pega(pr),[['⚡','Pedido separado','sai hoje mesmo'],['🚚','Saiu para entrega','acompanhe pelo link'],['✅','Entregue!','obrigado pela compra']])}<div class="colagem">${fotos(pr)}</div><div class="txt"><h2>⚡ Pronta entrega</h2><p>${pr.length} produtos prontos para sair hoje.</p><button class="cta" type="button" data-ir="pronta">Ver pronta entrega</button></div></div>`);
   if(!pr.length&&vit.length)S.push(`<div class="slide s-pronta"><div class="colagem">${fotos(vit.slice(0,4))}</div><div class="txt"><h2>Tudo para o seu celular</h2><p>Películas, capas, carregadores, fones e muito mais. Escolha e peça pelo WhatsApp.</p><button class="cta" type="button" data-ir="todos">Ver categorias</button></div></div>`);
-  S.push(`<div class="slide s-paga">${palco('paga',vit.slice(0,4),[['💠','Pague no Pix','na hora de fechar'],['💳','Cartão na maquininha','crédito ou débito na entrega'],['💵','Dinheiro na entrega','levamos o troco']])}${vit.length>4?`<div class="colagem">${fotos(vit.slice(4,8))}</div>`:vit.length?`<div class="colagem">${fotos(vit.slice(0,4))}</div>`:''}<div class="txt"><h2>Pague como preferir. A gente entrega.</h2><div class="icones"><span>💠 Pix</span><span>💳 Cartão de crédito</span><span>💳 Débito</span><span>💵 Dinheiro</span><span>🚚 Entregamos em todo lugar</span></div><button class="cta" type="button" data-ir="como">Como comprar</button></div></div>`);
+  S.push(`<div class="slide s-paga">${palco('paga',vit.slice(0,4),[['💠','Pix na entrega','ou na hora de fechar'],['💳','Cartão na maquininha','crédito ou débito na entrega'],['💵','Dinheiro na entrega','levamos o troco']])}${vit.length>4?`<div class="colagem">${fotos(vit.slice(4,8))}</div>`:vit.length?`<div class="colagem">${fotos(vit.slice(0,4))}</div>`:''}<div class="txt"><h2>Pague como preferir. A gente entrega.</h2><div class="icones"><span>💠 Pix</span><span>💳 Cartão de crédito</span><span>💳 Débito</span><span>💵 Dinheiro</span><span>🚚 Entregamos em todo lugar</span></div><button class="cta" type="button" data-ir="como">Como comprar</button></div></div>`);
   if(de.length)S.push(`<div class="slide s-dest">${palco('dest',pega(de),[['⭐','Destaque DKM','escolhido a dedo'],['📱','Serve no seu modelo','busque pelo celular'],['🛍️','Adicionado à sacola','peça pelo WhatsApp']])}<div class="colagem">${fotos(de)}</div><div class="txt"><h2>⭐ Destaques da semana</h2><p>Os escolhidos da DKM para você.</p><button class="cta" type="button" data-ir="dest">Ver destaques</button></div></div>`);
   slideN=S.length;$('#slides').innerHTML=S.join('');
   $('#pontos').innerHTML=S.map((_,i)=>`<button type="button" data-sl="${i}" aria-label="Ir para o banner ${i+1}"></button>`).join('');
@@ -1536,7 +1550,7 @@ function montaCats(){
   $('#cats').innerHTML=chips.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')+`<button type="button" data-mais="1">☰ Mais categorias</button>`;
   $('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mais){abreTodas();return}$('#q').value='';escolheCat(b.dataset.c)};
   const foto=l=>{const x=l.find(y=>y.foto&&(y.pronta||y.destaque))||l.find(y=>y.foto);return x?`<img src="${esc(fotoUrl(x.foto))}" alt="" loading="lazy">`:''};
-  $('#bolinhas').innerHTML=[...prin,...ext].map(g=>`<button type="button" class="bola${cat===g.n?' on':''}" data-bola="${esc(g.n)}"><span class="anel"><span>${foto(g.itens)||`<b class="ic-txt">${g.ic}</b>`}</span></span><span class="poeira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><em class="qt num" data-conta="${g.itens.length}">${g.itens.length}</em>${esc(g.n)}</button>`).join('')
+  $('#bolinhas').innerHTML=[...prin,...ext].map(g=>`<button type="button" class="bola${cat===g.n?' on':''}" data-bola="${esc(g.n)}"><span class="anel"><span>${foto(g.itens)||`<b class="ic-txt">${g.ic}</b>`}</span></span><span class="poeira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><em class="qt num" data-conta="${nCard(g.itens)}">${nCard(g.itens)}</em>${esc(g.n)}</button>`).join('')
     +`<button type="button" class="bola todas" data-bola="*"><span class="anel"><span>☰</span></span>Todas as categorias</button>`;
   setTimeout(atualizaBordas,0);observaNums($('#bolinhas'))
   $('#bolinhas').onclick=e=>{const b=e.target.closest('[data-bola]');if(!b)return;b.classList.remove('cai');void b.offsetWidth;b.classList.add('cai');setTimeout(()=>b.classList.remove('cai'),900);if(b.dataset.bola==='*'){abreTodas();return}$('#q').value='';escolheCat(b.dataset.bola)}}
@@ -1594,9 +1608,9 @@ try{if(localStorage.getItem('dkm-opiniao-em'))$('#opCardT').textContent='Obrigad
 /* tela "Todas as categorias": todas as categorias da loja, toque e vai direto */
 function abreTodas(){const box=$('#tcBox');$('#tcQ').value='';montaTodas();box.hidden=false;$('#tcFundo').hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>box.classList.add('aberto'));setTimeout(()=>{if(matchMedia('(hover:hover)').matches)$('#tcQ').focus()},250)}
 function fechaTodas(){const box=$('#tcBox');box.classList.remove('aberto');$('#tcFundo').hidden=true;setTimeout(()=>{box.hidden=true},200);if($('#prod').hidden&&$('#sacola').hidden)document.body.style.overflow=''}
-function montaTodas(){const q=sem($('#tcQ').value.trim());const prin=gruposComItens().map(g=>({n:g.n,cat:g.n,qt:g.itens.length,ic:icoCatV(g.n)}));
-  const cont={};ITENS.forEach(x=>{if(grupoDe(x)<0)cont[x.categoria]=(cont[x.categoria]||0)+1});
-  const outras=Object.entries(cont).sort((a,b)=>a[0].localeCompare(b[0],'pt-BR')).map(([c,n])=>({n:c,cat:c,qt:n,ic:icoCatV(c)}));
+function montaTodas(){const q=sem($('#tcQ').value.trim());const prin=gruposComItens().map(g=>({n:g.n,cat:g.n,qt:nCard(g.itens),ic:icoCatV(g.n)}));
+  const cont={};ITENS.forEach(x=>{if(grupoDe(x)<0)(cont[x.categoria]=cont[x.categoria]||[]).push(x)});
+  const outras=Object.entries(cont).sort((a,b)=>a[0].localeCompare(b[0],'pt-BR')).map(([c,l])=>({n:c,cat:c,qt:nCard(l),ic:icoCatV(c)}));
   const f=l=>l.filter(g=>!q||sem(g.n).includes(q));const P=f(prin),O=f(outras);
   const tile=(g,i)=>`<button type="button" class="tc-c${cat===g.cat?' on':''}" data-tc="${esc(g.cat)}" style="--i:${i}"><i>${g.ic||icoCatV(g.n)}</i><span>${esc(g.n)}</span><small>${g.qt}</small></button>`;
   $('#tcGrade').innerHTML=(P.length?`<div class="tc-sep">⭐ As mais vendidas</div><div class="tc-g">${P.map(tile).join('')}</div>`:'')+(O.length?`<div class="tc-sep">🗂️ Todas as outras (${O.length})</div><div class="tc-g">${O.map((g,i)=>tile(g,i+P.length)).join('')}</div>`:'')+(!P.length&&!O.length?'<p class="f-so">Nenhuma categoria com esse nome.</p>':'')}
@@ -1625,7 +1639,11 @@ function passa(x,q,semCat){
   if(F.pronta&&!x.pronta)return false;if(F.min!=null&&x.preco<F.min)return false;if(F.max!=null&&x.preco>F.max)return false;
   if(!semCat&&F.cats.size&&!F.cats.has(x.categoria))return false;
   {const j=q.join(' ').replace(/^(c[oó]d(igo)?\.?|#)\s*/,'');if(/^\d+$/.test(j)&&q.length<=2){if(String(x.id)===j)return true;if(q.length===2)return false}}
-  return q.every(w=>casaW(x,w))}
+  /* com modelo na busca, a marca é opcional: "samsung a15" acha "Capa A15", "redmi note 13" acha "Película NOTE 13", "iphone 13" acha "IP 13" */
+  const qq=q.length>1&&q.some(w=>/\d/.test(w))?q.filter(w=>!MARCA_OPC.test(w)):q;
+  return (qq.length?qq:q).every(w=>casaW(x,w)||(ALT_W[w]?ALT_W[w].test(x._b):false))}
+const MARCA_OPC=/^(samsung|galaxy|motorola|moto|xiaomi|redmi|realme|celular|aparelho|smartphone)$/;
+const ALT_W={iphone:/\b(iphone|apple)|\bip(\d|\b)/,apple:/\b(iphone|apple)|\bip(\d|\b)/,redmi:/\b(redmi|rm)(\d|\b)/,poco:/\b(poco|pc)(\d|\b)/};
 function ordena(l){const n=(a,b)=>a.nome.localeCompare(b.nome,'pt-BR'),pos=x=>x.destaque?0:x.pronta?1:grupoDe(x)>=0?2+grupoDe(x):20;
   const f={destaque:(a,b)=>pos(a)-pos(b)||(MAIS[b.id]||0)-(MAIS[a.id]||0)||n(a,b),mais:(a,b)=>(MAIS[b.id]||0)-(MAIS[a.id]||0)||pos(a)-pos(b)||n(a,b),
     menor:(a,b)=>a.preco-b.preco||n(a,b),maior:(a,b)=>b.preco-a.preco||n(a,b),novos:(a,b)=>b.id-a.id,az:n,za:(a,b)=>n(b,a)}[F.ordem]||n;return l.sort(f)}
@@ -1634,18 +1652,26 @@ function termos(){return sem($('#q').value.trim()).split(/\s+/).filter(w=>w&&!PA
 const PARADA=new Set(['de','da','do','das','dos','para','pra','pro','com','e','o','a','um','uma']);
 /* palavra junta também acha: usbc = usb-c, iphone13 = iphone 13, pendrive = pen drive */
 function casaW(x,w){if(x._b.includes(w))return true;if(w.length<4)return false;if(x._c==null)x._c=x._b.replace(/[^a-z0-9]+/g,'');const wc=w.replace(/[^a-z0-9]+/g,'');return wc.length>=4&&x._c.includes(wc)}
-function busB(t){let b=sem(t);if(/pelicul/.test(b)&&!/\bgel\b|hidrogel/.test(b))b+=' vidro';if(/\b(capa|case|capinha)/.test(b))b+=' capa case capinha';if(/carregador/.test(b))b+=' fonte';return b}
+function busB(t){let b=sem(t);if(/pelicul/.test(b)&&!/\bgel\b|hidrogel/.test(b))b+=' vidro';if(/\b(capa|case|capinha)/.test(b))b+=' capa case capinha';if(/carregador/.test(b))b+=' fonte';b=b.replace(/\b(\d+)\s*(metros?|m)\b/g,(s,n)=>s+' '+n+'m '+n+' metro');return b}  /* "2m" acha "2 metros" e vice-versa */
 function filtrando(){return cat!=='Todos'||termos().length>0||F.min!=null||F.max!=null||F.pronta||F.cats.size>0}
 function modoFiltro(anima){const on=filtrando(),b=document.body,antes=b.classList.contains('filtrando');b.classList.toggle('filtrando',on);$('#voltaTudo').hidden=!on;
   if(anima&&!reduz()){const t=$('#todos');t.classList.remove('troca');void t.offsetWidth;t.classList.add('troca')}
   if(on!==antes||anima){const alvo=on?0:null;if(alvo!=null&&scrollY>2)scrollTo({top:0,behavior:'auto'})}}
 /* busca por modelo de celular (ex.: A15, iPhone 13): mostra também películas e capinhas que servem em qualquer modelo */
-const TEM_MODELO={test:n=>/\b(xr|xs)\b/i.test(n)||String(n).split(/[\s\/,()|]+/).some(t=>/^[a-z]{0,2}\d{1,2}[a-z]{0,2}$/i.test(t)&&!/^\d+(d|g|w|v|a|m|mm|un|x)$/i.test(t))};
+/* também reconhece modelo grudado: NOTE13, 13PRO, IPHONE15, REDMI12C */
+const TEM_MODELO={test:n=>/\b(xr|xs)\b/i.test(n)||String(n).split(/[\s\/,()|]+/).some(t=>/^[a-z]{0,2}\d{1,2}[a-z]{0,2}$/i.test(t)&&!/^\d+(d|g|w|v|a|m|mm|un|x)$/i.test(t)||/^(note|redmi|iphone|galaxy|moto|poco|mi)\d{1,3}[a-z]{0,5}$/i.test(t)||/^\d{1,2}(pro|max|plus|promax|mini|lite|ultra|fe)$/i.test(t))};
+/* capinha/película só de iPhone não aparece para quem buscou Samsung, Motorola…; a só de Android não aparece para quem buscou iPhone */
+const Q_IPHONE=m=>/\b(iphone|ip|apple|ios)\b|^(\d{1,2}|x|xr|xs|se)(\s|$)/i.test(m);
+const SO_APPLE=/\b(apple|iphone|ios)\b/i,SO_ANDR=/\b(android|samsung|galaxy|motorola|moto|xiaomi|redmi|poco|realme)\b/i;
+const cabeMod=(x,m)=>{if(!m)return true;const a=SO_APPLE.test(x.nome),d=SO_ANDR.test(x.nome);if(a===d)return true;return Q_IPHONE(m)?a:d};
 const NAO_E_CEL=/airpods?|fone|rel[oó]gio|watch|tablet|carregador|cabo|garrafa|copo|caixa|notebook|mochila/i;
 /* palavras de produto na busca ("capinha A34", "película de vidro iPhone 13"): o resto é o aparelho */
 const PRODW=/^(peliculas?|capinhas?|capas?|cases?|privacidade|privativa|3d|ceramica|vidro|gel|hidrogel|fosca|anti|impacto|transparente|silk|space|protetor|protecao|magsafe|camera|tela|carregador|cabo|fone)$/;
+/* parece modelo de celular: A15, G54, S23, 13, 13C, X5, NOTE13, 15PROMAX (não: 20000, 128GB, 20W, 3D, 2M) */
+const PARECE_MOD=w=>!/^\d+(w|mah|d|g|m|v|a|mm|cm|gb|tb|pcs|pc|x|kg|ml|l)$/i.test(w)&&(/^[a-z]{0,2}\d{1,2}[a-z]{0,3}$/i.test(w)||/^(note|redmi|iphone|galaxy|moto|poco|mi)\d{1,3}[a-z]{0,5}$/i.test(w)||/^\d{1,2}(pro|max|plus|promax|mini|lite|ultra|fe)$/i.test(w));
+const MARCA_CEL=/\b(iphone|ip|apple|samsung|galaxy|motorola|moto|xiaomi|redmi|poco|note|realme|lg)\b/i;
 function modeloBusca(){const t=$('#q').value.trim();if(!t)return '';const ws=sem(t).split(/\s+/);
-  if(!ws.some(w=>/\d/.test(w)&&w.length<=6&&!/^\d+(w|mah|d|g|m|v|a|mm|cm|gb|tb|pcs|pc|x)$/i.test(w)))return '';
+  if(!ws.some(PARECE_MOD))return '';
   const orig=t.split(/\s+/),mod=orig.filter((w,i)=>!PRODW.test(ws[i])&&!PARADA.has(ws[i]));return (mod.length?mod:orig).join(' ').toUpperCase().slice(0,24)}
 const serveTodos=x=>{const g=grupoDe(x),gn=g>=0?GRUPOS[g].n:'';return (gn==='Películas'||gn==='Capinhas')&&!TEM_MODELO.test(x.nome)&&!NAO_E_CEL.test(x.nome)};
 let MODELO='';
@@ -1676,13 +1702,17 @@ function partesNome(x){const T=String(x.nome).trim().split(/\s+/);const i=T.find
   return {fam:T.slice(0,j).join(' '),mod:resto.join(' '),cor}}
 const PALAVRA={PELICULA:'Película',CERAMICA:'Cerâmica',RELOGIO:'Relógio',CAMERA:'Câmera',PRIVATIVA:'Privativa',IPHONE:'iPhone',IPAD:'iPad',USB:'USB'};
 const bonito=t=>t.split(/\s+/).map(w=>{const u=semAc(w).toUpperCase();if(PALAVRA[u])return PALAVRA[u];if(/^\d+D$/i.test(w))return w.toUpperCase();return w[0].toUpperCase()+w.slice(1).toLowerCase()}).join(' ');
-const MOD_W={AO:'ao',A:'a',E:'e',IPHONE:'iPhone',ANDROID:'',RM:'Redmi',PC:'Poco',MI:'Mi',NOTE:'Note',PRO:'Pro',MAX:'Max',PLUS:'Plus',PROMAX:'Pro Max',LITE:'Lite',ULTRA:'Ultra',FE:'FE',MINI:'Mini'};
+const MOD_W={AO:'ao',A:'a',E:'e',IPHONE:'iPhone',IP:'iPhone',ANDROID:'',RM:'Redmi',PC:'Poco',MI:'Mi',NOTE:'Note',PRO:'Pro',MAX:'Max',PLUS:'Plus',PROMAX:'Pro Max',LITE:'Lite',ULTRA:'Ultra',FE:'FE',MINI:'Mini'};
 function rotMod(m,relogio){return m.split('/').map((p,k)=>{let t=p.trim().replace(/(\d)(PRO|MAX|PLUS|PROMAX)\b/gi,'$1 $2').replace(/(\d)\s*MM$/i,'$1 mm');
     t=t.split(/\s+/).map(w=>{const u=w.toUpperCase();return u in MOD_W?MOD_W[u]:/^[a-z]+$/i.test(w)&&w.length>2?w[0]+w.slice(1).toLowerCase():w}).filter(Boolean).join(' ');
-    if(k===0&&!relogio&&/^(\d|x\b|xr|xs|se\b)/i.test(t)&&!/mm$/.test(t))t='iPhone '+t;return t}).join(' / ')}
+    if(k===0&&!relogio&&/^(\d|x\b|xr|xs|se\b)/i.test(t)&&!/mm$/.test(t))t='iPhone '+t;return t.replace(/\biPhone\s+iPhone\b/g,'iPhone')}).join(' / ')}
 function normMod(t){let s=semAc(t).toLowerCase().replace(/redmi\s+note/g,'note').replace(/\b(iphone|apple|samsung|galaxy|motorola|xiaomi|android|celular|aparelho|para|do|da|de)\b/g,' ').replace(/\bredmi\b/g,'rm').replace(/\bpoco\b/g,'pc').replace(/\bmoto\b/g,'').replace(/pro\s*max/g,'promax');return s.replace(/[^a-z0-9]/g,'')}
 const altsMod=m=>m.split('/').map(p=>normMod(p)).filter(Boolean);
 let FAM={},FAM_DE={},FAMOBJ={};
+/* nome do tipo, sem palavras de enfeite: "Película Cerâmica Privacidade para qualquer aparelho" = "pelicula ceramica privacidade" */
+const chaveTipo=t=>sem(t).replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w&&!/^(para|de|do|da|qualquer|todos?|os|modelos?|universal|aparelhos?|celular(es)?|normal)$/.test(w)).join(' ');
+/* quantos cartões aparecem (a família de películas/capinhas conta como 1) */
+const nCard=l=>agrupa(l).length;
 function montaFamilias(){FAM={};FAM_DE={};FAMOBJ={};const cand={};
   ITENS.forEach(x=>{const g=grupoDe(x);if(g<0)return;const gn=GRUPOS[g].n;if(gn!=='Películas'&&gn!=='Capinhas')return;const p=partesNome(x);if(!p)return;
     const k=(gn==='Películas'?'p':'c')+':'+normMod(p.fam)+':'+(gn==='Películas'?semAc(x.categoria).toLowerCase():'');(cand[k]=cand[k]||{k,tipo:gn==='Películas'?'pel':'capa',nome:bonito(p.fam),L:[]}).L.push({x,...p})});
@@ -1696,7 +1726,12 @@ function montaFamilias(){FAM={};FAM_DE={};FAMOBJ={};const cand={};
     F.min=Math.min(...F.itens.map(x=>x.preco));F.max=Math.max(...F.itens.map(x=>x.preco));F.pronta=F.itens.some(x=>x.pronta);F.destaque=F.itens.some(x=>x.destaque);
     F.cat=F.itens[0].categoria;F.gen=[];FAM[F.k]=F;F.todos.forEach(x=>FAM_DE[x.id]=F.k)});
   /* películas "serve em qualquer aparelho" do fornecedor entram como "sob encomenda" dentro da família do mesmo tipo */
-  ITENS.forEach(x=>{if(FAM_DE[x.id])return;const F=Object.values(FAM).find(F=>F.tipo==='pel'&&F.cat===x.categoria);if(F){F.gen.push(x);FAM_DE[x.id]=F.k}});
+  /* (antes juntava qualquer película da mesma categoria: 3D, fosca, câmera… sumiam dentro de uma família só) */
+  /* Agora: a película do mesmo tipo vira opção "sob encomenda" dentro da família, mas continua aparecendo sozinha na vitrine.
+     Só some dentro da família a que tem exatamente o mesmo nome (é o mesmo produto). */
+  ITENS.forEach(x=>{if(FAM_DE[x.id]||partesNome(x))return;const g=grupoDe(x);if(g<0||GRUPOS[g].n!=='Películas')return;const kx=chaveTipo(x.nome);if(!kx)return;const tx=new Set(kx.split(' '));
+    let F=null,nF=0;Object.values(FAM).forEach(f=>{if(f.tipo!=='pel')return;const tf=chaveTipo(f.nome).split(' ').filter(w=>w&&w!=='pelicula');if(tf.length&&tf.every(w=>tx.has(w))&&tf.length>nF){F=f;nF=tf.length}});
+    if(F){F.gen.push(x);if(chaveTipo(F.nome)===kx)FAM_DE[x.id]=F.k}});
   Object.values(FAM).forEach(F=>{if(!/\s/.test(F.nome))F.nome+=' normal';if(F.cores.length===1&&F.L.every(o=>o.cor)){F.nome+=' '+nomeCor(F.L[0].cor);F.umaCor=true;F.cores=[]}});
   Object.values(FAM).forEach(F=>{const fx=F.itens.find(x=>x.foto)||F.itens[0];
     FAMOBJ[F.k]={fam:F.k,id:'f:'+F.k,nome:F.nome,categoria:F.cat,preco:F.min,pronta:F.pronta,destaque:F.destaque,_rep:fx,_b:busB(F.nome+' '+F.cat)}})}
@@ -1793,7 +1828,10 @@ function repEnc(F){const L=F.itens||[];if(!L.length)return null;const c={};L.for
   const pr=+Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0][0];const M=L.filter(x=>x.preco===pr);return M.find(x=>!x.pronta)||M[0]}
 function filtra(anima){
   const q=termos();lista=ordena(ITENS.filter(x=>passa(x,q)));MODELO=ehCodigo()?'':modeloBusca();
-  if(MODELO&&(cat==='Todos'||cat==='Películas'||cat==='Capinhas')){const ja=new Set(lista.map(x=>x.id));const extra=ordena(ITENS.filter(x=>!ja.has(x.id)&&serveTodos(x)&&(cat==='Todos'||GRUPOS[grupoDe(x)].n===cat)&&passa(x,q.filter(w=>PRODW.test(w)),true)));
+  /* "controle ps4", "pen drive 64": a busca achou outro tipo de produto, então não mistura películas e capinhas */
+  {const celX=x=>{const g=grupoDe(x);return g>=0&&(GRUPOS[g].n==='Películas'||GRUPOS[g].n==='Capinhas')};
+   if(MODELO&&lista.length&&!lista.some(celX)&&!q.some(w=>PRODW.test(w))&&!MARCA_CEL.test(sem($('#q').value)))MODELO=''}
+  if(MODELO&&(cat==='Todos'||cat==='Películas'||cat==='Capinhas')){const ja=new Set(lista.map(x=>x.id));const extra=ordena(ITENS.filter(x=>!ja.has(x.id)&&serveTodos(x)&&cabeMod(x,MODELO)&&(cat==='Todos'||GRUPOS[grupoDe(x)].n===cat)&&passa(x,q.filter(w=>PRODW.test(w)),true)));
     const cel=x=>{const g=grupoDe(x);return g>=0&&(GRUPOS[g].n==='Películas'||GRUPOS[g].n==='Capinhas')};const n=extra.length;lista=[...lista.filter(cel),...extra,...lista.filter(x=>!cel(x))];lista.extraModelo=n}
   {const ex=lista.extraModelo;if(!ehCodigo())lista=agrupa(lista);lista.extraModelo=ex}
   $('#aviso').innerHTML=MODELO&&lista.extraModelo?`<span class="aviso-mod">📱 Para o seu <b>${esc(MODELO)}</b>: ${lista.extraModelo} películas e capinhas que fazemos no seu modelo. Coloque na sacola que o modelo vai junto no pedido.</span>`:esc(CFG.aviso_encomenda||'');
@@ -1813,7 +1851,7 @@ function montaSub(){const box=$('#subcats');const g=GRUPOS.findIndex(y=>y.n===ca
   const q=termos(),base=ITENS.filter(x=>passa(x,q,true)),cont={};base.forEach(x=>cont[x.categoria]=(cont[x.categoria]||0)+1);
   const subs=Object.entries(cont).sort((a,b)=>b[1]-a[1]);if(subs.length<2){box.hidden=true;box.innerHTML='';SUB='';return}
   const novo=box.dataset.g!==String(g);box.dataset.g=g;box.hidden=false;
-  box.innerHTML=`<button type="button" data-sub="" aria-pressed="${!SUB}"><span>✨ Todas</span><b>${base.length}</b></button>`+subs.map(([c,n],i)=>`<button type="button" data-sub="${esc(c)}" aria-pressed="${SUB===c}" style="--i:${i+1}"><span>${(ICO_SUB.find(([re])=>re.test(c))||[0,''])[1]} ${esc(rotSub(c))}</span><b>${n}</b></button>`).join('');
+  box.innerHTML=`<button type="button" data-sub="" aria-pressed="${!SUB}"><span>✨ Todas</span><b>${nCard(base)}</b></button>`+subs.map(([c,n],i)=>`<button type="button" data-sub="${esc(c)}" aria-pressed="${SUB===c}" style="--i:${i+1}"><span>${(ICO_SUB.find(([re])=>re.test(c))||[0,''])[1]} ${esc(rotSub(c))}</span><b>${nCard(base.filter(x=>x.categoria===c))}</b></button>`).join('');
   box.classList.toggle('entra',novo&&!reduz())}
 $('#subcats').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;SUB=b.dataset.sub;limite=48;filtra(true);
   const a=$('#subcats [aria-pressed="true"]');if(a)a.scrollIntoView({block:'nearest',inline:'center',behavior:reduz()?'auto':'smooth'})};
@@ -1849,7 +1887,7 @@ function montaFiltro(){
   $('#fOrdem').innerHTML=ORDENS.filter(o=>o[0]!=='mais'||Object.keys(MAIS).length).map(([k,t])=>`<button type="button" data-fo="${k}" aria-pressed="${F.ordem===k}">${t}</button>`).join('');
   $('#fFaixas').innerHTML=FAIXAS.map(([a,b,t],i)=>`<button type="button" data-ff="${i}" aria-pressed="${F.min===a&&F.max===b}">${t}</button>`).join('');
   $('#fMin').value=F.min??'';$('#fMax').value=F.max??'';$('#fPronta').checked=F.pronta;
-  const q=termos(),cont={};ITENS.forEach(x=>{if(passa(x,q,true))cont[x.categoria]=(cont[x.categoria]||0)+1});
+  const q=termos(),cont={},porCat={};ITENS.forEach(x=>{if(passa(x,q,true))(porCat[x.categoria]=porCat[x.categoria]||[]).push(x)});Object.entries(porCat).forEach(([c,l])=>cont[c]=nCard(l));
   const todas=[...new Set(ITENS.map(x=>x.categoria))];const prin=todas.filter(c=>GRUPOS.some(g=>g.re.test(c))).sort((a,b)=>GRUPOS.findIndex(g=>g.re.test(a))-GRUPOS.findIndex(g=>g.re.test(b))||a.localeCompare(b,'pt-BR'));
   const resto=todas.filter(c=>!prin.includes(c)).sort((a,b)=>a.localeCompare(b,'pt-BR'));
   const lb=(c,i)=>`<label class="fc${F.cats.has(c)?' on':''}" style="--i:${i}"><input type="checkbox" data-fc="${esc(c)}"${F.cats.has(c)?' checked':''}><i class="fc-ic">${icoCatV(c)}</i><span class="fc-n">${esc(c)}</span><small>${cont[c]||0}</small><b class="fc-ok" aria-hidden="true">✓</b></label>`;
@@ -1867,7 +1905,8 @@ function ligaFiltro(){
   $('#filtro').addEventListener('change',e=>{const t=e.target;
     if(t.id==='fPronta'){F.pronta=t.checked;filtra()}
     if(t.dataset.fc){t.checked?F.cats.add(t.dataset.fc):F.cats.delete(t.dataset.fc);filtra()}
-    if(t.id==='fMin'||t.id==='fMax'){const v=x=>{const n=parseFloat(String(x).replace(',','.'));return isFinite(n)&&n>=0?n:null};F.min=v($('#fMin').value);F.max=v($('#fMax').value);filtra();montaFiltro()}})}
+    if(t.id==='fMin'||t.id==='fMax'){const v=x=>{let s=String(x).replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=parseFloat(s);return isFinite(n)&&n>=0?n:null};
+      F.min=v($('#fMin').value);F.max=v($('#fMax').value);if(F.min!=null&&F.max!=null&&F.min>F.max)[F.min,F.max]=[F.max,F.min];filtra();montaFiltro()}})}
 
 /* cartões e prateleiras */
 /* nome igual ao painel: o modelo numa pílula roxa, o nome e a cor embaixo */
@@ -1935,9 +1974,13 @@ let tq;$('#q').oninput=()=>{clearTimeout(tq);tq=setTimeout(()=>{limite=48;if($('
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#q').blur()}});
 $('#voltaTudo').onclick=voltaVitrine;
 /* botão de voltar ao topo e WhatsApp flutuante */
-let tRola=0,yAntes=scrollY;
+let tRola=0,yAntes=scrollY,yVira=scrollY,desceu=0;
 addEventListener('scroll',()=>{$('#topoBt').hidden=scrollY<1200;document.body.classList.add('rolando');clearTimeout(tRola);tRola=setTimeout(()=>document.body.classList.remove('rolando'),700);
-  const y=scrollY,lim=$('#banner').offsetHeight+60;if(Math.abs(y-yAntes)>6){document.body.classList.toggle('desce',y>yAntes&&y>lim);yAntes=y}},{passive:true});
+  /* só muda depois de 40 px seguidos na mesma direção: tremidinha do dedo não conta */
+  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),s=y>yAntes?1:y<yAntes?-1:0,on=document.body.classList.contains('desce'),lim=$('#banner').offsetHeight+60;
+  if(s&&s!==desceu){desceu=s;yVira=yAntes}yAntes=y;
+  if(!on&&desceu>0&&y-yVira>40&&y>lim){const r=$('.topo .rolagem');document.documentElement.style.setProperty('--chips',(r.offsetHeight+8)+'px');document.body.classList.add('desce')}
+  else if(on&&(y<=lim||(desceu<0&&yVira-y>40)))document.body.classList.remove('desce')},{passive:true});
 $('#topoBt').onclick=()=>scrollTo({top:0,behavior:reduz()?'auto':'smooth'});
 async function carregaMais(){try{const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/vitrine_mais_pedidos`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:'{}'});
   if(!r.ok)return;const l=await r.json();MAIS={};(l||[]).forEach(o=>MAIS[o.id]=+o.q);if(Object.keys(MAIS).length){renderPrateleiras();filtra()}}catch(e){}}
@@ -1958,7 +2001,7 @@ function renderSacola(){
   const linhas=its.map(({k,x,q})=>`• ${q}x ${nomeS(x,k)}${SACF[k]?'':` [cód. ${codDKM(x)}]`}${SACM[k]?` — ${SACF[k]?'para o':'modelo'} *${SACM[k]}*`:''}${SACO[k]?` (obs: ${SACO[k]})`:''} (${brl(x.preco)})${prontaS(x,k)?'':' *'}`);
   const cod=n?codPedido():'';$('#pedNum').textContent=n?(PED.env?`Pedido nº ${cod} enviado. Mudou algo? Toque em enviar de novo.`:`Pedido nº ${cod}`):'';$('#pedNum').classList.toggle('ok',!!PED.env);
   const fone=$('#fone').value.trim(),end=$('#combinar').checked?'':$('#endereco').value.trim(),pg=PAGA+(PAGA==='Dinheiro'&&$('#troco').value.trim()?` (troco para R$ ${$('#troco').value.trim()})`:'');
-  const msg=`Olá! Quero fazer este pedido (nº ${cod}) no catálogo ${CFG.titulo||'DKM'}:\n\n${linhas.join('\n')}\n\n${desc?`Produtos: ${brl(tot)}\nCupom ${CUP.r.codigo}: − ${brl(desc)}\n*Total com desconto: ${brl(fim)}*`:`*Total: ${brl(tot)}*`}${its.some(o=>!prontaS(o.x,o.k))?'\n(* sob encomenda)':''}${nome?`\n\nNome: ${nome}`:''}${fone?`\nWhatsApp: ${fone}`:''}\nEntrega: ${end||'combinar pelo WhatsApp'}${pg?`\nPagamento: ${pg}`:''}${obs?`\nObs.: ${obs}`:''}\n\nAcompanhe o pedido: ${LINK_LOJA}#pedido-${cod}`;
+  const msg=`Olá! Quero fazer este pedido (nº ${cod}) no catálogo ${CFG.titulo||'DKM'}:\n\n${linhas.join('\n')}\n\n${desc?`Produtos: ${brl(tot)}\nCupom ${CUP.r.codigo}: − ${brl(desc)}\n*Total com desconto: ${brl(fim)}*`:`*Total: ${brl(tot)}*`}${its.some(o=>!prontaS(o.x,o.k))?'\n(* sob encomenda)':''}${nome?`\n\nNome: ${nome}`:''}${fone?`\nWhatsApp: ${fone}`:''}\nEntrega: ${end||'combinar pelo WhatsApp'}${pg?`\nPagamento na entrega: ${pg}`:''}${obs?`\nObs.: ${obs}`:''}\n\nAcompanhe o pedido: ${LINK_LOJA}#pedido-${cod}`;
   const num=String(CFG.whatsapp||'5562991153874').replace(/\D/g,'');
   $('#zap').href=`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(msg)}`;
   $('#scResumo').textContent=`${n} ite${n===1?'m':'ns'} · ${brl(fim)}`;
