@@ -979,6 +979,30 @@ html.menos-mov .palco2 .p2-nota{opacity:1}
 .card.fam .fam-sub{font-size:11.5px;color:var(--muted);margin:-2px 0 2px}
 .pv-abre{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;text-align:left;padding:2px 0;cursor:pointer}.pv-abre b{color:#b9adff}
 .pg-aviso{margin:8px 0 2px;font-size:12.5px;line-height:1.45;color:var(--muted);padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.04);border:1px dashed var(--line)}.pg-aviso b{color:var(--ink)}
+/* pagar agora (Pix ou cartão) ou na entrega */
+.pg-modos{display:grid;gap:8px;margin:8px 0 14px}
+.pg-modo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.pg-modo>i{font-style:normal;font-size:24px;line-height:1;width:30px;text-align:center}
+.pg-modo span{display:grid;gap:2px;min-width:0}.pg-modo b{font-size:15.5px}.pg-modo small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.pg-modo em{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center}
+.pg-modo em::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.pg-modo[aria-checked="true"]{border-color:var(--accent);background:rgba(109,94,252,.16);box-shadow:0 0 0 3px rgba(109,94,252,.18)}
+.pg-modo[aria-checked="true"] em{border-color:var(--accent)}.pg-modo[aria-checked="true"] em::after{transform:none}
+.pg-falta{margin:0 0 8px;text-align:center;font-size:13.5px;font-weight:600;color:var(--muted)}
+.sc-bt:disabled{opacity:.7;cursor:default}
+#pagaJa{margin-top:8px;min-height:50px;font-size:16px}
+.gira{width:17px;height:17px;margin-right:9px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:gira .8s linear infinite;flex:none}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ok-ic.falta{font-size:60px;line-height:1.2}
+.ac-pago{color:var(--good-tx,var(--good));font-weight:700}
+.ac-pagar{margin-top:10px}.ac-pg-msg{margin:6px 0 0;font-size:13px;color:var(--warn-tx,var(--warn))}.ac-pg-msg:empty{display:none}
+/* esvaziar a sacola: pergunta clara, com os dois botões */
+.sc-conf{margin-top:10px;padding:12px 14px 14px;border-radius:14px;border:1.5px solid color-mix(in srgb,#ff5c6c 50%,var(--line));background:color-mix(in srgb,#ff5c6c 8%,var(--surface-2));animation:passo .25s cubic-bezier(.2,.9,.3,1)}
+.sc-conf b{display:block;font-size:15px}.sc-conf span{display:block;margin:2px 0 10px;font-size:13px;color:var(--muted)}
+.sc-conf div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc-conf button{min-height:46px;padding:10px 8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sc-conf button.sim{background:#d3344a;border-color:#d3344a;color:#fff}
+@media (prefers-reduced-motion:reduce){.gira{animation-duration:2.4s}.sc-conf{animation:none}}
 
 /* ===== tema claro ===== */
 html[data-tema="claro"]{--bg:#f3f4fa;--surface:#ffffff;--surface-2:#eceef7;--ink:#17172b;--muted:#5b5f7d;--line:#d8dbeb;--topo:rgba(255,255,255,.9);--fade:rgba(255,255,255,.98);--good-tx:#0b8a54;--warn-tx:#a35f00;--acc-tx:#5141d6;color-scheme:light}
@@ -1166,9 +1190,7 @@ html.menos-mov .ns-i.novo{animation:none}
 .sc-mini.lixo{border:1.5px solid color-mix(in srgb,#ff5c6c 45%,var(--line));background:color-mix(in srgb,#ff5c6c 9%,var(--surface-2));color:#ff8a95}
 html[data-tema="claro"] .sc-mini.lixo{color:#c8323f}
 .sc-mini.lixo:hover{border-color:#ff5c6c;box-shadow:0 6px 18px color-mix(in srgb,#ff5c6c 25%,transparent)}
-.sc-mini.lixo.certeza{background:#e5484d;border-color:#e5484d;color:#fff;animation:scTreme .35s ease-in-out}
-@keyframes scTreme{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-@media (prefers-reduced-motion:reduce){.sc-mini.cont i,.sc-mini.lixo.certeza{animation:none}}
+@media (prefers-reduced-motion:reduce){.sc-mini.cont i{animation:none}}
 .card .nome.nv{display:block;-webkit-line-clamp:unset;min-height:0}
 .nome .mdl-v,#pNome .mdl-v{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;font:800 10.5px/1.5 var(--f-body);letter-spacing:.03em;color:var(--acc-tx);background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:7px;padding:0 7px;margin-bottom:3px}
 .nome .nm-v{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
@@ -1328,7 +1350,8 @@ html[data-tema="claro"] .sc-mini.lixo{color:#c8323f}
     <div class="tot-linhas" id="totLinhas" hidden><div class="riscado"><span>Produtos</span><s class="num" id="totCheio"></s></div><div class="desc"><span id="totDescTxt">Cupom</span><span class="num" id="totDesc"></span></div></div>
     <div class="tot"><span>Total</span><b class="num" id="sacolaTot"></b></div>
     <button class="sc-bt" type="button" id="ir2">Continuar para entrega ›</button>
-    <div class="linha-acoes sc-acoes"><button class="sc-mini lixo" type="button" id="limpar"><i aria-hidden="true">🗑️</i><span>Esvaziar</span></button><button class="sc-mini cont" type="button" id="fecha"><i aria-hidden="true">🛍️</i><span>Continuar comprando</span></button></div>
+    <div class="sc-conf" id="limpaConf" role="group" aria-labelledby="limpaTit" hidden><b id="limpaTit">Esvaziar a sacola?</b><span id="limpaTxt"></span><div><button type="button" id="limpaNao">Não, manter</button><button type="button" class="sim" id="limpaSim">Sim, esvaziar</button></div></div>
+    <div class="linha-acoes sc-acoes" id="scAcoes"><button class="sc-mini lixo" type="button" id="limpar"><i aria-hidden="true">🗑️</i><span>Esvaziar</span></button><button class="sc-mini cont" type="button" id="fecha"><i aria-hidden="true">🛍️</i><span>Continuar comprando</span></button></div>
   </div>
   <div class="sc-passo" data-passo="2" hidden>
     <div class="campo"><label for="nome">Seu nome *</label><input id="nome" autocomplete="name" placeholder="Como a gente te chama"></div>
@@ -1339,23 +1362,36 @@ html[data-tema="claro"] .sc-mini.lixo{color:#c8323f}
     <div class="sc-duo"><button class="sc-bt sec" type="button" data-volta="1">‹ Voltar</button><button class="sc-bt" type="button" id="ir3">Ir para pagamento ›</button></div>
   </div>
   <div class="sc-passo" data-passo="3" hidden>
-    <h3 class="sc-h3 pg-tit">🤝 Pague na entrega</h3>
+    <h3 class="sc-h3 pg-tit" id="pgTit">🤝 Pague na entrega</h3>
+    <div class="pg-modos" id="pgModos" role="radiogroup" aria-labelledby="pgTit" hidden>
+      <button type="button" class="pg-modo" role="radio" aria-checked="false" data-modo="online"><i aria-hidden="true">⚡</i><span><b>Pague agora</b><small>Pix ou cartão em até 12x</small></span><em aria-hidden="true"></em></button>
+      <button type="button" class="pg-modo" role="radio" aria-checked="false" data-modo="entrega"><i aria-hidden="true">🤝</i><span><b>Pague na entrega</b><small>Pix, maquininha ou dinheiro</small></span><em aria-hidden="true"></em></button>
+    </div>
+    <div id="pgEntrega">
     <p class="pg-sub">Escolha como vai pagar quando o pedido chegar:</p>
     <div class="pagamentos" id="pagamentos"><button type="button" data-pg="Pix"><b>💠</b>Pix</button><button type="button" data-pg="Cartão de crédito"><b>💳</b>Crédito</button><button type="button" data-pg="Cartão de débito"><b>💳</b>Débito</button><button type="button" data-pg="Dinheiro"><b>💵</b>Dinheiro</button></div>
-    <p class="pg-aviso">🔒 Nada é cobrado agora. Na entrega você paga no <b>Pix</b>, no <b>cartão pela maquininha</b> (crédito ou débito) ou em <b>dinheiro</b>. Quer adiantar o Pix? A chave vai pelo WhatsApp.</p>
+    <p class="pg-aviso">🔒 Nada é cobrado agora. Na entrega você paga no <b>Pix</b>, no <b>cartão pela maquininha</b> (crédito ou débito) ou em <b>dinheiro</b>.<span id="pgAdianta"> Quer adiantar o Pix? A chave vai pelo WhatsApp.</span></p>
     <div class="campo" id="campoTroco" hidden><label for="troco">Troco para quanto? (opcional)</label><input id="troco" inputmode="decimal" placeholder="Ex.: 50"></div>
+    </div>
+    <p class="pg-aviso" id="pgOnline" hidden>🔒 Você paga na página segura da <b>InfinitePay</b> e volta para cá. A DKM não vê os dados do seu cartão. A entrega a gente combina pelo WhatsApp.</p>
     <div class="resumo" id="resumo"></div>
     <p class="ped-num" id="pedNum"></p>
     <p class="cupom-msg" id="msg3"></p>
+    <p class="pg-falta" id="pgFalta" hidden>Escolha acima como você quer pagar.</p>
+    <button class="sc-bt" type="button" id="pagaJa" hidden>💳 Pagar agora</button>
     <a class="zap" id="zap" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3z"/></svg>Enviar pedido pelo WhatsApp</a>
-    <p class="nota">Você revisa a mensagem no WhatsApp antes de enviar. A gente confirma o valor da entrega por lá.</p>
+    <p class="nota" id="notaZap">Você revisa a mensagem no WhatsApp antes de enviar. A gente confirma o valor da entrega por lá.</p>
     <button class="sc-bt sec" type="button" data-volta="2">‹ Voltar</button>
   </div>
   <div class="sc-passo sucesso" data-passo="4" hidden>
-    <div class="ok-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div>
-    <h3>Pedido enviado!</h3>
+    <div class="ok-ic" id="okIc" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div>
+    <div class="ok-ic falta" id="okFalta" aria-hidden="true" hidden>💳</div>
+    <h3 id="okTit">Pedido enviado!</h3>
     <p id="okTxt"></p>
-    <div class="ok-op"><span>Como foi comprar aqui?</span><div><button type="button" data-opq="1" aria-label="Péssimo">😡</button><button type="button" data-opq="2" aria-label="Ruim">😕</button><button type="button" data-opq="3" aria-label="Ok">😐</button><button type="button" data-opq="4" aria-label="Bom">🙂</button><button type="button" data-opq="5" aria-label="Amei">😍</button></div></div>
+    <button class="sc-bt" type="button" id="okPaga" hidden>💳 Pagar agora</button>
+    <button class="sc-bt sec" type="button" id="okEntrega" hidden>🤝 Prefiro pagar na entrega</button>
+    <p class="cupom-msg" id="msg4"></p>
+    <div class="ok-op" id="okOp"><span>Como foi comprar aqui?</span><div><button type="button" data-opq="1" aria-label="Péssimo">😡</button><button type="button" data-opq="2" aria-label="Ruim">😕</button><button type="button" data-opq="3" aria-label="Ok">😐</button><button type="button" data-opq="4" aria-label="Bom">🙂</button><button type="button" data-opq="5" aria-label="Amei">😍</button></div></div>
     <button class="sc-bt" type="button" id="okAcomp">🚚 Acompanhar meu pedido</button>
     <button class="sc-bt sec" type="button" id="okMais">Continuar comprando</button>
   </div>
@@ -2006,29 +2042,36 @@ function renderSacola(){
   $('#zap').href=`https://api.whatsapp.com/send?phone=${num}&text=${encodeURIComponent(msg)}`;
   $('#scResumo').textContent=`${n} ite${n===1?'m':'ns'} · ${brl(fim)}`;
   $('#resumo').innerHTML=n?`<div><span>${n} ite${n===1?'m':'ns'}</span><b class="num">${brl(tot)}</b></div>${desc?`<div class="d"><span>Cupom ${esc(CUP.r.codigo)}</span><b class="num">− ${brl(desc)}</b></div>`:''}<div><span>Entrega</span><b>a combinar</b></div><div class="t"><span>Total</span><b class="num">${brl(fim)}</b></div>`:'';
+  pintaPag();limpaTexto();
   if(!n&&PASSO!==4)fechaSacola();
 }
 $('#itens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm){muda(b.dataset.rm,-(SAC[b.dataset.rm]||0));return}if(b.dataset.p)muda(b.dataset.p,1);if(b.dataset.m)muda(b.dataset.m,-1)});
-const abreSacola=()=>{if(PASSO===4){vaiPasso(1);PASSO_MAX=1}$('#sacola').hidden=false;$('#fundoSacola').hidden=false;document.body.style.overflow='hidden'};
+const abreSacola=()=>{if(PASSO===4){vaiPasso(1);PASSO_MAX=1}limpaPergunta(false);confereOnline();$('#sacola').hidden=false;$('#fundoSacola').hidden=false;document.body.style.overflow='hidden'};
 const fechaSacola=()=>{$('#sacola').hidden=true;$('#fundoSacola').hidden=true;document.body.style.overflow=''};
 $('#abreSacola').onclick=abreSacola;$('#fecha').onclick=fechaSacola;$('#fundoSacola').onclick=fechaSacola;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#prod').hidden)fechaProd();else if(!$('#acomp').hidden)fechaAcomp();else{fechaSacola();fechaFiltro()}}});
-$('#limpar').onclick=()=>{const b=$('#limpar');
-  if(!b.classList.contains('certeza')){b.classList.add('certeza');b.querySelector('span').textContent='Toque de novo';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('certeza');b.querySelector('span').textContent='Esvaziar'},3000);return}
-  clearTimeout(b._t);b.classList.remove('certeza');b.querySelector('span').textContent='Esvaziar';
-  SAC={};salva();SACM={};SACF={};SACO={};salvaM();PED={};salvaPed();renderSacola();render()};
+/* lixeira: pergunta antes, com os dois botões à vista */
+function limpaTexto(){const n=itensSacola().reduce((a,o)=>a+o.q,0);$('#limpaTxt').textContent=n===1?'O item sai do pedido.':`Os ${n} itens saem do pedido.`}
+function limpaPergunta(on){if(on)limpaTexto();$('#limpaConf').hidden=!on;$('#scAcoes').hidden=on;if(on)$('#limpaNao').focus({preventScroll:true})}
+function limpaSacola(){SAC={};salva();SACM={};SACF={};SACO={};salvaM();PED={};salvaPed();renderSacola();render()}
+$('#limpar').onclick=()=>limpaPergunta(true);$('#limpaNao').onclick=()=>{limpaPergunta(false);$('#limpar').focus({preventScroll:true})};
+$('#limpaSim').onclick=()=>{limpaPergunta(false);limpaSacola()};
+/* grava o pedido no banco; se o banco ainda não tem os campos novos, grava do jeito antigo. Devolve true quando gravou */
+async function gravaPedido(pagamento){const its=itensSacola(),cod=PED.cod;
+  const base={p_codigo:cod,p_cliente:$('#nome').value.trim(),p_obs:[$('#obs').value.trim(),its.filter(({k})=>SACM[k]).map(({k,x})=>(SACF[k]?SACF[k]+' (não tem pronto, buscar)':x.nome.slice(0,40))+': modelo '+SACM[k]+(SACO[k]?' (obs: '+SACO[k]+')':'')).join('; ')].filter(Boolean).join(' | ').slice(0,300),p_itens:its.map(({k,x,q})=>({id:x.id,q,...(SACF[k]?{fam:SACF[k],mod:SACM[k]||''}:SACM[k]?{mod:SACM[k]}:{})})),...(descAtual()?{p_cupom:CUP.r.codigo}:{})};
+  const extra={p_telefone:$('#fone').value.trim(),p_endereco:$('#combinar').checked?'Combinar pelo WhatsApp':$('#endereco').value.trim(),p_pagamento:pagamento};
+  const rpc=(n,b)=>fetch(`${SUPABASE_URL}/rest/v1/rpc/${n}`,{method:'POST',keepalive:true,headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});
+  let r=await rpc('registrar_encomenda',{...base,...extra});if(!r.ok)r=await rpc('registrar_encomenda',base);
+  if(REF&&REF.c)rpc('marcar_indicacao',{p_codigo:cod,p_ref:REF.c}).catch(()=>{});
+  return r.ok}
 /* ao enviar: grava a encomenda no banco (o WhatsApp abre do mesmo jeito, mesmo se a internet falhar aqui) */
 $('#zap').addEventListener('click',e=>{const its=itensSacola();if(!its.length){e.preventDefault();return}
   if(!PAGA){e.preventDefault();const m=$('#msg3');m.textContent='Escolha a forma de pagamento.';$('#pagamentos').classList.remove('treme');void $('#pagamentos').offsetWidth;$('#pagamentos').classList.add('treme');return}
   renderSacola();const cod=PED.cod; /* renderSacola acerta o link antes de abrir */
-  const base={p_codigo:cod,p_cliente:$('#nome').value.trim(),p_obs:[$('#obs').value.trim(),its.filter(({k})=>SACM[k]).map(({k,x})=>(SACF[k]?SACF[k]+' (não tem pronto, buscar)':x.nome.slice(0,40))+': modelo '+SACM[k]+(SACO[k]?' (obs: '+SACO[k]+')':'')).join('; ')].filter(Boolean).join(' | ').slice(0,300),p_itens:its.map(({k,x,q})=>({id:x.id,q,...(SACF[k]?{fam:SACF[k],mod:SACM[k]||''}:SACM[k]?{mod:SACM[k]}:{})})),...(descAtual()?{p_cupom:CUP.r.codigo}:{})};
-  const extra={p_telefone:$('#fone').value.trim(),p_endereco:$('#combinar').checked?'Combinar pelo WhatsApp':$('#endereco').value.trim(),p_pagamento:PAGA+(PAGA==='Dinheiro'&&$('#troco').value.trim()?' (troco p/ R$ '+$('#troco').value.trim()+')':'')};
-  const manda=b=>fetch(`${SUPABASE_URL}/rest/v1/rpc/registrar_encomenda`,{method:'POST',keepalive:true,headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});
-  const marcaRef=()=>{if(REF&&REF.c)return fetch(`${SUPABASE_URL}/rest/v1/rpc/marcar_indicacao`,{method:'POST',keepalive:true,headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_codigo:cod,p_ref:REF.c})}).catch(()=>{})};
-  try{manda({...base,...extra}).then(r=>{if(!r.ok)return manda(base)}).then(marcaRef).catch(()=>{})}catch(e){} /* se o banco ainda não tem os campos novos, grava do jeito antigo */
+  try{gravaPedido(PAGA+(PAGA==='Dinheiro'&&$('#troco').value.trim()?' (troco p/ R$ '+$('#troco').value.trim()+')':'')).catch(()=>{})}catch(e){}
   guardaPedido(cod,fim0());PED.env=Date.now();salvaPed();
-  setTimeout(()=>{$('#okTxt').innerHTML=`Pedido nº <b>${esc(cod)}</b>. Confira a mensagem no WhatsApp e toque em enviar. Você acompanha tudo por aqui: <b>separando → saiu para entrega → entregue</b>.`;
-    vaiPasso(4);SAC={};salva();SACM={};SACF={};SACO={};salvaM();PED={};salvaPed();renderSacola();render();renderPrateleiras()},400)});
+  setTimeout(()=>{telaFim('enviado',`Pedido nº <b>${esc(cod)}</b>. Confira a mensagem no WhatsApp e toque em enviar. Você acompanha tudo por aqui: <b>separando → saiu para entrega → entregue</b>.`);
+    vaiPasso(4);limpaSacola();renderPrateleiras()},400)});
 function fim0(){const its=itensSacola();return Math.max(0,its.reduce((a,o)=>a+o.q*o.x.preco,0)-descAtual())}
 $('#nome').oninput=()=>{try{localStorage.setItem('dkm-nome',$('#nome').value)}catch(e){}renderSacola()};$('#obs').oninput=renderSacola;
 ['fone','endereco'].forEach(k=>{try{$('#'+k).value=localStorage.getItem('dkm-'+k)||''}catch(e){}$('#'+k).addEventListener('input',()=>{try{localStorage.setItem('dkm-'+k,$('#'+k).value)}catch(e){}renderSacola()})});
@@ -2038,7 +2081,7 @@ const LINK_LOJA=/github\.io$/.test(location.hostname)?location.origin+location.p
 let PASSO=1,PASSO_MAX=1,PAGA='';
 function vaiPasso(n){PASSO=n;PASSO_MAX=Math.max(PASSO_MAX,n);$$('.sc-passo').forEach(p=>p.hidden=+p.dataset.passo!==n);
   $('#etapas').hidden=n===4;$('#scResumo').hidden=n===4;$$('#etapas li').forEach(li=>{const k=+li.dataset.et;li.classList.toggle('feito',k<n);li.classList.toggle('agora',k===n);li.querySelector('button').disabled=k>PASSO_MAX||n===4});
-  $('#etapas').style.setProperty('--prog',((Math.min(n,3)-1)/2*100)+'%');$('#sacola').scrollTop=0;['msg2','msg3'].forEach(i=>$('#'+i).textContent='')}
+  $('#etapas').style.setProperty('--prog',((Math.min(n,3)-1)/2*100)+'%');$('#sacola').scrollTop=0;['msg2','msg3','msg4'].forEach(i=>$('#'+i).textContent='');if(n===3){pintaPag();confereOnline()}}
 $('#etapas').onclick=e=>{const b=e.target.closest('li');if(b&&+b.dataset.et<=PASSO_MAX)vaiPasso(+b.dataset.et)};
 $$('[data-volta]').forEach(b=>b.onclick=()=>vaiPasso(+b.dataset.volta));
 $('#ir2').onclick=()=>{if(!itensSacola().length)return;vaiPasso(2);setTimeout(()=>{const v=['nome','fone'].find(k=>!$('#'+k).value.trim());if(v)$('#'+v).focus({preventScroll:true})},50)};
@@ -2049,6 +2092,53 @@ $('#ir3').onclick=()=>{const nome=$('#nome').value.trim(),fone=$('#fone').value.
   vaiPasso(3)};
 $('#pagamentos').onclick=e=>{const b=e.target.closest('[data-pg]');if(!b)return;PAGA=b.dataset.pg;$$('#pagamentos [data-pg]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#campoTroco').hidden=PAGA!=='Dinheiro';$('#msg3').textContent='';try{localStorage.setItem('dkm-paga',PAGA)}catch(e){}renderSacola()};
 try{const pg=localStorage.getItem('dkm-paga');if(pg){const b=$(`#pagamentos [data-pg="${pg}"]`);if(b){PAGA=pg;b.setAttribute('aria-pressed','true');$('#campoTroco').hidden=PAGA!=='Dinheiro'}}}catch(e){}
+/* ===== pagar agora: Pix ou cartão pela InfinitePay (função dkm-pagamento, no Supabase) =====
+   A loja pergunta para a função se o pagamento online está ligado. Desligado, ou com a função antiga, fica só "Pague na entrega". */
+const PAG_FN=SUPABASE_URL+'/functions/v1/dkm-pagamento';
+let ONLINE=false,ONLINE_EM=0,MODO='',PAGANDO=null; /* MODO: online, entrega ou vazio (ainda não escolheu) */
+try{ONLINE=localStorage.getItem('dkm-online')==='1';const m=localStorage.getItem('dkm-modo');if(m==='online'||m==='entrega')MODO=m}catch(e){}
+async function confereOnline(){if(Date.now()-ONLINE_EM<60000)return;ONLINE_EM=Date.now();let on=false;
+  try{const r=await fetch(PAG_FN+'?acao=ligado',{cache:'no-store'});on=r.ok&&(await r.json()).online===true}catch(e){if(navigator.onLine===false){ONLINE_EM=0;return}}
+  if(on===ONLINE)return;ONLINE=on;try{localStorage.setItem('dkm-online',on?'1':'0')}catch(e){}pintaPag();if(!$('#acomp').hidden)renderAcomp(false)}
+/* mostra as opções da etapa 3 conforme a escolha */
+function pintaPag(){const tot=fim0(),on=ONLINE&&tot>=1,m=on?MODO:'entrega',b=$('#pagaJa');
+  $('#pgTit').textContent=on?'Como você quer pagar?':'🤝 Pague na entrega';$('#pgModos').hidden=!on;$('#pgAdianta').hidden=on;
+  $$('#pgModos [data-modo]').forEach(x=>x.setAttribute('aria-checked',x.dataset.modo===m));
+  $('#pgEntrega').hidden=$('#zap').hidden=$('#notaZap').hidden=m!=='entrega';$('#pgOnline').hidden=b.hidden=m!=='online';$('#pgFalta').hidden=!!m;
+  if(!b.disabled)b.textContent=`💳 Pagar ${brl(tot)} agora`}
+$('#pgModos').onclick=e=>{const b=e.target.closest('[data-modo]');if(!b||$('#pagaJa').disabled)return;MODO=b.dataset.modo;try{localStorage.setItem('dkm-modo',MODO)}catch(x){}$('#msg3').textContent='';pintaPag()};
+/* pede a cobrança do pedido. O preço vem do banco: daqui só vai o número do pedido */
+async function cobraPedido(cod){const r=await fetch(PAG_FN+'?acao=pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:cod})});
+  let j={};try{j=await r.json()}catch(e){}if(!r.ok&&!j.status)throw new Error(j.erro||'');return j}
+/* vai direto para a InfinitePay. Se o valor mudou, se já foi pago ou se ela não respondeu, passa pela pagar.html, que explica */
+const rumoPag=(r,tot)=>r.url&&/^https:\/\//.test(r.url)&&(tot==null||Math.abs((+r.total||0)-tot)<.01)?r.url:r.c?new URL('pagar.html?c='+r.c,LINK_LOJA).href:'';
+const girando=(b,t)=>{b.disabled=true;b.innerHTML=`<span class="gira" aria-hidden="true"></span>${t}`};
+/* última tela da sacola: pedido enviado, falta pagar ou pago */
+function telaFim(q,txt){const falta=q==='falta';$('#okIc').hidden=falta;$('#okFalta').hidden=!falta;$('#okTit').textContent={enviado:'Pedido enviado!',falta:'Falta só pagar',pago:'Pagamento confirmado!'}[q];$('#okTxt').innerHTML=txt;
+  $('#okPaga').hidden=$('#okEntrega').hidden=!falta;$('#okOp').hidden=falta;$('#okAcomp').classList.toggle('sec',falta);$('#okMais').hidden=falta;if(falta){$('#okPaga').disabled=false;$('#okPaga').textContent=`💳 Pagar ${brl(PAGANDO.tot)} agora`}}
+$('#pagaJa').onclick=async()=>{const b=$('#pagaJa'),m=$('#msg3');if(b.disabled||!itensSacola().length)return;renderSacola();
+  const cod=PED.cod,tot=fim0(),solta=t=>{b.disabled=false;pintaPag();m.innerHTML=t};m.textContent='';girando(b,'Abrindo o pagamento…');
+  try{if(!await gravaPedido('Pagar online'))return solta('Não deu para registrar o pedido agora. Atualize a página e tente de novo.')}catch(e){return solta('Sem internet agora. Confira a conexão e tente de novo.')}
+  guardaPedido(cod,tot);
+  let url='',r={};try{r=await cobraPedido(cod);url=rumoPag(r,tot)}catch(e){}
+  if(!url)return solta('O pagamento online não abriu agora. Tente de novo ou escolha <b>Pague na entrega</b>.');
+  /* deixa a tela pronta para quem voltar sem pagar: dá para pagar depois ou trocar para "na entrega" */
+  PAGANDO={cod,tot,sacola:{SAC,SACM,SACF,SACO,PED}};b.disabled=false;
+  telaFim('falta',`Seu pedido nº <b>${esc(cod)}</b> já está registrado. Assim que o pagamento cair, a gente começa a separar.`);vaiPasso(4);limpaSacola();renderPrateleiras();
+  try{if(url===r.url){localStorage.setItem('dkm-pag-ult',r.c||'');localStorage.setItem('dkm-pag-ult-em',String(Date.now()))}history.replaceState(null,'',location.pathname+location.search+'#pedido-'+cod)}catch(e){}
+  location.href=url};
+async function pagaCod(cod,b,m,tot){const t=b.innerHTML,volta=()=>{b.disabled=false;b.innerHTML=t};m.textContent='';girando(b,'Abrindo o pagamento…');
+  try{const r=await cobraPedido(cod),url=rumoPag(r,tot);if(url){location.href=url;setTimeout(volta,5000);return}
+    volta();m.textContent=r.status==='cancelada'?'Esse pedido foi cancelado.':r.status==='quitada'?'Esse pedido não tem nada a pagar.':'O pagamento online não abriu agora. Tente de novo em instantes.'}
+  catch(e){volta();m.textContent=e.message&&!/fetch|network|load failed/i.test(e.message)?e.message:'O pagamento online não abriu agora. Tente de novo em instantes.'}}
+$('#okPaga').onclick=()=>{if(PAGANDO)pagaCod(PAGANDO.cod,$('#okPaga'),$('#msg4'),PAGANDO.tot)};
+/* desistiu de pagar agora: a sacola volta como estava, com o mesmo número de pedido */
+$('#okEntrega').onclick=()=>{if(!PAGANDO)return;({SAC,SACM,SACF,SACO,PED}=PAGANDO.sacola);PAGANDO=null;salva();salvaM();salvaPed();MODO='entrega';try{localStorage.setItem('dkm-modo',MODO)}catch(e){}soltaHash();vaiPasso(3);renderSacola();render();renderPrateleiras()};
+function soltaHash(){if(/^#pedido-/.test(location.hash)&&$('#acomp').hidden)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+/* voltou da InfinitePay pelo botão "voltar" do celular: a tela vem como ficou. Confere se já caiu */
+addEventListener('pageshow',e=>{if(!e.persisted)return;$('#okPaga').disabled=false;soltaHash();if(!$('#acomp').hidden)renderAcomp(false);
+  if(PAGANDO&&PASSO===4){const p=PAGANDO;telaFim('falta',$('#okTxt').innerHTML);
+    fetch(`${SUPABASE_URL}/rest/v1/rpc/acompanhar_pedido`,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_codigo:p.cod})}).then(r=>r.json()).then(r=>{if(r&&/^Pago online/i.test(r.pagamento||'')&&PAGANDO===p){PAGANDO=null;telaFim('pago',`Recebemos o pagamento do pedido nº <b>${esc(p.cod)}</b>. Já vamos separar!`)}}).catch(()=>{})}});
 $('#scFecha').onclick=()=>fechaSacola();
 $('#okMais').onclick=()=>{fechaSacola();vaiPasso(1);PASSO_MAX=1};
 $('#okAcomp').onclick=()=>{fechaSacola();vaiPasso(1);PASSO_MAX=1;abreAcomp()};
@@ -2066,7 +2156,7 @@ async function atualizaMeus(){const L=MEUS.filter(m=>m.etapa!=='ENTREGUE').slice
 setInterval(()=>{if(document.visibilityState==='visible'&&$('#acomp').hidden)atualizaMeus()},60000);
 const ETAPAS=[['RECEBIDO','📝','Pedido recebido'],['SEPARANDO','📦','Separando'],['SAIU','🚚','Saiu para entrega'],['ENTREGUE','✅','Entregue']];
 let acT=null;
-function abreAcomp(cod){$('#acomp').hidden=false;$('#fundoAc').hidden=false;document.body.style.overflow='hidden';if(cod){guardaPedido(cod)}renderAcomp(true);clearInterval(acT);acT=setInterval(()=>renderAcomp(false),30000)}
+function abreAcomp(cod){$('#acomp').hidden=false;$('#fundoAc').hidden=false;document.body.style.overflow='hidden';if(cod){guardaPedido(cod)}confereOnline();renderAcomp(true);clearInterval(acT);acT=setInterval(()=>renderAcomp(false),30000)}
 function fechaAcomp(){$('#acomp').hidden=true;$('#fundoAc').hidden=true;document.body.style.overflow='';clearInterval(acT);if(/^#pedido-/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 $('#acFecha').onclick=fechaAcomp;$('#fundoAc').onclick=fechaAcomp;$('#btPedidos').onclick=()=>abreAcomp();
 const buscaCod=()=>{const v=$('#acCod').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(v.length<4){$('#acCod').focus();return}$('#acCod').value='';guardaPedido(v);renderAcomp(true)};
@@ -2078,19 +2168,21 @@ async function renderAcomp(carregando){const box=$('#acLista');if(!MEUS.length){
     if(!r.ok&&!r.erro&&Date.now()-(m.em||0)>30*6e4){m.sumiu=true;return ''}
     if(!r.ok)return `<article class="ac"><div class="ac-top"><b>Pedido nº ${esc(m.cod)}</b><small>${new Date(m.em).toLocaleDateString('pt-BR')}</small></div><p class="nota">${r.erro==='rede'?'Sem internet agora. Tente de novo.':r.erro===404?'O acompanhamento ainda não está ligado nesta loja. '+linkZap(m.cod,'Pergunte pelo WhatsApp')+'.':'Ainda não achamos este pedido. Se você acabou de enviar, espere um pouquinho ou '+linkZap(m.cod)+'.'}</p></article>`;
     m.etapa=r.etapa;const novoCan=r.status==='CANCELADA'&&!m.vistoCan;m.cancelado=r.status==='CANCELADA';if(m.cancelado)m.vistoCan=true;
+    const pagoOn=/^Pago online/i.test(r.pagamento||''),querOn=/^Pagar online/i.test(r.pagamento||'');
     if(r.status==='CANCELADA')return `<article class="ac cancel${novoCan?' novo':''}"><div class="ac-top"><b>Pedido nº ${esc(r.codigo)}</b><small>${new Date(r.criado_em).toLocaleDateString('pt-BR')}</small></div>
-      <div class="can-faixa"><span class="can-x" aria-hidden="true">✕</span><div><b>Pedido cancelado</b><div class="ac-its riscado">${(r.itens||[]).map(x=>`<span>${x.qtd}x ${esc(x.nome)}</span>`).join('')}</div></div></div><p class="nota">${r.cancelado_por==='CLIENTE'?'❌ Você cancelou este pedido. Mudou de ideia? '+linkZap(r.codigo,'Fale com a gente no WhatsApp'):'Este pedido foi cancelado. Qualquer dúvida, '+linkZap(r.codigo)+'.'}</p></article>`;
-    const k=Math.max(0,ETAPAS.findIndex(e=>e[0]===r.etapa)),txt={RECEBIDO:r.aguardando_fornecedor?'Recebemos! Estamos buscando os itens sob encomenda.':'Recebemos o seu pedido. Já vamos separar.',SEPARANDO:'Estamos separando o seu pedido.',SAIU:'Seu pedido saiu para entrega! Fique de olho.',ENTREGUE:'Pedido entregue. Obrigado por comprar na DKM! 💜'}[r.etapa]||'';
+      <div class="can-faixa"><span class="can-x" aria-hidden="true">✕</span><div><b>Pedido cancelado</b><div class="ac-its riscado">${(r.itens||[]).map(x=>`<span>${x.qtd}x ${esc(x.nome)}</span>`).join('')}</div></div></div><p class="nota">${r.cancelado_por==='CLIENTE'?'❌ Você cancelou este pedido. Mudou de ideia? '+linkZap(r.codigo,'Fale com a gente no WhatsApp'):'Este pedido foi cancelado. Qualquer dúvida, '+linkZap(r.codigo)+'.'}${pagoOn?' 💰 Você já tinha pago pelo site: '+linkZap(r.codigo,'fale com a gente para receber de volta')+'.':''}</p></article>`;
+    const k=Math.max(0,ETAPAS.findIndex(e=>e[0]===r.etapa)),txt={RECEBIDO:querOn&&ONLINE?'Pedido registrado. Assim que o pagamento cair, a gente começa a separar.':pagoOn?(r.aguardando_fornecedor?'Pagamento confirmado! Estamos buscando os itens sob encomenda.':'Pagamento confirmado! Já vamos separar o seu pedido.'):r.aguardando_fornecedor?'Recebemos! Estamos buscando os itens sob encomenda.':'Recebemos o seu pedido. Já vamos separar.',SEPARANDO:'Estamos separando o seu pedido.',SAIU:'Seu pedido saiu para entrega! Fique de olho.',ENTREGUE:'Pedido entregue. Obrigado por comprar na DKM! 💜'}[r.etapa]||'';
     return `<article class="ac et-${r.etapa.toLowerCase()}"><div class="ac-top"><b>Pedido nº ${esc(r.codigo)}</b><small>${new Date(r.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small></div>
       <ol class="linha-tempo" style="--k:${k}">${ETAPAS.map(([c,ic,n],j)=>`<li class="${j<k?'feito':j===k?'agora':''}"><i>${ic}</i><span>${n}</span></li>`).join('')}<span class="trilho-t"><em></em></span><span class="caminhao c-${r.etapa.toLowerCase()}" aria-hidden="true">🚚</span>${r.etapa==='SAIU'?'<span class="casa" aria-hidden="true">🏠</span>':''}</ol>
       <p class="ac-txt">${txt}${r.etapa_em&&r.etapa!=='RECEBIDO'?` <small>(${new Date(r.etapa_em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})})</small>`:''}</p>
       <div class="ac-its">${(r.itens||[]).map(x=>`<span>${x.qtd}x ${esc(x.nome)}</span>`).join('')}</div>
-      <div class="ac-pe"><span>${r.pagamento?esc(r.pagamento):''}</span><b class="num">${brl(r.total)}</b></div>
+      <div class="ac-pe"><span${pagoOn?' class="ac-pago"':''}>${pagoOn?'💚 '+esc(r.pagamento):querOn?'⏳ Falta pagar':r.pagamento?esc(r.pagamento):''}</span><b class="num">${brl(r.total)}</b></div>
+      ${ONLINE&&!pagoOn&&r.etapa!=='ENTREGUE'&&+r.total>=1?`<button type="button" class="sc-bt ac-pagar${querOn?'':' sec'}" data-acpaga="${esc(r.codigo)}">💳 ${querOn?'Pagar agora':'Quero pagar agora (Pix ou cartão)'}</button><p class="ac-pg-msg"></p>`:''}
       <a class="ac-falar" href="${zapPedido(r.codigo)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>Falar sobre este pedido no WhatsApp</a>
-      ${r.etapa!=='ENTREGUE'?`<div class="ac-can" data-cod="${esc(r.codigo)}">${r.pode_cancelar===false?`<button type="button" class="ac-can-bt off" data-acan="${esc(r.codigo)}">Cancelar pedido</button>`:`<button type="button" class="ac-can-bt" data-acan="${esc(r.codigo)}">Cancelar pedido</button>`}<p class="ac-can-msg"></p></div>`:''}</article>`}).join('');
+      ${pagoOn&&r.etapa!=='ENTREGUE'?`<p class="nota" style="margin:10px 0 0">Precisa cancelar um pedido já pago? ${linkZap(r.codigo,'Fale com a gente no WhatsApp')}.</p>`:r.etapa!=='ENTREGUE'?`<div class="ac-can" data-cod="${esc(r.codigo)}">${r.pode_cancelar===false?`<button type="button" class="ac-can-bt off" data-acan="${esc(r.codigo)}">Cancelar pedido</button>`:`<button type="button" class="ac-can-bt" data-acan="${esc(r.codigo)}">Cancelar pedido</button>`}<p class="ac-can-msg"></p></div>`:''}</article>`}).join('');
   if(MEUS.some(m=>m.sumiu)){MEUS=MEUS.filter(m=>!m.sumiu);if(!MEUS.length)box.innerHTML='<div class="vazio">Você não tem pedidos neste aparelho.</div>'}
   salvaMeus();botaoPedidos()}
-$('#acLista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('.ac-can');if(!box)return;const msg=box.querySelector('.ac-can-msg'),cod=box.dataset.cod;
+$('#acLista').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.acpaga){pagaCod(b.dataset.acpaga,b,b.nextElementSibling);return}const box=b.closest('.ac-can');if(!box)return;const msg=box.querySelector('.ac-can-msg'),cod=box.dataset.cod;
   if(b.dataset.acan){box.querySelector('.ac-can-bt').hidden=true;msg.innerHTML=`Cancelar o pedido nº <b>${esc(cod)}</b>? <span class="ac-can-sn"><button type="button" data-acsim="1">Sim, cancelar</button><button type="button" data-acnao="1">Não</button></span>`;return}
   if(b.dataset.acnao){box.querySelector('.ac-can-bt').hidden=false;msg.textContent='';return}
   if(b.dataset.acsim){b.disabled=true;b.textContent='Cancelando…';let fone='';try{fone=localStorage.getItem('dkm-fone')||''}catch(x){}

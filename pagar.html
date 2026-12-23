@@ -106,6 +106,7 @@ h2{font-family:var(--f-display);font-weight:700;font-size:17px;margin:22px 0 10p
 .bt{flex:1;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:16px;padding:14px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px}
 .bt:disabled{opacity:.55;cursor:default}
 .bt.sec{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.bt.zap{background:#25d366;color:#05230f}
 .bt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .gira{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:gira .8s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
@@ -203,6 +204,10 @@ async function api(acao, corpo) {
 
 const barra = on => { $('#barra').hidden = !on };
 
+// pedido feito na vitrine ("Pague agora"): volta para o acompanhamento e fala com a loja
+const linkPedido = d => 'catalogo.html#pedido-' + encodeURIComponent(d.pedido || '');
+const linkZap = (d, t) => d.zap ? `https://api.whatsapp.com/send?phone=${String(d.zap).replace(/\D/g, '')}&text=${encodeURIComponent(t)}` : '';
+
 function telaErro(titulo, msg, tentar) {
   barra(false);
   $('#app').innerHTML = `<section class="estado"><div class="selo bad pop">${SVG_X}</div><h1>${esc(titulo)}</h1><p>${esc(msg)}</p>
@@ -220,12 +225,14 @@ function telaPago(d) {
   const forma = d.forma ? d.forma + (d.parcelas > 1 ? ` em ${d.parcelas}x` : '') : '';
   $('#app').innerHTML = `<section class="estado"><div class="selo ok pop">${SVG_OK}</div>
       <h1>Pagamento confirmado</h1><div class="valor num">${brl(d.valor_pago || d.total)}</div>
-      <p>Obrigado pela compra, ${esc(d.cliente || '')}! A DKM já recebeu. 💜</p></section>
+      <p>Obrigado pela compra, ${esc(d.cliente || '')}! A DKM já recebeu${d.pedido ? ' e vai separar o seu pedido' : ''}. 💜</p></section>
     <div class="card recibo">
       ${forma ? `<div class="l"><span>Forma</span><span>${esc(forma)}</span></div>` : ''}
       ${quando ? `<div class="l"><span>Quando</span><span class="num">${esc(quando)}</span></div>` : ''}
-      <div class="l"><span>Pedido</span><span class="num">${d.itens.length} ite${d.itens.length === 1 ? 'm' : 'ns'}</span></div>
+      <div class="l"><span>Pedido</span><span class="num">${d.pedido ? 'nº ' + esc(d.pedido) : `${d.itens.length} ite${d.itens.length === 1 ? 'm' : 'ns'}`}</span></div>
     </div>
+    ${d.pedido ? `<div class="acoes">${d.zap ? `<a class="bt zap" href="${esc(linkZap(d, `Olá! Acabei de pagar pelo site o meu pedido nº ${d.pedido}: ${brl(d.valor_pago || d.total)}${forma ? ' (' + forma + ')' : ''}. Vamos combinar a entrega?`))}" target="_blank" rel="noopener">💬 Combinar a entrega no WhatsApp</a>` : ''}
+      <a class="bt sec" href="${esc(linkPedido(d))}">🚚 Acompanhar meu pedido</a></div>` : ''}
     ${d.itens.length ? `<h2>O que foi pago</h2><div class="card">${listaItens(d)}</div>` : ''}
     ${/^https:\/\//i.test(d.comprovante || '') ? `<div class="acoes"><a class="bt sec" href="${esc(d.comprovante)}" target="_blank" rel="noopener">Ver comprovante</a></div>` : ''}`;
 }
@@ -233,15 +240,23 @@ function telaPago(d) {
 function telaQuitada(d) {
   barra(false);
   $('#app').innerHTML = `<section class="estado"><div class="selo ok pop">${SVG_OK}</div><h1>Tudo certo por aqui!</h1>
-    <p>${esc(d.cliente ? d.cliente + ', não' : 'Não')} tem nada em aberto neste link. Se você acabou de pagar, a DKM já recebeu. 🎉</p></section>`;
+    <p>${esc(d.cliente ? d.cliente + ', não' : 'Não')} tem nada em aberto neste link. Se você acabou de pagar, a DKM já recebeu. 🎉</p>
+    ${d.pedido ? `<div class="acoes"><a class="bt sec" href="${esc(linkPedido(d))}">🚚 Acompanhar meu pedido</a></div>` : ''}</section>`;
+}
+
+function telaCancelada(d) {
+  barra(false);
+  $('#app').innerHTML = `<section class="estado"><div class="selo bad pop">${SVG_X}</div><h1>Esse pedido foi cancelado</h1>
+    <p>O pedido nº ${esc(d.pedido || '')} não pode mais ser pago. Se ainda quiser os produtos, é só fazer outro pedido.</p>
+    <div class="acoes"><a class="bt sec" href="catalogo.html">Voltar para a loja</a></div></section>`;
 }
 
 function telaAberta(d) {
   const metodos = (d.metodos || ['pix', 'cartao']).filter(m => FORMAS[m]);
   let escolha = metodos.includes(lsGet('dkm-pag-forma')) ? lsGet('dkm-pag-forma') : metodos[0];
   $('#app').innerHTML = `
-    <h1>Olá${d.cliente ? ', ' + esc(d.cliente) : ''}! 👋</h1>
-    <p class="sub">Confira seu pedido na DKM e escolha como pagar.</p>
+    <h1>${d.pedido ? 'Pedido nº ' + esc(d.pedido) : `Olá${d.cliente ? ', ' + esc(d.cliente) : ''}! 👋`}</h1>
+    <p class="sub">${d.pedido ? 'Confira e escolha como pagar. A entrega a gente combina pelo WhatsApp.' : 'Confira seu pedido na DKM e escolha como pagar.'}</p>
     <div class="card">${listaItens(d)}
       <div class="somas">
         ${d.desconto > 0.004 ? `<div class="l"><span>Subtotal</span><span class="num">${brl(d.cheio)}</span></div><div class="l desc"><span>Desconto</span><span class="num">− ${brl(d.desconto)}</span></div>` : ''}
@@ -256,7 +271,8 @@ function telaAberta(d) {
     <div class="dica"><span class="n">i</span><span id="dica"></span></div>
     ${d.pronto ? '' : '<div class="aviso warn">O pagamento online ainda não foi ativado pela DKM. Fale com a DKM para pagar.</div>'}
     ${d.pronto && lsGet('dkm-pag-ult') === C && Date.now() - (+lsGet('dkm-pag-ult-em') || 0) < 30 * 60e3 ? '<div class="aviso warn">Você abriu o pagamento há pouco. Se já pagou, espere a confirmação chegar antes de pagar de novo.</div>' : ''}
-    <p class="nota">${SVG_CAD}<span>Pagamento processado pela InfinitePay. A DKM não vê os dados do seu cartão.</span></p>`;
+    <p class="nota">${SVG_CAD}<span>Pagamento processado pela InfinitePay. A DKM não vê os dados do seu cartão.</span></p>
+    ${d.pedido ? `<p class="nota"><a href="${esc(linkPedido(d))}">Voltar para o meu pedido</a></p>` : ''}`;
   $('#bTot').textContent = brl(d.total);
   const bt = $('#bPagar');
   const atualiza = () => { $('#dica').innerHTML = FORMAS[escolha].dica; bt.textContent = FORMAS[escolha].bt; bt.disabled = !d.pronto;
@@ -267,7 +283,7 @@ function telaAberta(d) {
     bt.disabled = true; bt.innerHTML = '<span class="gira" aria-hidden="true"></span>Abrindo o pagamento…';
     try {
       const r = await api('pagar', {forma: escolha});
-      if (r.status === 'paga' || r.status === 'quitada') return carrega();
+      if (r.status) return carrega(); // já foi pago, quitado ou cancelado
       if (!r.url) throw new Error(r.erro || 'Não deu para abrir o pagamento agora.');
       lsSet('dkm-pag-ult', C); lsSet('dkm-pag-ult-em', String(Date.now()));
       location.href = r.url;
@@ -287,6 +303,7 @@ async function carrega() {
     if (d.erro) return telaErro('Link não encontrado', d.erro);
     if (d.status === 'paga') return telaPago(d);
     if (d.status === 'quitada') return telaQuitada(d);
+    if (d.status === 'cancelada') return telaCancelada(d);
     telaAberta(d);
   } catch (e) {
     telaErro(e.cod === 404 ? 'Link não encontrado' : 'Não deu para carregar', e.message, e.cod === 404 ? null : carrega);
@@ -306,13 +323,17 @@ async function confirmaVolta() {
     } catch (e) {}
   }
   history.replaceState(null, '', location.pathname + '?c=' + C);
+  let d = {}; try { d = await api('ver') } catch (e) {}
+  if (d.status === 'paga') return telaPago(d); // o aviso da InfinitePay chegou enquanto a gente conferia
   $('#app').innerHTML = `<section class="estado"><div class="selo info pop">${SVG_INFO}</div><h1>Recebemos sua volta</h1>
     <p>A confirmação do pagamento ainda não chegou. Se você já pagou, ela aparece em alguns minutos e a DKM é avisada. Pode fechar esta página.</p>
-    <div class="acoes"><button class="bt sec" type="button" id="vDeNovo">Verificar de novo</button></div></section>`;
+    <div class="acoes"><button class="bt sec" type="button" id="vDeNovo">Verificar de novo</button>${d.pedido ? `<a class="bt sec" href="${esc(linkPedido(d))}">🚚 Acompanhar meu pedido</a>` : ''}</div></section>`;
   $('#vDeNovo').onclick = confirmaVolta;
 }
 
 if (voltouDaInfinite && C) confirmaVolta(); else carrega();
+// voltou da InfinitePay pelo botão "voltar" do celular: confere de novo em vez de ficar parado em "Abrindo o pagamento…"
+addEventListener('pageshow', e => { if (e.persisted) carrega() });
 </script>
 </body>
 </html>
